@@ -565,6 +565,22 @@ code {
   line-height: 1.5;
 }
 .slots li span { color: var(--text-muted); }
+/* A slot whose thing exists: solid ink border, the whole tile is the link */
+.slots li:has(> a) {
+  padding: 0;
+  border: 1.5px solid var(--text);
+  transition: border-color calc(var(--beat) / 2) var(--ease);
+}
+.slots li:has(> a:hover) { border-color: var(--accent); }
+.slots li > a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  height: 100%;
+  padding: 0.9rem 1rem;
+  text-decoration: none;
+}
+.slots li > a span { text-transform: none; letter-spacing: 0.03em; color: var(--link); }
 .slots-gap { margin-top: 1.5rem; }
 
 .next {

@@ -163,7 +163,7 @@
                 <div class="node">
                   <p class="node-layer mono">Interface</p>
                   <h3>Browser dashboard</h3>
-                  <p>On/off and a speed slider, from a phone or laptop on the same network.</p>
+                  <p>On/off, a speed slider and a button that fakes a Wi-Fi drop to test the fail-safe, from a phone or laptop on the same network.</p>
                 </div>
                 <div class="link mono">
                   <span>HTTP</span>
@@ -172,17 +172,17 @@
                 <div class="node">
                   <p class="node-layer mono">Gateway</p>
                   <h3>Raspberry Pi 5</h3>
-                  <p>Python. Flask server, Mosquitto MQTT broker for commands and telemetry, and a serial bridge to the Arduino.</p>
+                  <p>Python. Flask server, Mosquitto MQTT broker for commands and telemetry, and a serial bridge to the Arduino that reconnects by itself if the USB link drops.</p>
                 </div>
                 <div class="link mono">
                   <span>USB serial · 9600 baud</span>
                   <svg viewBox="0 0 80 12" aria-hidden="true"><path d="M2 6h76M8 1 2 6l6 5M72 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-                  <span><code>&lt;state,speed&gt;</code> down<br><code>&lt;state,speed,pot&gt;</code> up</span>
+                  <span><code>&lt;1,speed&gt;</code> <code>&lt;0&gt;</code> <code>&lt;H&gt;</code> down<br><code>&lt;state,speed,pot&gt;</code> up, every 200&nbsp;ms</span>
                 </div>
                 <div class="node node-edge">
                   <p class="node-layer mono">Edge</p>
                   <h3>Arduino Uno R3</h3>
-                  <p>Firmware in C: a 4-state machine. Button on D2, knob on A0, motor PWM on D9. Stops the motor by itself if the gateway goes quiet.</p>
+                  <p>Firmware in C: a 4-state machine. Button on D2, knob on A0, motor PWM on D9. Stops the motor by itself if the heartbeat stops while the web is in control.</p>
                 </div>
               </div>
               <figcaption>Three layers. The safety logic lives at the edge, so it still works when everything above it has crashed.</figcaption>
@@ -192,7 +192,7 @@
               <p class="failsafe-num mono" aria-hidden="true">2,000<span> ms</span></p>
               <div>
                 <h3>The fail-safe</h3>
-                <p>The gateway sends the Arduino a steady heartbeat. If none arrives for 2,000&nbsp;ms, the firmware stops the motor and locks into a fault state. Closing the browser tab, pressing Ctrl+C or killing the Python script all end the same way: motor off within the 2-second timeout. The physical button still works afterwards.</p>
+                <p>The dashboard page sends a heartbeat through the Pi to the Arduino every 200&nbsp;ms. While the web slider is in control, if no heartbeat arrives for more than 2,000&nbsp;ms (the tab is closed, or the dashboard or bridge stops), the firmware stops the motor and locks into a fault state that only the physical button clears. An earlier direct-serial version stops the motor on the same timeout without the lockout.</p>
               </div>
             </div>
 
@@ -201,7 +201,7 @@
               <li data-reveal>
                 <p class="problem-n mono">01.1</p>
                 <h4>The knob and the web slider fought each other</h4>
-                <p>Two inputs wanted to set one speed, and electrical noise on the knob reading could look like a turn. I added a 35-count deadband, so the knob only takes over on a real turn and otherwise leaves the web setting alone.</p>
+                <p>Two inputs wanted to set one speed, and electrical noise on the knob reading could look like a turn. The firmware averages eight knob readings, and the knob only takes back control from the web slider after a turn of more than 75 counts (out of 1023), so noise leaves the web setting alone.</p>
               </li>
               <li data-reveal>
                 <p class="problem-n mono">01.2</p>
@@ -211,7 +211,7 @@
               <li data-reveal>
                 <p class="problem-n mono">01.3</p>
                 <h4>A background tab tripped the safety net</h4>
-                <p>Browsers slow down timers in tabs you aren't looking at, so the heartbeat went quiet and the motor stopped. I moved the heartbeat tick into a Web Worker, which keeps its timing.</p>
+                <p>Browsers slow down timers in tabs you aren't looking at, so the heartbeat went quiet and the motor stopped. In the direct-serial version I moved the heartbeat tick into a Web Worker, which keeps its timing. The MQTT dashboard doesn't have this fix yet.</p>
               </li>
               <li data-reveal>
                 <p class="problem-n mono">01.4</p>
@@ -228,8 +228,8 @@
                   <li><span>Gateway</span><span>Raspberry Pi 5</span></li>
                   <li><span>Drive</span><span>S8050 NPN transistor · 330 Ω base resistor</span></li>
                   <li><span>Protection</span><span>1N4007 flyback diode · 10 µF decoupling</span></li>
-                  <li><span>Inputs</span><span>Push button · potentiometer</span></li>
-                  <li><span>Load</span><span>Small DC motor</span></li>
+                  <li><span>Inputs</span><span>Push button · 10 kΩ potentiometer</span></li>
+                  <li><span>Load</span><span>Small DC motor on its own supply · shared ground</span></li>
                 </ul>
               </div>
               <div data-reveal>
@@ -243,7 +243,7 @@
             <h3 class="sub mono" data-reveal>Media &amp; code</h3>
             <!-- TODO: replace each slot with the real link/media when it exists -->
             <ul class="slots mono" data-reveal>
-              <li>GitHub repo<span>coming soon</span></li>
+              <li><a href="https://github.com/Norbu-Khangsampa/arduno_project1" target="_blank" rel="noopener">GitHub repo<span>arduno_project1</span></a></li>
               <li>90-second demo video<span>coming soon</span></li>
               <li>Breadboard &amp; Pi photo<span>coming soon</span></li>
               <li>Stop-time test · 20 trials<span>coming soon</span></li>
@@ -254,28 +254,28 @@
         </div>
       </section>
 
-      <!-- Side A · 02 — Project Sentinel -->
+      <!-- Side A · 02 — Pi Sentinel -->
       <section class="section section-joined" id="sentinel" aria-labelledby="sentinel-title">
         <div class="frame">
           <div class="body">
             <header class="section-head" data-reveal>
-              <p class="track mono"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Side A · 02 — Project Sentinel · 2026</p>
+              <p class="track mono"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Side A · 02 — Pi Sentinel · 2026</p>
               <h2 class="section-title section-title-sm" id="sentinel-title">Computer-vision tracking prototype
                 <svg class="stroke" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#rough)" d="M2 9 C 40 5, 130 6, 190 8 S 280 5, 298 8 L 298 11 C 230 10, 140 12, 80 10 S 20 12, 2 12 Z"/></svg>
               </h2>
-              <p class="status mono"><span class="status-dot" aria-hidden="true"></span>Early learning build · completed · built solo</p>
+              <p class="status mono"><span class="status-dot" aria-hidden="true"></span>Early learning build · built solo · tracking clip and results in progress</p>
             </header>
             <p class="lede" data-reveal>
-              A Raspberry Pi 5 with a camera finds a colored object in the image and turns a servo so the camera follows it along one axis. I built it before I had touched Arduino, to learn the Pi, Linux and computer vision. It is a learning project, not a finished closed-loop controller.
+              A Raspberry Pi 5 with a camera finds a colored object in the image and turns a servo so the camera follows it along one axis. I built it before I had touched Arduino, to learn the Pi, Linux and computer vision. The loop is a simple proportional controller: the servo turns 0.05° for every pixel the target sits off center, and holds still within 20 pixels.
             </p>
             <div class="two-col">
               <div data-reveal>
                 <h3 class="sub mono">How it works</h3>
                 <ul class="plain">
-                  <li>Raspberry Pi 5 running headless, controlled over SSH.</li>
-                  <li>An Arducam captures frames on a background thread, so the main loop always has the newest one.</li>
+                  <li>Raspberry Pi 5 running headless over SSH, or started at boot as a systemd service.</li>
+                  <li>Picamera2 captures Arducam frames on a background thread, with a USB-camera fallback, so the loop always works on the newest frame.</li>
                   <li>OpenCV thresholds the image by color, picks the largest contour and computes its center point.</li>
-                  <li>The horizontal distance from the image center drives an SG90 servo toward the target.</li>
+                  <li>The horizontal distance from the image center drives an SG90 servo toward the target, using the Pi 5's hardware PWM on GPIO 18 with a software-PWM fallback.</li>
                 </ul>
               </div>
               <div data-reveal>
@@ -283,18 +283,18 @@
                 <ul class="plain">
                   <li>Working on a headless Linux machine over SSH.</li>
                   <li>Basic image processing: thresholding, detection, centroids.</li>
-                  <li>Lighting changes made the detected center jump; a tighter color range and averaging steadied it.</li>
+                  <li>Lighting changes made the detected center jump; a tighter color range, set with an HSV tuning tool, plus mask clean-up and a minimum blob size steadied it.</li>
                   <li>My first feedback loop: measure the error, move to reduce it.</li>
                 </ul>
               </div>
             </div>
             <ul class="tags tags-gap mono" data-reveal>
-              <li>Raspberry Pi 5</li><li>Python</li><li>OpenCV</li><li>GPIO · PWM</li><li>SG90 servo</li><li>Linux · SSH</li>
+              <li>Raspberry Pi 5</li><li>Python</li><li>OpenCV</li><li>Picamera2</li><li>GPIO · PWM</li><li>SG90 servo</li><li>Linux · SSH</li><li>systemd</li>
             </ul>
             <!-- TODO: replace with real media/code when available -->
             <ul class="slots slots-gap mono" data-reveal>
               <li>Tracking clip<span>coming soon</span></li>
-              <li>Code<span>coming soon</span></li>
+              <li><a href="https://github.com/Norbu-Khangsampa/pi_sentinel" target="_blank" rel="noopener">Code<span>pi_sentinel</span></a></li>
             </ul>
           </div>
         </div>
