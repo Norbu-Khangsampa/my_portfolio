@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T18:23:27+00:00",
+  "title": "Design System: Tenzin Norbu Gurung — Portfolio",
+  "extensions": {
+    "colorMeta": {
+      "washi": {
+        "role": "neutral",
+        "displayName": "Washi",
+        "canonical": "oklch(92.5% 0.011 89.7)",
+        "tonalRamp": [
+          "oklch(15% 0.005 89.7)",
+          "oklch(25% 0.006 89.7)",
+          "oklch(35% 0.008 89.7)",
+          "oklch(45% 0.010 89.7)",
+          "oklch(55% 0.011 89.7)",
+          "oklch(68% 0.009 89.7)",
+          "oklch(82% 0.007 89.7)",
+          "oklch(95% 0.005 89.7)"
+        ]
+      },
+      "washi-deep": {
+        "role": "neutral",
+        "displayName": "Deep Washi",
+        "canonical": "oklch(89.2% 0.014 88.7)",
+        "tonalRamp": [
+          "oklch(15% 0.006 88.7)",
+          "oklch(25% 0.008 88.7)",
+          "oklch(35% 0.010 88.7)",
+          "oklch(45% 0.012 88.7)",
+          "oklch(55% 0.014 88.7)",
+          "oklch(68% 0.012 88.7)",
+          "oklch(82% 0.009 88.7)",
+          "oklch(95% 0.006 88.7)"
+        ]
+      },
+      "sumi": {
+        "role": "neutral",
+        "displayName": "Sumi",
+        "canonical": "oklch(22.4% 0.007 67.4)",
+        "tonalRamp": [
+          "oklch(15% 0.003 67.4)",
+          "oklch(25% 0.004 67.4)",
+          "oklch(35% 0.005 67.4)",
+          "oklch(45% 0.006 67.4)",
+          "oklch(55% 0.007 67.4)",
+          "oklch(68% 0.006 67.4)",
+          "oklch(82% 0.004 67.4)",
+          "oklch(95% 0.003 67.4)"
+        ]
+      },
+      "sumi-soft": {
+        "role": "neutral",
+        "displayName": "Soft Sumi",
+        "canonical": "oklch(44.1% 0.014 79.7)",
+        "tonalRamp": [
+          "oklch(15% 0.006 79.7)",
+          "oklch(25% 0.008 79.7)",
+          "oklch(35% 0.010 79.7)",
+          "oklch(45% 0.012 79.7)",
+          "oklch(55% 0.014 79.7)",
+          "oklch(68% 0.012 79.7)",
+          "oklch(82% 0.009 79.7)",
+          "oklch(95% 0.006 79.7)"
+        ]
+      },
+      "vermilion": {
+        "role": "primary",
+        "displayName": "Seal Vermilion",
+        "canonical": "oklch(56.4% 0.176 31.8)",
+        "tonalRamp": [
+          "oklch(15% 0.074 31.8)",
+          "oklch(25% 0.099 31.8)",
+          "oklch(35% 0.125 31.8)",
+          "oklch(45% 0.151 31.8)",
+          "oklch(55% 0.176 31.8)",
+          "oklch(68% 0.143 31.8)",
+          "oklch(82% 0.107 31.8)",
+          "oklch(95% 0.074 31.8)"
+        ]
+      },
+      "vermilion-ink": {
+        "role": "primary",
+        "displayName": "Vermilion Ink",
+        "canonical": "oklch(49.2% 0.158 31.5)",
+        "tonalRamp": [
+          "oklch(15% 0.066 31.5)",
+          "oklch(25% 0.089 31.5)",
+          "oklch(35% 0.112 31.5)",
+          "oklch(45% 0.135 31.5)",
+          "oklch(55% 0.158 31.5)",
+          "oklch(68% 0.128 31.5)",
+          "oklch(82% 0.096 31.5)",
+          "oklch(95% 0.066 31.5)"
+        ]
+      },
+      "aizome": {
+        "role": "secondary",
+        "displayName": "Aizome Indigo",
+        "canonical": "oklch(38.4% 0.075 252.7)",
+        "tonalRamp": [
+          "oklch(15% 0.031 252.7)",
+          "oklch(25% 0.042 252.7)",
+          "oklch(35% 0.053 252.7)",
+          "oklch(45% 0.064 252.7)",
+          "oklch(55% 0.075 252.7)",
+          "oklch(68% 0.060 252.7)",
+          "oklch(82% 0.045 252.7)",
+          "oklch(95% 0.031 252.7)"
+        ]
+      },
+      "ochre": {
+        "role": "tertiary",
+        "displayName": "Faded Ochre",
+        "canonical": "oklch(46.4% 0.077 83.3)",
+        "tonalRamp": [
+          "oklch(15% 0.032 83.3)",
+          "oklch(25% 0.044 83.3)",
+          "oklch(35% 0.055 83.3)",
+          "oklch(45% 0.066 83.3)",
+          "oklch(55% 0.077 83.3)",
+          "oklch(68% 0.063 83.3)",
+          "oklch(82% 0.047 83.3)",
+          "oklch(95% 0.032 83.3)"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night Ink-Blue",
+        "canonical": "oklch(21.6% 0.029 257.5)",
+        "tonalRamp": [
+          "oklch(15% 0.012 257.5)",
+          "oklch(25% 0.016 257.5)",
+          "oklch(35% 0.021 257.5)",
+          "oklch(45% 0.025 257.5)",
+          "oklch(55% 0.029 257.5)",
+          "oklch(68% 0.024 257.5)",
+          "oklch(82% 0.018 257.5)",
+          "oklch(95% 0.012 257.5)"
+        ]
+      },
+      "night-deep": {
+        "role": "neutral",
+        "displayName": "Deeper Night",
+        "canonical": "oklch(25.0% 0.036 258.9)",
+        "tonalRamp": [
+          "oklch(15% 0.015 258.9)",
+          "oklch(25% 0.020 258.9)",
+          "oklch(35% 0.026 258.9)",
+          "oklch(45% 0.031 258.9)",
+          "oklch(55% 0.036 258.9)",
+          "oklch(68% 0.029 258.9)",
+          "oklch(82% 0.022 258.9)",
+          "oklch(95% 0.015 258.9)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "oklch(91.1% 0.019 86.1)",
+        "tonalRamp": [
+          "oklch(15% 0.008 86.1)",
+          "oklch(25% 0.010 86.1)",
+          "oklch(35% 0.013 86.1)",
+          "oklch(45% 0.016 86.1)",
+          "oklch(55% 0.019 86.1)",
+          "oklch(68% 0.015 86.1)",
+          "oklch(82% 0.011 86.1)",
+          "oklch(95% 0.008 86.1)"
+        ]
+      },
+      "paper-soft": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "oklch(74.8% 0.009 247.9)",
+        "tonalRamp": [
+          "oklch(15% 0.004 247.9)",
+          "oklch(25% 0.005 247.9)",
+          "oklch(35% 0.006 247.9)",
+          "oklch(45% 0.008 247.9)",
+          "oklch(55% 0.009 247.9)",
+          "oklch(68% 0.007 247.9)",
+          "oklch(82% 0.006 247.9)",
+          "oklch(95% 0.004 247.9)"
+        ]
+      },
+      "vermilion-glow": {
+        "role": "primary",
+        "displayName": "Vermilion Glow",
+        "canonical": "oklch(70.7% 0.148 33.0)",
+        "tonalRamp": [
+          "oklch(15% 0.062 33.0)",
+          "oklch(25% 0.083 33.0)",
+          "oklch(35% 0.105 33.0)",
+          "oklch(45% 0.127 33.0)",
+          "oklch(55% 0.148 33.0)",
+          "oklch(68% 0.120 33.0)",
+          "oklch(82% 0.090 33.0)",
+          "oklch(95% 0.062 33.0)"
+        ]
+      },
+      "aizome-light": {
+        "role": "secondary",
+        "displayName": "Pale Aizome",
+        "canonical": "oklch(74.4% 0.057 252.8)",
+        "tonalRamp": [
+          "oklch(15% 0.024 252.8)",
+          "oklch(25% 0.032 252.8)",
+          "oklch(35% 0.040 252.8)",
+          "oklch(45% 0.049 252.8)",
+          "oklch(55% 0.057 252.8)",
+          "oklch(68% 0.046 252.8)",
+          "oklch(82% 0.035 252.8)",
+          "oklch(95% 0.024 252.8)"
+        ]
+      },
+      "ochre-light": {
+        "role": "tertiary",
+        "displayName": "Lamp Ochre",
+        "canonical": "oklch(75.4% 0.102 82.5)",
+        "tonalRamp": [
+          "oklch(15% 0.043 82.5)",
+          "oklch(25% 0.057 82.5)",
+          "oklch(35% 0.072 82.5)",
+          "oklch(45% 0.087 82.5)",
+          "oklch(55% 0.102 82.5)",
+          "oklch(68% 0.083 82.5)",
+          "oklch(82% 0.062 82.5)",
+          "oklch(95% 0.043 82.5)"
+        ]
+      },
+      "seal-paper": {
+        "role": "neutral",
+        "displayName": "Seal Paper",
+        "canonical": "oklch(95.0% 0.011 84.6)",
+        "tonalRamp": [
+          "oklch(15% 0.005 84.6)",
+          "oklch(25% 0.006 84.6)",
+          "oklch(35% 0.008 84.6)",
+          "oklch(45% 0.010 84.6)",
+          "oklch(55% 0.011 84.6)",
+          "oklch(68% 0.009 84.6)",
+          "oklch(82% 0.007 84.6)",
+          "oklch(95% 0.005 84.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero name only, on the brush slash."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles with a brush underline."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Node, problem and callout headings."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Opening paragraph of each section; hero pitch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text at 65ch measure."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase mono metadata: nav, status, track lines, tags, buttons."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "The one key figure of a section, e.g. 2,000 ms."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "beat",
+        "value": "706ms",
+        "purpose": "One beat at 85 BPM; base unit for all durations."
+      },
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.22, 0.61, 0.36, 1)",
+        "purpose": "Single easing for every transition and animation."
+      },
+      {
+        "name": "half-beat",
+        "value": "353ms",
+        "purpose": "Button colour floods and stagger step."
+      },
+      {
+        "name": "rise",
+        "value": "opacity 0→1, translateY(10px)→0 over 1.4 beats",
+        "purpose": "Hero load-in and section reveal on scroll."
+      },
+      {
+        "name": "brush-draw",
+        "value": "clip-path inset left to right over 2–2.2 beats",
+        "purpose": "Brush slash and title strokes drawing in."
+      },
+      {
+        "name": "record-spin",
+        "value": "16s linear, runs only on hover",
+        "purpose": "Hero record turns while the pointer rests on it."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "767px"
+      },
+      {
+        "name": "tablet",
+        "value": "900px"
+      },
+      {
+        "name": "laptop",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action in a group (Email). Sumi fill that floods to seal vermilion on hover.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Email</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.6rem 1.1rem; border: 1.5px solid var(--text); background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background-color 353ms var(--ease), color 353ms var(--ease), border-color 353ms var(--ease); } .ds-btn-primary { background: var(--text); color: var(--bg); } .ds-btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .ds-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined ink button for secondary links (LinkedIn, GitHub); floods to sumi on hover.",
+      "html": "<a class=\"ds-btn\" href=\"#\">GitHub</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.6rem 1.1rem; border: 1.5px solid var(--text); background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background-color 353ms var(--ease), color 353ms var(--ease), border-color 353ms var(--ease); } .ds-btn:hover { background: var(--text); color: var(--bg); } .ds-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }"
+    },
+    {
+      "name": "Pending Button",
+      "kind": "button",
+      "refersTo": "button-pending",
+      "description": "Dashed, inert placeholder for something that does not exist yet.",
+      "html": "<span class=\"ds-btn ds-btn-pending\" aria-disabled=\"true\">Résumé · soon</span>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.6rem 1.1rem; border: 1.5px solid var(--text); background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background-color 353ms var(--ease), color 353ms var(--ease), border-color 353ms var(--ease); } .ds-btn-pending { border-style: dashed; border-color: var(--rule); color: var(--text-muted); cursor: default; }"
+    },
+    {
+      "name": "Site Navigation",
+      "kind": "nav",
+      "description": "Mono nav links with a vermilion underline on hover, plus the square theme toggle.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Projects</a><a href=\"#\">Research</a><a href=\"#\">Contact</a><button class=\"ds-toggle\" type=\"button\">Light</button></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 1.4rem; font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); } .ds-nav a { color: inherit; text-decoration: none; padding: 0.5rem 0; border-bottom: 2px solid transparent; transition: border-color 706ms var(--ease); } .ds-nav a:hover { border-bottom-color: var(--accent); } .ds-nav a:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; } .ds-toggle { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--text); background: none; border: 1px solid var(--rule); padding: 0.45rem 0.7rem; min-height: 2.2rem; cursor: pointer; border-radius: 0; } .ds-toggle:hover { border-color: var(--text); } .ds-toggle:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }"
+    },
+    {
+      "name": "Tag Credit Line",
+      "kind": "chip",
+      "description": "Skills as a run-on mono credit line with vermilion-ink middots, not boxed chips.",
+      "html": "<ul class=\"ds-tags\"><li>Embedded C · AVR</li><li>State machines</li><li>PWM motor drive</li><li>MQTT · Mosquitto</li></ul>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.9; color: var(--text); } .ds-tags li + li::before { content: \"·\"; display: inline-block; width: 1.6rem; text-align: center; color: var(--accent-text); }"
+    },
+    {
+      "name": "Architecture Node",
+      "kind": "card",
+      "refersTo": "diagram-node",
+      "description": "Flat raised-paper block in the signal-chain diagram; vermilion top border marks the edge layer.",
+      "html": "<div class=\"ds-node ds-node-edge\"><p class=\"ds-node-layer\">Edge</p><h3>Arduino Uno R3</h3><p>Firmware in C: a 4-state machine that stops the motor if the gateway goes quiet.</p></div>",
+      "css": ".ds-node { max-width: 18rem; padding: 1.1rem 1.2rem 1.2rem; background: var(--bg-raised); border-top: 2px solid var(--text); color: var(--text); font-family: var(--font-body); } .ds-node-edge { border-top-color: var(--accent); } .ds-node-layer { margin: 0 0 0.5rem; font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); } .ds-node h3 { margin: 0 0 0.4rem; font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); line-height: 1.2; } .ds-node p:last-child { margin: 0; font-size: var(--step--1); line-height: 1.6; }"
+    },
+    {
+      "name": "Fail-safe Callout",
+      "kind": "custom",
+      "description": "One big mono numeral and its explanation, held by a vermilion left bar.",
+      "html": "<div class=\"ds-failsafe\"><p class=\"ds-failsafe-num\">2,000<span> ms</span></p><div><h3>The fail-safe</h3><p>No heartbeat for 2,000 ms and the firmware stops the motor.</p></div></div>",
+      "css": ".ds-failsafe { display: grid; grid-template-columns: auto 1fr; gap: 1rem 2.5rem; align-items: center; padding: 1.6rem 0 1.6rem 1.6rem; border-left: 0.4rem solid var(--accent); color: var(--text); font-family: var(--font-body); } .ds-failsafe-num { margin: 0; font-family: var(--font-mono); font-size: var(--step-5); font-weight: 500; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; } .ds-failsafe-num span { font-size: 0.4em; letter-spacing: 0.08em; color: var(--text-muted); } .ds-failsafe h3 { margin: 0 0 0.4rem; font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); } .ds-failsafe p { margin: 0; }"
+    },
+    {
+      "name": "Placeholder Slot",
+      "kind": "custom",
+      "description": "Dashed tile for media that does not exist yet; honest, intentionally unfinished.",
+      "html": "<ul class=\"ds-slots\"><li>90-second demo video<span>coming soon</span></li></ul>",
+      "css": ".ds-slots { margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); } .ds-slots li { display: flex; flex-direction: column; gap: 0.3rem; max-width: 16rem; padding: 0.9rem 1rem; border: 1px dashed var(--rule); line-height: 1.5; } .ds-slots span { color: var(--text-muted); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Ink & Groove",
+    "overview": "The page is a hand-printed record sleeve for an engineer. Two traditions carry equal weight. The **ink** side is sumi black on washi paper: a heavy Mincho serif, rough-edged brush strokes, a vermilion hanko seal and a faint paper grain over everything. The **groove** side is the vinyl record: the work is sequenced as tracks (\"Side A · 01\"), skills are set as liner-note credits, the hero holds a record half off the page, and motion is timed to one beat at 85 BPM. Neither side is decoration for its own sake; both are ways of making precise technical content feel made by a person.\n\nDensity is calm and editorial. A twelve-column grid keeps a vertical section label in the left margin and deliberately leaves the right side open. Surfaces are flat: depth comes from tone (paper vs. raised paper) and hairline rules, never shadows. The dark theme is not an inversion but a late-night listening session on deep ink-blue, with the vermilion warmed to a glow.\n\nComponents should feel **tactile and confident**: square, inked, decisive. Hover states commit fully (a button floods with ink or seal red rather than tinting), and the few moving parts (the record, the brush draw-in, the seal straightening) respond physically to the visitor.\n\nRejected directions: the generic SaaS developer portfolio (gradient hero, rounded glass cards, skill-percentage bars, icon grids); kitsch Japanese cliché (cherry blossoms, torii, lanterns, anime styling, faux-calligraphy body fonts); and the dark-neon \"hacker\" look (terminal green, glitch, matrix rain).",
+    "keyCharacteristics": [
+      "Washi and sumi base, one vermilion seal accent, indigo and ochre as quiet supports.",
+      "Three voices of type: brushed Mincho display, geometric Syne body, uppercase Plex Mono labels.",
+      "Square corners everywhere; hairline and dotted rules instead of boxes.",
+      "Record-sleeve structure: tracks, sides, credits, \"last pressed\".",
+      "Slow, beat-based motion that is fully disabled under reduced motion."
+    ],
+    "rules": [
+      {
+        "name": "The One Seal Rule",
+        "body": "Vermilion is the only saturated colour and it marks things, not areas. No section backgrounds, no tinted panels; if more than one vermilion shape competes in a viewport, remove one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Red Rule",
+        "body": "Small text never uses `vermilion`; it uses `vermilion-ink` (light) or `vermilion-glow` (dark), which pass WCAG AA on both page and raised backgrounds.",
+        "section": "colors"
+      },
+      {
+        "name": "The Token-Only SVG Rule",
+        "body": "Inline SVG colours come from tokens through utility classes (`fill-accent`, `stroke-gold`, `stroke-on-accent`), never hard-coded fills, so both themes stay correct.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Mincho speaks, Syne explains, Plex Mono labels. Never set body copy in Mincho or headings in mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Label Is Metadata Rule",
+        "body": "Anything uppercase-mono is a fact about the content (date, status, layer, unit), not a heading for emphasis.",
+        "section": "typography"
+      },
+      {
+        "name": "The Printed Surface Rule",
+        "body": "Nothing floats. If an element needs separation, give it a rule, a tonal step or a heavier top border, never a shadow or blur.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every colour on a token and every SVG fill on a token class, in both themes.",
+      "**Do** use vermilion as marks (seal, slash, bar, edge border) and the readable red variants for any small text.",
+      "**Do** set metadata (dates, status, units, layers, protocols) in uppercase Plex Mono at 0.72rem with 0.12em tracking.",
+      "**Do** keep corners square and separate things with hairline, dotted or dashed rules and tonal steps.",
+      "**Do** time motion in beats of 706ms and give every animation a reduced-motion fallback that shows the final state.",
+      "**Do** mark unfinished things with the dashed pending style instead of hiding or faking them."
+    ],
+    "donts": [
+      "**Don't** add box shadows, blur, glassmorphism, gradients or rounded cards.",
+      "**Don't** introduce skill-percentage bars, icon grids or generic SaaS hero patterns.",
+      "**Don't** use cherry blossoms, torii, lanterns, anime styling or faux-calligraphy fonts; the Japanese influence stays in materials (washi, sumi, hanko, seigaiha), not souvenirs.",
+      "**Don't** use terminal green, glitch effects or matrix-style \"hacker\" imagery.",
+      "**Don't** use vermilion for small text, large fills or section backgrounds.",
+      "**Don't** set body copy in the Mincho display face or headings in mono."
+    ]
+  }
+}
