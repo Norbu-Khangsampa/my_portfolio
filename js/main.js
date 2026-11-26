@@ -32,6 +32,27 @@
   label();
 })();
 
+// Copy the email address. The button stays hidden unless the Clipboard API
+// is available, so the plain address (selectable text) is always the fallback.
+(function () {
+  var btn = document.querySelector('.copy-btn');
+  var status = document.querySelector('.copy-status');
+  if (!btn || !status || !navigator.clipboard || !window.isSecureContext) return;
+
+  var timer;
+  btn.hidden = false;
+  btn.addEventListener('click', function () {
+    navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () {
+      status.textContent = 'Copied';
+    }, function () {
+      status.textContent = 'Copy failed: select the address instead';
+    }).then(function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () { status.textContent = ''; }, 2500);
+    });
+  });
+})();
+
 // Fade sections in as they scroll into view.
 (function () {
   var items = document.querySelectorAll('[data-reveal]');

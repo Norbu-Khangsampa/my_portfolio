@@ -282,10 +282,11 @@ a.btn-primary:hover { background: var(--accent); border-color: var(--accent); co
 
 /* ---------- Motion ---------- */
 /* Brush strokes draw in left to right: the slash on load, title strokes on scroll.
+   The slash is the hero's one moving part; the hero text is there from first paint.
    Without JS they are simply there. */
 .js .slash {
   clip-path: inset(0 100% 0 0);
-  animation: brush calc(var(--beat) * 2.2) var(--ease) calc(var(--beat) * 1.2) forwards;
+  animation: brush calc(var(--beat) * 1.6) var(--ease) calc(var(--beat) * 0.3) forwards;
 }
 @keyframes brush { to { clip-path: inset(0 0 0 0); } }
 
@@ -294,15 +295,6 @@ a.btn-primary:hover { background: var(--accent); border-color: var(--accent); co
   transition: clip-path calc(var(--beat) * 2) var(--ease) calc(var(--beat) / 2);
 }
 .js [data-reveal].is-in .stroke { clip-path: inset(0 0 0 0); }
-
-/* Hero items fade in on load. Only when JS is present. */
-.js .rise {
-  opacity: 0;
-  transform: translateY(10px);
-  animation: rise calc(var(--beat) * 1.4) var(--ease) forwards;
-  animation-delay: calc(var(--i, 0) * var(--beat) / 2);
-}
-@keyframes rise { to { opacity: 1; transform: none; } }
 
 /* Sections fade in on scroll (class added by main.js) */
 .js [data-reveal] {
@@ -318,7 +310,7 @@ a.btn-primary:hover { background: var(--accent); border-color: var(--accent); co
     animation: none !important;
     transition: none !important;
   }
-  .js .rise, .js [data-reveal] { opacity: 1; transform: none; }
+  .js [data-reveal] { opacity: 1; transform: none; }
   .js .slash, .js [data-reveal] .stroke { clip-path: none; }
 }
 
@@ -619,6 +611,47 @@ code {
 
 .contact .actions { margin-top: 1.5rem; }
 
+/* The address as plain, selectable text, for webmail users and
+   machines with no mail app. The copy button only appears when the
+   Clipboard API is available (main.js unhides it). */
+.email-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+.email-addr {
+  font-family: var(--font-mono);
+  font-size: var(--step-0);
+  letter-spacing: 0.02em;
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+.email-addr:hover { color: var(--text); text-decoration-color: var(--accent); }
+.copy-btn {
+  font: inherit;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+  transition: border-color calc(var(--beat) / 2) var(--ease);
+}
+.copy-btn:hover { border-color: var(--text); }
+.copy-btn[hidden] { display: none; }
+.copy-status { color: var(--accent-text); }
+
+.nowrap { white-space: nowrap; }
+
 /* ---------- Seigaiha wave band (the page's one pattern) ---------- */
 .wave-band {
   display: block;
@@ -673,8 +706,14 @@ code {
     padding: 0 0 0 0.6rem;
   }
   .hero-side { display: none; }
-  .site-nav { width: 100%; gap: 0 0.85rem; }
-  .theme-toggle { position: absolute; top: 0.85rem; right: var(--gutter); }
+  /* One-row header: seal, three links, theme toggle. Skills and About
+     stay reachable by scrolling; every target is at least 44px tall. */
+  .site-header { flex-wrap: nowrap; gap: 0.75rem; padding-top: 0.35rem; padding-bottom: 0.35rem; }
+  .hanko { flex: none; width: 2.2rem; height: 2.2rem; }
+  .site-nav { flex-wrap: nowrap; gap: 0 0.9rem; letter-spacing: 0.06em; }
+  .site-nav .nav-extra { display: none; }
+  .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; }
+  .theme-toggle { min-height: 2.75rem; padding: 0.45rem 0.6rem; letter-spacing: 0.06em; }
   .vinyl {
     --v: 13rem;
     top: 0;
