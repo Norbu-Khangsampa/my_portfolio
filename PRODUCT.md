@@ -42,6 +42,7 @@ Embedded motion control with safety owned at the edge: firmware at the motor, a 
 
 - Name: Tenzin Norbu Gurung; goes by "Tenzo". Initials TG (used in the site's seal mark).
 - Voice: first person, plain and specific, short sentences, concrete numbers and part names over adjectives.
+- No AI-template copy: no buzzwords ("passionate", "leveraging", "cutting-edge"), no emoji bullets, no vague claims. Every project line says what was built, with what, and what it does.
 - **Honesty is binding.** Never overstate status, results, scope or ownership. Keep explicit labels such as "not built yet", "proposal stage, no experimental results", "early learning build", "built solo" and "coming soon".
 
 ## Evidence on Hand
