@@ -65,7 +65,7 @@ spacing:
   section: "clamp(4rem, 11vh, 7.5rem)"
   block: "3rem"
   max-width: "80rem"
-  measure: "65ch"
+  measure: "54ch"
 components:
   button-primary:
     backgroundColor: "{colors.sumi}"
@@ -75,7 +75,7 @@ components:
     padding: "0.6rem 1.1rem"
     height: "2.75rem"
   button-primary-hover:
-    backgroundColor: "{colors.vermilion}"
+    backgroundColor: "{colors.vermilion-ink}"
     textColor: "{colors.seal-paper}"
   button-secondary:
     backgroundColor: "{colors.washi}"
@@ -171,8 +171,8 @@ The root is 17px (`html { font-size: 106.25% }`) with a single 1.25 ratio scale 
 - **Display** (Mincho 800, fluid ~52–101px, line-height 1): the name in the hero only, sitting on the brush slash.
 - **Headline** (Mincho 800, fluid ~33–52px, line-height 1.15, balanced wrap, max 22em): section titles, underlined by a rough brush stroke. A smaller variant (~27–41px) serves long titles.
 - **Title** (Mincho 800, 1.25rem): diagram node names, problem headings, callout headings (1.563rem).
-- **Lede** (Syne 400, 1.25rem, line-height 1.65, max 65ch): the opening paragraph of each section and the hero pitch.
-- **Body** (Syne 400, 1rem, line-height 1.7, max 65ch): running text; dense detail drops to 0.85rem.
+- **Lede** (Syne 400, 1.25rem, line-height 1.65, max 54ch): the opening paragraph of each section and the hero pitch.
+- **Body** (Syne 400, 1rem, line-height 1.7, max 54ch, about 70–75 characters): running text; dense detail drops to 0.85rem.
 - **Label** (Plex Mono 400, 0.72rem, 0.12em tracking, uppercase, tabular numerals): nav, kickers, track lines, status lines, sub-heads, spec keys, tags, buttons, footer.
 - **Numeral** (Plex Mono 500, fluid ~41–65px, tight tracking): the single hero figure of a section, such as the 2,000 ms timeout.
 
@@ -207,9 +207,9 @@ Square corners throughout (0 radius); the only curves are the record and the sei
 ### Buttons
 Inked and decisive; each hover is a full flood, not a tint.
 - **Shape:** square (0), 1.5px solid text-colour border, min height 2.75rem.
-- **Primary:** sumi fill with washi label (inverts in dark). Hover floods to seal vermilion with seal-paper text. Used once per group, for Email.
+- **Primary:** sumi fill with washi label (inverts in dark). Hover floods to Vermilion Ink (5.8:1 under the seal-paper label; plain vermilion is only 4.3:1). Used once per group, for Email.
 - **Secondary:** paper fill with sumi border and label; hover floods to sumi.
-- **Pending:** dashed rule-colour border, muted text, no hover, `aria-disabled`. For things that don't exist yet ("Résumé · soon").
+- **Pending:** dashed rule-colour border, muted text, no hover, a plain `<span>` (not a link). For things that don't exist yet ("Résumé · soon").
 - **Focus:** 2px readable-red outline at 3px offset.
 - **Transition:** colour change over half a beat (353ms).
 

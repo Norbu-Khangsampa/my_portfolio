@@ -9,7 +9,7 @@
   --sumi: #1E1B18;
   --sumi-soft: #57524A;
   --vermilion: #C8402A;        /* seal red: shapes and large marks only */
-  --vermilion-ink: #A8311F;    /* readable vermilion for small text on washi */
+  --vermilion-ink: #A8311F;    /* readable vermilion for small text on washi, and a fill under small light text */
   --aizome: #24456A;           /* indigo */
   --ochre: #6E5520;            /* faded gold, darkened for text on washi */
 
@@ -30,6 +30,7 @@
   --rule: rgba(30, 27, 24, 0.24);
   --accent: var(--vermilion);
   --accent-text: var(--vermilion-ink);
+  --accent-deep: var(--vermilion-ink);  /* fill behind small seal-paper text, both themes */
   --link: var(--aizome);
   --gold: var(--ochre);
   --on-accent: var(--seal-paper);
@@ -55,7 +56,7 @@
   --step-6: 3.815rem;
   --step-7: 4.768rem;
   --step-8: 5.96rem;
-  --measure: 65ch;
+  --measure: 54ch;            /* about 70-75 characters of Syne per line */
 
   /* Motion: slow and calm */
   --beat: 706ms;               /* one beat at 85 BPM */

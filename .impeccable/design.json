@@ -328,9 +328,9 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one main action in a group (Email). Sumi fill that floods to seal vermilion on hover.",
+      "description": "The one main action in a group (Email). Sumi fill that floods to Vermilion Ink on hover.",
       "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Email</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.6rem 1.1rem; border: 1.5px solid var(--text); background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background-color 353ms var(--ease), color 353ms var(--ease), border-color 353ms var(--ease); } .ds-btn-primary { background: var(--text); color: var(--bg); } .ds-btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); } .ds-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }"
+      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.6rem 1.1rem; border: 1.5px solid var(--text); background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background-color 353ms var(--ease), color 353ms var(--ease), border-color 353ms var(--ease); } .ds-btn-primary { background: var(--text); color: var(--bg); } .ds-btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--on-accent); } .ds-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }"
     },
     {
       "name": "Secondary Button",
@@ -345,7 +345,7 @@
       "kind": "button",
       "refersTo": "button-pending",
       "description": "Dashed, inert placeholder for something that does not exist yet.",
-      "html": "<span class=\"ds-btn ds-btn-pending\" aria-disabled=\"true\">Résumé · soon</span>",
+      "html": "<span class=\"ds-btn ds-btn-pending\">Résumé · soon</span>",
       "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.6rem 1.1rem; border: 1.5px solid var(--text); background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background-color 353ms var(--ease), color 353ms var(--ease), border-color 353ms var(--ease); } .ds-btn-pending { border-style: dashed; border-color: var(--rule); color: var(--text-muted); cursor: default; }"
     },
     {
