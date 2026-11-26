@@ -94,9 +94,6 @@
             <li><a class="btn btn-primary" href="mailto:norbukhangsampa11@gmail.com">Email</a></li>
             <li><a class="btn" href="https://www.linkedin.com/in/tenzin-gurung-b2abba362/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
             <li><a class="btn" href="https://github.com/Norbu-Khangsampa" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <!-- TODO: when assets/resume.pdf exists, replace this span with:
-                 <a class="btn" href="assets/resume.pdf">Résumé</a> -->
-            <li><span class="btn btn-pending">Résumé · soon</span></li>
           </ul>
         </div>
 
@@ -133,21 +130,21 @@
       </div>
 
       <p class="now mono">
-        <span class="now-label"><span class="now-dot" aria-hidden="true"></span>Now building</span>
-        <a href="#motor-testbed">Side A · 01 — Motor Testbed · 2026</a>
+        <span class="now-label"><span class="now-dot" aria-hidden="true"></span>Featured build</span>
+        <a href="#motor-testbed">Project 01 — Motor Testbed · 2026</a>
       </p>
     </section>
 
-    <!-- ============ SIDE A: BUILT PROJECTS ============ -->
+    <!-- ============ PROJECTS ============ -->
     <div class="side" id="projects">
 
-      <!-- Side A · 01 — Motor testbed -->
+      <!-- Project 01 — Motor testbed -->
       <section class="section" id="motor-testbed" aria-labelledby="motor-title">
         <div class="frame">
           <p class="v-label mono">Projects</p>
           <div class="body body-wide">
             <header class="section-head" data-reveal>
-              <p class="track mono"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Side A · 01 — Motor Testbed · 2026</p>
+              <p class="track mono"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Project 01 — Motor Testbed · 2026</p>
               <h2 class="section-title" id="motor-title">Edge-to-gateway motor control &amp; telemetry testbed
                 <svg class="stroke" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#rough)" d="M2 8 C 50 3, 120 4, 180 6 S 270 4, 298 7 L 298 10 C 240 9, 150 12, 90 11 S 20 13, 2 11 Z"/></svg>
               </h2>
@@ -196,24 +193,27 @@
               </div>
             </div>
 
-            <h3 class="sub mono" data-reveal>Problems I solved</h3>
+            <details class="detail" data-reveal>
+              <summary class="detail-summary mono">Engineering detail: problems solved, hardware, skills</summary>
+
+            <h3 class="sub mono">Problems I solved</h3>
             <ol class="problems">
-              <li data-reveal>
+              <li>
                 <p class="problem-n mono">01.1</p>
                 <h4>The knob and the web slider fought each other</h4>
                 <p>Two inputs wanted to set one speed, and electrical noise on the knob reading could look like a turn. The firmware averages eight knob readings, and the knob only takes back control from the web slider after a turn of more than 75 counts (out of 1023), so noise leaves the web setting alone.</p>
               </li>
-              <li data-reveal>
+              <li>
                 <p class="problem-n mono">01.2</p>
                 <h4>The motor had to stop if the computer side died</h4>
                 <p>I put the heartbeat timeout and fault lockout in the firmware instead of trusting the PC. The part that can fail is not the part responsible for stopping.</p>
               </li>
-              <li data-reveal>
+              <li>
                 <p class="problem-n mono">01.3</p>
                 <h4>A background tab tripped the safety net</h4>
                 <p>Browsers slow down timers in tabs you aren't looking at, so the heartbeat went quiet and the motor stopped. In the direct-serial version I moved the heartbeat tick into a Web Worker, which keeps its timing. The MQTT dashboard doesn't have this fix yet.</p>
               </li>
-              <li data-reveal>
+              <li>
                 <p class="problem-n mono">01.4</p>
                 <h4>The if/else chain kept growing</h4>
                 <p>I rewrote the firmware as an explicit state machine with switch/case. The behaviour became predictable and much easier to debug.</p>
@@ -221,7 +221,7 @@
             </ol>
 
             <div class="two-col">
-              <div data-reveal>
+              <div>
                 <h3 class="sub mono">Hardware</h3>
                 <ul class="spec mono">
                   <li><span>Controller</span><span>Elegoo Uno R3</span></li>
@@ -232,7 +232,7 @@
                   <li><span>Load</span><span>Small DC motor on its own supply · shared ground</span></li>
                 </ul>
               </div>
-              <div data-reveal>
+              <div>
                 <h3 class="sub mono">Skills shown</h3>
                 <ul class="tags mono">
                   <li>Embedded C · AVR</li><li>State machines</li><li>PWM motor drive</li><li>Transistor switching</li><li>Serial protocols</li><li>Python</li><li>MQTT · Mosquitto</li><li>Flask</li><li>Raspberry Pi · Linux</li><li>Fail-safe design</li>
@@ -240,26 +240,26 @@
               </div>
             </div>
 
-            <h3 class="sub mono" data-reveal>Media &amp; code</h3>
-            <!-- TODO: replace each slot with the real link/media when it exists -->
+            </details>
+
+            <h3 class="sub mono" data-reveal>Code</h3>
             <ul class="slots mono" data-reveal>
-              <li><a href="https://github.com/Norbu-Khangsampa/arduno_project1" target="_blank" rel="noopener">GitHub repo<span>arduno_project1</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-              <li>90-second demo video<span>coming soon</span></li>
-              <li>Breadboard &amp; Pi photo<span>coming soon</span></li>
-              <li>Stop-time test · 20 trials<span>coming soon</span></li>
+              <li><a href="https://github.com/Norbu-Khangsampa/arduno_project1" target="_blank" rel="noopener">GitHub repo<span>Arduino Motor Control</span><span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
+            <!-- TODO: add each item when it is public -->
+            <p class="pending-line" data-reveal><span class="pending-mark" aria-hidden="true"></span>In progress, not public yet: a stop-time test over 20 trials, a 90-second demo video and a breadboard photo.</p>
 
             <p class="next" data-reveal><span class="mono">Next</span> Closed-loop speed control with an encoder motor and a PI loop. Not built yet.</p>
           </div>
         </div>
       </section>
 
-      <!-- Side A · 02 — Pi Sentinel -->
+      <!-- Project 02 — Pi Sentinel -->
       <section class="section section-joined" id="sentinel" aria-labelledby="sentinel-title">
         <div class="frame">
           <div class="body">
             <header class="section-head" data-reveal>
-              <p class="track mono"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Side A · 02 — Pi Sentinel · 2026</p>
+              <p class="track mono"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Project 02 — Pi Sentinel · 2026</p>
               <h2 class="section-title section-title-sm" id="sentinel-title">Computer-vision tracking prototype
                 <svg class="stroke" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#rough)" d="M2 9 C 40 5, 130 6, 190 8 S 280 5, 298 8 L 298 11 C 230 10, 140 12, 80 10 S 20 12, 2 12 Z"/></svg>
               </h2>
@@ -291,39 +291,43 @@
             <ul class="tags tags-gap mono" data-reveal>
               <li>Raspberry Pi 5</li><li>Python</li><li>OpenCV</li><li>Picamera2</li><li>GPIO · PWM</li><li>SG90 servo</li><li>Linux · SSH</li><li>systemd</li>
             </ul>
-            <!-- TODO: replace with real media/code when available -->
             <ul class="slots slots-gap mono" data-reveal>
-              <li>Tracking clip<span>coming soon</span></li>
-              <li><a href="https://github.com/Norbu-Khangsampa/pi_sentinel" target="_blank" rel="noopener">Code<span>pi_sentinel</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href="https://github.com/Norbu-Khangsampa/pi_sentinel" target="_blank" rel="noopener">Code<span>Pi Sentinel</span><span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
+            <!-- TODO: add the clip and results when they are public -->
+            <p class="pending-line" data-reveal><span class="pending-mark" aria-hidden="true"></span>In progress, not public yet: a tracking clip and recorded tracking and camera-throughput results.</p>
           </div>
         </div>
       </section>
     </div>
 
-    <!-- ============ SIDE B: RESEARCH ============ -->
+    <!-- ============ RESEARCH ============ -->
     <section class="section section-alt" id="research" aria-labelledby="research-title">
       <div class="frame">
         <p class="v-label mono">Research</p>
         <div class="body body-narrow">
           <header class="section-head" data-reveal>
-            <p class="track mono"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Side B · 01 — SURE Research · Summer 2026</p>
+            <p class="track mono"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Research — Kent State SURE · Summer 2026</p>
             <h2 class="section-title section-title-sm" id="research-title">Jitter-aware perceptual deadband adaptation for haptic teleoperation over wireless networks
               <svg class="stroke" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#rough)" d="M2 7 C 60 4, 110 9, 170 6 S 260 8, 298 5 L 298 9 C 250 11, 160 9, 100 12 S 30 10, 2 11 Z"/></svg>
             </h2>
-            <p class="status mono"><span class="status-dot" aria-hidden="true"></span>Kent State SURE program · 8 weeks, full-time · with a faculty advisor · proposal stage, no experimental results</p>
+            <p class="status mono"><span class="status-dot" aria-hidden="true"></span>Proposal stage · no experimental results</p>
           </header>
           <p class="lede" data-reveal>
-            In haptic teleoperation an operator feels forces from a remote robot, and that force data is streamed over a network. Perceptual deadband coding cuts the traffic by sending a new sample only when the change is big enough for a person to notice. Over wireless links, jitter (uneven packet timing) is a separate problem from delay, and it is rarely treated as a design target in the encoder. I proposed making the deadband threshold adapt to jitter measured in real time, so the sender backs off when the network gets unsteady. The summer's outcome was a formal research proposal, a background and methodology write-up, and an 8-week implementation roadmap that identifies this gap as a topic worth exploring.
+            In haptic teleoperation an operator feels forces from a remote robot, and that force data is streamed over a network. Perceptual deadband coding cuts the traffic by sending a new sample only when the change is big enough for a person to notice.
           </p>
+          <p data-reveal>
+            Over wireless links, jitter (uneven packet timing) is a separate problem from delay, and it is rarely treated as a design target in the encoder. I proposed making the deadband threshold adapt to jitter measured in real time, so the sender backs off when the network gets unsteady. The summer's outcome was a formal research proposal, a background and methodology write-up, and an 8-week implementation roadmap that identifies this gap as a topic worth exploring.
+          </p>
+          <p data-reveal>Eight weeks, full-time, with a faculty advisor.</p>
         </div>
       </div>
     </section>
 
-    <!-- ============ LINER NOTES: SKILLS & COURSEWORK ============ -->
+    <!-- ============ SKILLS & COURSEWORK ============ -->
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="frame">
-        <p class="v-label mono">Liner notes</p>
+        <p class="v-label mono">Skills</p>
         <div class="body body-wide">
           <header class="section-head" data-reveal>
             <h2 class="section-title" id="skills-title">Skills &amp; coursework
@@ -406,6 +410,8 @@
             <button class="copy-btn mono" type="button" data-copy="norbukhangsampa11@gmail.com" hidden>Copy</button>
             <span class="copy-status mono" role="status" aria-live="polite"></span>
           </p>
+          <!-- TODO: when assets/resume.pdf exists, make this a link: <a href="assets/resume.pdf">Résumé (PDF)</a> -->
+          <p class="pending-line" data-reveal><span class="pending-mark" aria-hidden="true"></span>Résumé: PDF coming soon.</p>
           <ul class="actions mono" data-reveal>
             <li><a class="btn btn-primary" href="mailto:norbukhangsampa11@gmail.com">Email</a></li>
             <li><a class="btn" href="https://www.linkedin.com/in/tenzin-gurung-b2abba362/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>

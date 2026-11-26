@@ -257,13 +257,6 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
 a.btn:hover { background: var(--text); color: var(--bg); }
 .btn-primary { background: var(--text); color: var(--bg); }
 a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--on-accent); }
-.btn-pending {
-  border-style: dashed;
-  border-color: var(--rule);
-  color: var(--text-muted);
-  cursor: default;
-}
-
 /* Vinyl record, part off the right edge */
 .vinyl {
   --v: clamp(18rem, 40vw, 34rem);
@@ -684,6 +677,51 @@ code {
 
 .nowrap { white-space: nowrap; }
 
+/* Engineering detail fold: summary + content, closed by default */
+.detail { margin-top: 3rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.detail-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding: 0.8rem 0;
+  list-style: none;
+  cursor: pointer;
+  color: var(--text);
+}
+.detail-summary::-webkit-details-marker { display: none; }
+.detail-summary::after {
+  content: "";
+  flex: none;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--accent-text);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8.5l4-4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8.5l4-4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform calc(var(--beat) / 2) var(--ease);
+}
+.detail[open] > .detail-summary::after { transform: rotate(180deg); }
+.detail-summary:hover { color: var(--accent-text); }
+.detail > .sub:first-of-type { margin-top: 1.5rem; }
+.detail > .two-col { padding-bottom: 2rem; }
+
+/* Things that are coming but not public yet: one honest line, dashed marker */
+.pending-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  margin: 1.2rem 0 0;
+  color: var(--text-muted);
+  font-size: var(--step--1);
+}
+.pending-mark {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px dashed var(--text-muted);
+}
+
 /* ---------- Seigaiha wave band (the page's one pattern) ---------- */
 .wave-band {
   display: block;
@@ -746,11 +784,16 @@ code {
   .site-nav .nav-extra { display: none; }
   .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; }
   .theme-toggle { min-height: 2.75rem; padding: 0.45rem 0.6rem; letter-spacing: 0.06em; }
+  /* Each heading names its section, so the side label is dropped */
+  .v-label { display: none; }
+  /* The record sits low in the hero, half off the right edge, behind the text */
   .vinyl {
-    --v: 13rem;
-    top: 0;
-    right: -6rem;
-    transform: translateY(-48%);
+    --v: 15rem;
+    top: auto;
+    bottom: -7rem;
+    right: -6.5rem;
+    transform: none;
+    opacity: 0.55;
   }
   .section { scroll-margin-top: 6rem; }
   .side { scroll-margin-top: 6rem; }

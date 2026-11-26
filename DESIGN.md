@@ -87,12 +87,6 @@ components:
   button-secondary-hover:
     backgroundColor: "{colors.sumi}"
     textColor: "{colors.washi}"
-  button-pending:
-    backgroundColor: "{colors.washi}"
-    textColor: "{colors.sumi-soft}"
-    typography: "{typography.label}"
-    rounded: "{rounded.none}"
-    padding: "0.6rem 1.1rem"
   theme-toggle:
     backgroundColor: "{colors.washi}"
     textColor: "{colors.sumi}"
@@ -113,7 +107,7 @@ components:
 
 **Creative North Star: "Ink & Groove"**
 
-The page is a hand-printed record sleeve for an engineer. Two traditions carry equal weight. The **ink** side is sumi black on washi paper: a heavy Mincho serif, rough-edged brush strokes, a vermilion hanko seal and a faint paper grain over everything. The **groove** side is the vinyl record: the work is sequenced as tracks ("Side A · 01"), skills are set as liner-note credits, the hero holds a record half off the page, and motion is timed to one beat at 85 BPM. Neither side is decoration for its own sake; both are ways of making precise technical content feel made by a person.
+The page is a hand-printed record sleeve for an engineer. Two traditions carry equal weight. The **ink** side is sumi black on washi paper: a heavy Mincho serif, rough-edged brush strokes, a vermilion hanko seal and a faint paper grain over everything. The **groove** side is the vinyl record: the hero holds a record half off the page, small disc icons mark each track line, specs are set like track credits, and motion is timed to one beat at 85 BPM. Neither side is decoration for its own sake; both are ways of making precise technical content feel made by a person. Labels that people navigate by use plain words ("Project 01", "Research", "Skills"); the record stays as flavour, never as vocabulary a recruiter must decode.
 
 Density is calm and editorial. A twelve-column grid keeps a vertical section label in the left margin and deliberately leaves the right side open. Surfaces are flat: depth comes from tone (paper vs. raised paper) and hairline rules, never shadows. The dark theme is not an inversion but a late-night listening session on deep ink-blue, with the vermilion warmed to a glow.
 
@@ -189,7 +183,7 @@ Sections stack with generous fluid padding (4–7.5rem) separated by full-width 
 
 The hero is sized to its content, not the viewport: name on the left, the record bleeding off the right edge, and a "Now building" strip ruled off beneath it.
 
-Responsive: at 1100px narrow/offset columns widen; at 900px the architecture diagram turns vertical and the credits drop to two columns; below 768px the grid collapses to a single column, the vertical label turns horizontal above its section, the record shrinks to 13rem in the top corner and every two-column list stacks.
+Responsive: at 1100px narrow/offset columns widen; at 900px the architecture diagram turns vertical and the credits drop to two columns; below 768px the grid collapses to a single column, the side label is dropped (each heading names its section), the header becomes one 44px-tall row (seal, Projects · Research · Contact, theme toggle), the record drops to 15rem low in the hero's right edge at reduced opacity, and every two-column list stacks.
 
 ## Elevation & Depth
 
@@ -209,7 +203,6 @@ Inked and decisive; each hover is a full flood, not a tint.
 - **Shape:** square (0), 1.5px solid text-colour border, min height 2.75rem.
 - **Primary:** sumi fill with washi label (inverts in dark). Hover floods to Vermilion Ink (5.8:1 under the seal-paper label; plain vermilion is only 4.3:1). Used once per group, for Email.
 - **Secondary:** paper fill with sumi border and label; hover floods to sumi.
-- **Pending:** dashed rule-colour border, muted text, no hover, a plain `<span>` (not a link). For things that don't exist yet ("Résumé · soon").
 - **Focus:** 2px readable-red outline at 3px offset.
 - **Transition:** colour change over half a beat (353ms).
 
@@ -231,10 +224,16 @@ Flat raised-paper nodes with a 2px sumi top border (vermilion for the edge layer
 A single large mono numeral beside a Mincho heading and paragraph, held by a 0.4rem vermilion left bar. One per project, for the number that matters most.
 
 ### Track Line & Status
-Mono kicker with a tiny record disc icon ("Side A · 01 — Motor Testbed · 2026"), followed by the headline with its brush underline and a status line led by a square dot (indigo = working, muted = otherwise).
+Mono kicker with a tiny record disc icon ("Project 01 — Motor Testbed · 2026"), followed by the headline with its brush underline and a status line led by a square dot (indigo = working, muted = otherwise).
 
-### Placeholder Slots
-Dashed-border mono tiles naming media that does not exist yet, with "coming soon" beneath. They are honest gaps, styled to look intentionally unfinished.
+### Code Link Tile
+A solid 1.5px ink-bordered mono tile linking to a repo: label ("GitHub repo", "Code") over the project's name in link indigo, with a drawn new-tab arrow in the corner. The border turns vermilion on hover.
+
+### Pending Line
+One muted line per project naming what is in progress and not public yet, led by a small dashed square. It replaces rows of empty "coming soon" tiles: absence is stated once, plainly, not repeated as a motif.
+
+### Engineering Detail Fold
+A native `<details>` between hairlines: a mono summary naming what is inside, with a drawn vermilion chevron that flips when open. Depth for engineers (problems solved, hardware, skills) sits behind it so recruiters reach every project quickly.
 
 ### Vinyl Record & Seigaiha Band (signature ornaments)
 The hero record (concentric grooves at low opacity, vermilion label with gold ring and TG) spins only while hovered and stops where it is. The seigaiha wave band in ochre hairlines closes the page above the footer; it is the page's one pattern.

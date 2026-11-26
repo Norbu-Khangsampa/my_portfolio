@@ -341,14 +341,6 @@
       "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.6rem 1.1rem; border: 1.5px solid var(--text); background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background-color 353ms var(--ease), color 353ms var(--ease), border-color 353ms var(--ease); } .ds-btn:hover { background: var(--text); color: var(--bg); } .ds-btn:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }"
     },
     {
-      "name": "Pending Button",
-      "kind": "button",
-      "refersTo": "button-pending",
-      "description": "Dashed, inert placeholder for something that does not exist yet.",
-      "html": "<span class=\"ds-btn ds-btn-pending\">Résumé · soon</span>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.6rem 1.1rem; border: 1.5px solid var(--text); background: var(--bg); color: var(--text); font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background-color 353ms var(--ease), color 353ms var(--ease), border-color 353ms var(--ease); } .ds-btn-pending { border-style: dashed; border-color: var(--rule); color: var(--text-muted); cursor: default; }"
-    },
-    {
       "name": "Site Navigation",
       "kind": "nav",
       "description": "Mono nav links with a vermilion underline on hover, plus the square theme toggle.",
@@ -378,16 +370,16 @@
       "css": ".ds-failsafe { display: grid; grid-template-columns: auto 1fr; gap: 1rem 2.5rem; align-items: center; padding: 1.6rem 0 1.6rem 1.6rem; border-left: 0.4rem solid var(--accent); color: var(--text); font-family: var(--font-body); } .ds-failsafe-num { margin: 0; font-family: var(--font-mono); font-size: var(--step-5); font-weight: 500; letter-spacing: -0.02em; line-height: 1; white-space: nowrap; } .ds-failsafe-num span { font-size: 0.4em; letter-spacing: 0.08em; color: var(--text-muted); } .ds-failsafe h3 { margin: 0 0 0.4rem; font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); } .ds-failsafe p { margin: 0; }"
     },
     {
-      "name": "Placeholder Slot",
+      "name": "Pending Line",
       "kind": "custom",
-      "description": "Dashed tile for media that does not exist yet; honest, intentionally unfinished.",
-      "html": "<ul class=\"ds-slots\"><li>90-second demo video<span>coming soon</span></li></ul>",
-      "css": ".ds-slots { margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: var(--step--2); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text); } .ds-slots li { display: flex; flex-direction: column; gap: 0.3rem; max-width: 16rem; padding: 0.9rem 1rem; border: 1px dashed var(--rule); line-height: 1.5; } .ds-slots span { color: var(--text-muted); }"
+      "description": "One muted line naming what is in progress and not public yet, led by a dashed square.",
+      "html": "<p class=\"ds-pending\"><span class=\"ds-pending-mark\" aria-hidden=\"true\"></span>In progress, not public yet: a tracking clip and recorded tracking and camera-throughput results.</p>",
+      "css": ".ds-pending { display: flex; align-items: baseline; gap: 0.7rem; margin: 0; max-width: 40rem; color: var(--text-muted); font-family: var(--font-body); font-size: var(--step--1); } .ds-pending-mark { flex: none; width: 0.55rem; height: 0.55rem; border: 1px dashed var(--text-muted); }"
     }
   ],
   "narrative": {
     "northStar": "Ink & Groove",
-    "overview": "The page is a hand-printed record sleeve for an engineer. Two traditions carry equal weight. The **ink** side is sumi black on washi paper: a heavy Mincho serif, rough-edged brush strokes, a vermilion hanko seal and a faint paper grain over everything. The **groove** side is the vinyl record: the work is sequenced as tracks (\"Side A · 01\"), skills are set as liner-note credits, the hero holds a record half off the page, and motion is timed to one beat at 85 BPM. Neither side is decoration for its own sake; both are ways of making precise technical content feel made by a person.\n\nDensity is calm and editorial. A twelve-column grid keeps a vertical section label in the left margin and deliberately leaves the right side open. Surfaces are flat: depth comes from tone (paper vs. raised paper) and hairline rules, never shadows. The dark theme is not an inversion but a late-night listening session on deep ink-blue, with the vermilion warmed to a glow.\n\nComponents should feel **tactile and confident**: square, inked, decisive. Hover states commit fully (a button floods with ink or seal red rather than tinting), and the few moving parts (the record, the brush draw-in, the seal straightening) respond physically to the visitor.\n\nRejected directions: the generic SaaS developer portfolio (gradient hero, rounded glass cards, skill-percentage bars, icon grids); kitsch Japanese cliché (cherry blossoms, torii, lanterns, anime styling, faux-calligraphy body fonts); and the dark-neon \"hacker\" look (terminal green, glitch, matrix rain).",
+    "overview": "The page is a hand-printed record sleeve for an engineer. Two traditions carry equal weight. The **ink** side is sumi black on washi paper: a heavy Mincho serif, rough-edged brush strokes, a vermilion hanko seal and a faint paper grain over everything. The **groove** side is the vinyl record: the hero holds a record half off the page, small disc icons mark each track line, specs are set like track credits, and motion is timed to one beat at 85 BPM. Neither side is decoration for its own sake; both are ways of making precise technical content feel made by a person.\n\nDensity is calm and editorial. A twelve-column grid keeps a vertical section label in the left margin and deliberately leaves the right side open. Surfaces are flat: depth comes from tone (paper vs. raised paper) and hairline rules, never shadows. The dark theme is not an inversion but a late-night listening session on deep ink-blue, with the vermilion warmed to a glow.\n\nComponents should feel **tactile and confident**: square, inked, decisive. Hover states commit fully (a button floods with ink or seal red rather than tinting), and the few moving parts (the record, the brush draw-in, the seal straightening) respond physically to the visitor.\n\nRejected directions: the generic SaaS developer portfolio (gradient hero, rounded glass cards, skill-percentage bars, icon grids); kitsch Japanese cliché (cherry blossoms, torii, lanterns, anime styling, faux-calligraphy body fonts); and the dark-neon \"hacker\" look (terminal green, glitch, matrix rain).",
     "keyCharacteristics": [
       "Washi and sumi base, one vermilion seal accent, indigo and ochre as quiet supports.",
       "Three voices of type: brushed Mincho display, geometric Syne body, uppercase Plex Mono labels.",
