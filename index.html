@@ -155,6 +155,14 @@
               A DC motor I can start, stop and speed-control from a physical button and knob, or from my phone or laptop. An Arduino runs the motor, a Raspberry Pi 5 is the gateway, and a safety net shuts the motor off if the link to the Pi is lost.
             </p>
 
+            <figure class="demo" data-reveal>
+              <video controls preload="none" playsinline poster="assets/motor-setup.jpg" width="1280" height="720">
+                <source src="assets/motor-demo.mp4" type="video/mp4">
+                <a href="assets/motor-demo.mp4">Download the demo video (MP4)</a>
+              </video>
+              <figcaption>Demo, 1:34, sound on. Button and knob control, web control over MQTT, then a simulated Wi-Fi drop: the Uno stops the motor after 2 seconds and stays locked out until the breadboard button is pressed.</figcaption>
+            </figure>
+
             <figure class="diagram" data-reveal>
               <div class="diagram-row">
                 <div class="node">
@@ -190,6 +198,7 @@
               <div>
                 <h3>The fail-safe</h3>
                 <p>The dashboard page sends a heartbeat through the Pi to the Arduino every 200&nbsp;ms. While the web slider is in control, if no heartbeat arrives for more than 2,000&nbsp;ms (the tab is closed, or the dashboard or bridge stops), the firmware stops the motor and locks into a fault state that only the physical button clears. An earlier direct-serial version stops the motor on the same timeout without the lockout.</p>
+                <p class="measured"><strong>Measured:</strong> 2,002.0&nbsp;±&nbsp;0.2&nbsp;ms from the last heartbeat to motor stop (mean ± SD, 20 trials, timed on the Uno). The lockout held in 20 of 20 trials.</p>
               </div>
             </div>
 
@@ -229,7 +238,7 @@
                   <li><span>Drive</span><span>S8050 NPN transistor · 330 Ω base resistor</span></li>
                   <li><span>Protection</span><span>1N4007 flyback diode · 10 µF decoupling</span></li>
                   <li><span>Inputs</span><span>Push button · 10 kΩ potentiometer</span></li>
-                  <li><span>Load</span><span>Small DC motor on its own supply · shared ground</span></li>
+                  <li><span>Load</span><span>Small DC motor on the Uno 5&nbsp;V pin · flyback diode across it</span></li>
                 </ul>
               </div>
               <div>
@@ -242,12 +251,13 @@
 
             </details>
 
-            <h3 class="sub mono" data-reveal>Code</h3>
+            <h3 class="sub mono" data-reveal>Code, data and media</h3>
             <ul class="slots mono" data-reveal>
-              <li><a href="https://github.com/Norbu-Khangsampa/arduno_project1" target="_blank" rel="noopener">GitHub repo<span>Arduino Motor Control</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href="https://github.com/Norbu-Khangsampa/arduno_project1" target="_blank" rel="noopener">GitHub repo<span>Firmware, gateway, docs</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href="https://github.com/Norbu-Khangsampa/arduno_project1/blob/main/docs/stop_time_test.md" target="_blank" rel="noopener">Stop-time test<span>20 trials · CSV + script</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href="https://github.com/Norbu-Khangsampa/arduno_project1/blob/main/docs/wiring.md" target="_blank" rel="noopener">Wiring schematic<span>Driver, inputs, notes</span><span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a href="assets/motor-setup.jpg" target="_blank" rel="noopener">Bench photo<span>Uno, breadboard, Pi 5</span><span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
-            <!-- TODO: add each item when it is public -->
-            <p class="pending-line" data-reveal><span class="pending-mark" aria-hidden="true"></span>In progress, not public yet: a stop-time test over 20 trials, a 90-second demo video and a breadboard photo.</p>
 
             <p class="next" data-reveal><span class="mono">Next</span> Closed-loop speed control with an encoder motor and a PI loop. Not built yet.</p>
           </div>
@@ -380,7 +390,7 @@
         <p class="v-label mono">About</p>
         <div class="body body-offset">
           <header class="section-head" data-reveal>
-            <h2 class="section-title" id="about-title">Most people call me Tenzo
+            <h2 class="section-title" id="about-title">About me
               <svg class="stroke" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path filter="url(#rough)" d="M2 7 C 50 5, 140 8, 200 5 S 270 7, 298 6 L 298 10 C 220 9, 150 12, 90 10 S 20 12, 2 11 Z"/></svg>
             </h2>
           </header>
