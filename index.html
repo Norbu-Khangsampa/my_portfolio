@@ -84,7 +84,7 @@
           </h1>
 
           <p class="hero-pitch">
-            I build embedded motion-control systems: firmware at the motor, a gateway above it, and a fail-safe in between.
+            I build embedded motion-control systems: firmware at the motor, a gateway above it, and a watchdog that stops the motor when the link drops.
           </p>
           <p class="hero-seeking">
             Seeking <strong>summer 2027 internships and <span class="nowrap">co-ops</span></strong> in automation, embedded systems and controls.
@@ -152,7 +152,7 @@
             </header>
 
             <p class="lede" data-reveal>
-              A DC motor I can start, stop and speed-control from a physical button and knob, or from my phone or laptop. An Arduino runs the motor, a Raspberry Pi 5 is the gateway, and a safety net shuts the motor off if the link to the Pi is lost.
+              A DC motor I can start, stop and speed-control from a physical button and knob, or from my phone or laptop. An Arduino runs the motor, a Raspberry Pi 5 is the gateway, and a watchdog on the Arduino shuts the motor off if the link to the Pi is lost.
             </p>
 
             <figure class="demo" data-reveal>
@@ -168,7 +168,7 @@
                 <div class="node">
                   <p class="node-layer mono">Interface</p>
                   <h3>Browser dashboard</h3>
-                  <p>On/off, a speed slider and a button that fakes a Wi-Fi drop to test the fail-safe, from a phone or laptop on the same network.</p>
+                  <p>On/off, a speed slider and a button that fakes a Wi-Fi drop to test the watchdog, from a phone or laptop on the same network.</p>
                 </div>
                 <div class="link mono">
                   <span>HTTP</span>
@@ -190,15 +190,15 @@
                   <p>Firmware in C: a 4-state machine. Button on D2, knob on A0, motor PWM on D9. Stops the motor by itself if the heartbeat stops while the web is in control.</p>
                 </div>
               </div>
-              <figcaption>Three layers. The safety logic lives at the edge, so it still works when everything above it has crashed.</figcaption>
+              <figcaption>Three layers. The Arduino does the timeout check itself, so it still stops the motor if everything above it crashes.</figcaption>
             </figure>
 
             <div class="failsafe" data-reveal>
-              <p class="failsafe-num mono" aria-hidden="true">2,000<span> ms</span></p>
+              <p class="failsafe-num mono" aria-hidden="true">2000<span> ms</span></p>
               <div>
-                <h3>The fail-safe</h3>
-                <p>The dashboard page sends a heartbeat through the Pi to the Arduino every 200&nbsp;ms. While the web slider is in control, if no heartbeat arrives for more than 2,000&nbsp;ms (the tab is closed, or the dashboard or bridge stops), the firmware stops the motor and locks into a fault state that only the physical button clears. An earlier direct-serial version stops the motor on the same timeout without the lockout.</p>
-                <p class="measured"><strong>Measured:</strong> 2,002.0&nbsp;±&nbsp;0.2&nbsp;ms from the last heartbeat to motor stop (mean ± SD, 20 trials, timed on the Uno). The lockout held in 20 of 20 trials.</p>
+                <h3>The comm-loss watchdog</h3>
+                <p>The dashboard page sends a heartbeat through the Pi to the Arduino every 200&nbsp;ms. While the web slider is in control, if no heartbeat arrives for more than 2000&nbsp;ms (the tab is closed, or the dashboard or bridge stops), the firmware stops the motor and locks into a fault state that only the physical button clears. An earlier direct-serial version stops the motor on the same timeout without the lockout.</p>
+                <p class="measured"><strong>Measured:</strong> the Arduino cut the motor 2002&nbsp;ms after the last heartbeat in 19 of 20 trials (2003&nbsp;ms once), timed on the Uno itself. The lockout held in 20 of 20 trials. It is a timeout for a lost connection, not a safety system.</p>
               </div>
             </div>
 
@@ -219,7 +219,7 @@
               </li>
               <li>
                 <p class="problem-n mono">01.3</p>
-                <h4>A background tab tripped the safety net</h4>
+                <h4>A background tab tripped the watchdog</h4>
                 <p>Browsers slow down timers in tabs you aren't looking at, so the heartbeat went quiet and the motor stopped. In the direct-serial version I moved the heartbeat tick into a Web Worker, which keeps its timing. The MQTT dashboard doesn't have this fix yet.</p>
               </li>
               <li>
@@ -244,7 +244,7 @@
               <div>
                 <h3 class="sub mono">Skills shown</h3>
                 <ul class="tags mono">
-                  <li>Embedded C · AVR</li><li>State machines</li><li>PWM motor drive</li><li>Transistor switching</li><li>Serial protocols</li><li>Python</li><li>MQTT · Mosquitto</li><li>Flask</li><li>Raspberry Pi · Linux</li><li>Fail-safe design</li>
+                  <li>Embedded C · AVR</li><li>State machines</li><li>PWM motor drive</li><li>Transistor switching</li><li>Serial protocols</li><li>Python</li><li>MQTT · Mosquitto</li><li>Flask</li><li>Raspberry Pi · Linux</li><li>Watchdog timers</li>
                 </ul>
               </div>
             </div>
