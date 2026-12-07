@@ -53,34 +53,6 @@
   });
 })();
 
-// Fade sections in as they scroll into view.
-(function () {
-  // Sections are only hidden once this script is running (.reveal-ready);
-  // without it, or without IntersectionObserver, everything stays visible.
-  var items = document.querySelectorAll('[data-reveal]');
-  if (!items.length || !('IntersectionObserver' in window)) return;
-
-  // Anything already on screen is shown at once, so nothing flickers out and back.
-  var fold = window.innerHeight;
-  items.forEach(function (el) {
-    if (el.getBoundingClientRect().top < fold) el.classList.add('is-in');
-  });
-  document.documentElement.classList.add('reveal-ready');
-
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -10% 0px' });
-
-  items.forEach(function (el) {
-    if (!el.classList.contains('is-in')) io.observe(el);
-  });
-})();
-
 // Highlight the nav link for the section currently on screen.
 (function () {
   var links = document.querySelectorAll('.site-nav a[href^="#"]');

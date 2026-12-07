@@ -141,18 +141,18 @@
       <section class="section" id="motor-testbed" aria-labelledby="motor-title">
         <div class="frame">
           <div class="body body-wide">
-            <header class="section-head" data-reveal>
+            <header class="section-head">
               <p class="track meta"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Project 01 — Motor Testbed · 2026</p>
               <h2 class="section-title" id="motor-title">Edge-to-gateway motor control &amp; telemetry testbed
               </h2>
               <p class="status meta"><span class="status-dot status-ok" aria-hidden="true"></span>Working · personal project · built solo · fall 2026</p>
             </header>
 
-            <p class="lede" data-reveal>
+            <p class="lede">
               A DC motor I can start, stop and speed-control from a physical button and knob, or from my phone or laptop. An Arduino runs the motor, a Raspberry Pi 5 is the gateway, and a watchdog on the Arduino shuts the motor off if the link to the Pi is lost.
             </p>
 
-            <figure class="demo" data-reveal>
+            <figure class="demo">
               <video controls preload="none" playsinline poster="assets/motor-setup.jpg" width="1280" height="720">
                 <source src="assets/motor-demo.mp4" type="video/mp4">
                 <a href="assets/motor-demo.mp4">Download the demo video (MP4)</a>
@@ -160,7 +160,7 @@
               <figcaption>Demo, 1:34, sound on. Button and knob control, web control over MQTT, then a simulated Wi-Fi drop: the Uno stops the motor after 2 seconds and stays locked out until the breadboard button is pressed.</figcaption>
             </figure>
 
-            <figure class="diagram" data-reveal>
+            <figure class="diagram">
               <div class="diagram-row">
                 <div class="node">
                   <p class="node-layer meta">Interface</p>
@@ -190,7 +190,7 @@
               <figcaption>Three layers. The Arduino does the timeout check itself, so it still stops the motor if everything above it crashes.</figcaption>
             </figure>
 
-            <div class="failsafe" data-reveal>
+            <div class="failsafe">
               <p class="failsafe-num mono" aria-hidden="true">2000<span> ms</span></p>
               <div>
                 <h3>The comm-loss watchdog</h3>
@@ -199,7 +199,7 @@
               </div>
             </div>
 
-            <details class="detail" data-reveal>
+            <details class="detail">
               <summary class="detail-summary meta">Engineering detail: problems solved, hardware, skills</summary>
 
             <h3 class="sub meta">Problems I solved</h3>
@@ -248,15 +248,15 @@
 
             </details>
 
-            <h3 class="sub meta" data-reveal>Code, data and media</h3>
-            <ul class="slots meta" data-reveal>
+            <h3 class="sub meta">Code, data and media</h3>
+            <ul class="slots meta">
               <li><a href="https://github.com/Norbu-Khangsampa/arduno_project1" target="_blank" rel="noopener">GitHub repo<span>Firmware, gateway, docs</span><span class="sr-only"> (opens in a new tab)</span></a></li>
               <li><a href="https://github.com/Norbu-Khangsampa/arduno_project1/blob/main/docs/stop_time_test.md" target="_blank" rel="noopener">Stop-time test<span>20 trials · CSV + script</span><span class="sr-only"> (opens in a new tab)</span></a></li>
               <li><a href="https://github.com/Norbu-Khangsampa/arduno_project1/blob/main/docs/wiring.md" target="_blank" rel="noopener">Wiring schematic<span>Driver, inputs, notes</span><span class="sr-only"> (opens in a new tab)</span></a></li>
               <li><a href="assets/motor-setup.jpg" target="_blank" rel="noopener">Bench photo<span>Uno, breadboard, Pi 5</span><span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
 
-            <p class="next" data-reveal><span class="meta">Next</span> Closed-loop speed control with an encoder motor and a PI loop. Not built yet.</p>
+            <p class="next"><span class="meta">Next</span> Closed-loop speed control with an encoder motor and a PI loop. Not built yet.</p>
           </div>
         </div>
       </section>
@@ -265,17 +265,17 @@
       <section class="section section-joined" id="sentinel" aria-labelledby="sentinel-title">
         <div class="frame">
           <div class="body">
-            <header class="section-head" data-reveal>
+            <header class="section-head">
               <p class="track meta"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Project 02 — Pi Sentinel · 2026</p>
               <h2 class="section-title section-title-sm" id="sentinel-title">Computer-vision tracking prototype
               </h2>
               <p class="status meta"><span class="status-dot" aria-hidden="true"></span>Early learning build · built solo · tracking clip and results in progress</p>
             </header>
-            <p class="lede" data-reveal>
+            <p class="lede">
               A Raspberry Pi 5 with a camera finds a colored object in the image and turns a servo so the camera follows it along one axis. I built it before I had touched Arduino, to learn the Pi, Linux and computer vision. The loop is a simple proportional controller: the servo turns 0.05° for every pixel the target sits off center, and holds still within 20 pixels.
             </p>
             <div class="two-col">
-              <div data-reveal>
+              <div>
                 <h3 class="sub meta">How it works</h3>
                 <ul class="plain">
                   <li>Raspberry Pi 5 running headless over SSH, or started at boot as a systemd service.</li>
@@ -284,7 +284,7 @@
                   <li>The horizontal distance from the image center drives an SG90 servo toward the target, using the Pi 5's hardware PWM on GPIO 18 with a software-PWM fallback.</li>
                 </ul>
               </div>
-              <div data-reveal>
+              <div>
                 <h3 class="sub meta">What I learned</h3>
                 <ul class="plain">
                   <li>Working on a headless Linux machine over SSH.</li>
@@ -294,10 +294,10 @@
                 </ul>
               </div>
             </div>
-            <ul class="tags tags-gap meta" data-reveal>
+            <ul class="tags tags-gap meta">
               <li>Raspberry Pi 5</li><li>Python</li><li>OpenCV</li><li>Picamera2</li><li>GPIO · PWM</li><li>SG90 servo</li><li>Linux · SSH</li><li>systemd</li>
             </ul>
-            <ul class="slots slots-gap meta" data-reveal>
+            <ul class="slots slots-gap meta">
               <li><a href="https://github.com/Norbu-Khangsampa/pi_sentinel" target="_blank" rel="noopener">Code<span>Pi Sentinel</span><span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
             <!-- TODO: add the clip and results when they are public -->
@@ -310,19 +310,19 @@
     <section class="section section-alt" id="research" aria-labelledby="research-title">
       <div class="frame">
         <div class="body body-narrow">
-          <header class="section-head" data-reveal>
+          <header class="section-head">
             <p class="track meta"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Research — Kent State SURE · Summer 2026</p>
             <h2 class="section-title section-title-sm" id="research-title">Jitter-aware perceptual deadband adaptation for haptic teleoperation over wireless networks
             </h2>
             <p class="status meta"><span class="status-dot" aria-hidden="true"></span>Proposal stage · no experimental results</p>
           </header>
-          <p class="lede" data-reveal>
+          <p class="lede">
             In haptic teleoperation an operator feels forces from a remote robot, and that force data is streamed over a network. Perceptual deadband coding cuts the traffic by sending a new sample only when the change is big enough for a person to notice.
           </p>
-          <p data-reveal>
+          <p>
             Over wireless links, jitter (uneven packet timing) is a separate problem from delay, and it is rarely treated as a design target in the encoder. I proposed making the deadband threshold adapt to jitter measured in real time, so the sender backs off when the network gets unsteady. The summer's outcome was a formal research proposal, a background and methodology write-up, and an 8-week implementation roadmap that identifies this gap as a topic worth exploring.
           </p>
-          <p data-reveal>Eight weeks, full-time, with a faculty advisor.</p>
+          <p>Eight weeks, full-time, with a faculty advisor.</p>
         </div>
       </div>
     </section>
@@ -331,12 +331,12 @@
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="frame">
         <div class="body body-wide">
-          <header class="section-head" data-reveal>
+          <header class="section-head">
             <h2 class="section-title" id="skills-title">Skills &amp; coursework
             </h2>
           </header>
           <div class="credits">
-            <div data-reveal>
+            <div>
               <h3 class="sub meta">Embedded</h3>
               <ul class="plain">
                 <li>C on Arduino / AVR</li>
@@ -345,7 +345,7 @@
                 <li>Serial protocols</li>
               </ul>
             </div>
-            <div data-reveal>
+            <div>
               <h3 class="sub meta">Software</h3>
               <ul class="plain">
                 <li>Python</li>
@@ -356,7 +356,7 @@
                 <li>Git / GitHub <span class="note">(in progress)</span></li>
               </ul>
             </div>
-            <div data-reveal>
+            <div>
               <h3 class="sub meta">Hardware &amp; CAD</h3>
               <ul class="plain">
                 <li>Autodesk Inventor 2025</li>
@@ -364,7 +364,7 @@
                 <li>Breadboard prototyping</li>
               </ul>
             </div>
-            <div class="credits-courses" data-reveal>
+            <div class="credits-courses">
               <h3 class="sub meta">Coursework · through fall 2026</h3>
               <p class="course">Calculus I–III · Differential Equations · Linear Algebra · Physics I–II · Statics · Dynamics · Strength of Materials · Signals &amp; Circuits · CAD</p>
               <h3 class="sub meta">Coursework · spring 2027</h3>
@@ -379,14 +379,14 @@
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="frame">
         <div class="body body-offset">
-          <header class="section-head" data-reveal>
+          <header class="section-head">
             <h2 class="section-title" id="about-title">About me
             </h2>
           </header>
-          <p class="lede" data-reveal>
+          <p class="lede">
             I'm a Mechatronics Engineering undergraduate at Kent State University, graduating in spring 2028. What I like most is controls and embedded motion control: making a motor do exactly what it was told, and making sure it stops when something goes wrong. I use IoT as the supervision layer on top, not the main event.
           </p>
-          <p data-reveal>
+          <p>
             In summer 2026 I worked full-time in Kent State's Summer Undergraduate Research Experience on haptic teleoperation over wireless networks. I'm looking for internships and <span class="nowrap">co-ops</span> in commercial automation, embedded systems and controls.
           </p>
         </div>
@@ -397,18 +397,18 @@
     <section class="section section-alt contact" id="contact" aria-labelledby="contact-title">
       <div class="frame">
         <div class="body body-narrow">
-          <header class="section-head" data-reveal>
+          <header class="section-head">
             <h2 class="section-title" id="contact-title">Get in touch
             </h2>
           </header>
-          <p class="lede" data-reveal>Email is the fastest way to reach me. I'm looking for summer 2027 internships and <span class="nowrap">co-ops</span> in automation, embedded systems and controls, and I'm glad to talk about any of the projects above.</p>
-          <p class="email-line" data-reveal>
+          <p class="lede">Email is the fastest way to reach me. I'm looking for summer 2027 internships and <span class="nowrap">co-ops</span> in automation, embedded systems and controls, and I'm glad to talk about any of the projects above.</p>
+          <p class="email-line">
             <a class="email-addr" href="mailto:norbukhangsampa11@gmail.com">norbukhangsampa11@gmail.com</a>
             <button class="copy-btn meta" type="button" data-copy="norbukhangsampa11@gmail.com" hidden>Copy</button>
             <span class="copy-status meta" role="status" aria-live="polite"></span>
           </p>
           <!-- TODO: when assets/resume.pdf exists, make this a link: <a href="assets/resume.pdf">Résumé (PDF)</a> -->
-          <ul class="actions meta" data-reveal>
+          <ul class="actions meta">
             <li><a class="btn btn-primary" href="mailto:norbukhangsampa11@gmail.com">Email</a></li>
             <li><a class="btn" href="https://www.linkedin.com/in/tenzin-gurung-b2abba362/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
             <li><a class="btn" href="https://github.com/Norbu-Khangsampa" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>

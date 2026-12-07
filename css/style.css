@@ -291,23 +291,12 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
 }
 @keyframes brush { to { clip-path: inset(0 0 0 0); } }
 
-/* Hidden states are gated on .reveal-ready, which main.js sets itself:
-   if the script never runs, every section stays visible. */
-/* Sections fade in on scroll (classes added by main.js) */
-.reveal-ready [data-reveal] {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity calc(var(--beat) * 1.4) var(--ease), transform calc(var(--beat) * 1.4) var(--ease);
-}
-.reveal-ready [data-reveal].is-in { opacity: 1; transform: none; }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
   }
-  .reveal-ready [data-reveal] { opacity: 1; transform: none; }
   .js .slash { clip-path: none; }
 }
 
