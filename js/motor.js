@@ -10,6 +10,7 @@ const HEARTBEAT_MS = 200;   // firmware heartbeat period
 const WATCHDOG_MS = 2000;   // firmware timeout after the last heartbeat
 const BEATS = 12;           // heartbeats before the link "drops"
 const FULL_SPEED = 0.3;     // degrees per ms: one turn every 1.2 s
+const EASE_OUT_CSS = 'cubic-bezier(0.23, 1, 0.32, 1)'; // --ease-out, for Web Animations
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const wideScreen = window.matchMedia('(min-width: 768px)');
@@ -49,7 +50,16 @@ async function start() {
   });
 
   function beat() {
-    animate(blip, { scaleY: [0, 1, 0], duration: 180, ease: easeOut });
+    // Web Animations on the blip's own <svg> box, so the pulse runs on the
+    // compositor instead of forcing a layout every frame
+    blip.animate(
+      [
+        { transform: 'scaleY(0)', easing: EASE_OUT_CSS },
+        { transform: 'scaleY(1)', easing: EASE_OUT_CSS },
+        { transform: 'scaleY(0)' },
+      ],
+      { duration: 180 },
+    );
     // Each heartbeat restarts the watchdog, as in the firmware
     if (watchdog) watchdog.cancel();
     watchdog = createTimer({ duration: WATCHDOG_MS, onComplete: trip });
@@ -140,10 +150,10 @@ async function start() {
     el.className = 'motor-hud';
     el.setAttribute('aria-hidden', 'true');
     el.innerHTML =
-      '<svg class="motor-line" viewBox="0 0 120 20">' +
-      '<path d="M0 10H120"/>' +
-      '<path class="motor-blip" d="M50 10h4l3-8 5 16 3-8h5"/>' +
-      '</svg>' +
+      '<div class="motor-trace">' +
+      '<svg class="motor-line" viewBox="0 0 120 20"><path d="M0 10H120"/></svg>' +
+      '<svg class="motor-blip" viewBox="0 0 120 20"><path d="M50 10h4l3-8 5 16 3-8h5"/></svg>' +
+      '</div>' +
       '<p class="motor-fault mono">FAULT · press to reset</p>';
     // In the hero frame beside the disc, so CSS can keep it inside the hero
     vinyl.parentElement.appendChild(el);

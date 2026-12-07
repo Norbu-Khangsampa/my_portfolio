@@ -290,20 +290,22 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
   gap: 0.3rem;
   pointer-events: none;
 }
-.motor-hud .motor-line { display: block; width: 7rem; height: 1.2rem; overflow: visible; }
-.motor-line path {
+/* Baseline and blip are two stacked <svg> boxes. The blip pulses by scaling
+   its own box (origin: the baseline at its centre): a transform on a box can
+   run on the compositor, while one on a path inside an <svg> forces a layout
+   every frame. */
+.motor-trace { position: relative; width: 7rem; height: 1.2rem; }
+.motor-hud .motor-line,
+.motor-hud .motor-blip { display: block; width: 100%; height: 100%; overflow: visible; }
+.motor-hud .motor-blip { position: absolute; inset: 0; transform: scaleY(0); }
+.motor-trace path {
   fill: none;
   stroke: var(--text-muted);
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.motor-line .motor-blip {
-  stroke: var(--accent);
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scaleY(0);
-}
+.motor-blip path { stroke: var(--accent); }
 .motor-fault { margin: 0; line-height: 1.5rem; color: var(--accent-text); white-space: nowrap; opacity: 0; }
 
 /* "Now building" strip */
