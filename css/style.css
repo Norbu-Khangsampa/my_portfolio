@@ -733,6 +733,7 @@ code {
 .site-footer {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem 2rem;
   padding: 1.4rem var(--gutter);
