@@ -22,6 +22,11 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Syne (latin, all weights in one variable file) sets the hero copy and buttons:
+       fetch it alongside the stylesheet so it is ready by first paint and the hero
+       doesn't rewrap when it swaps in. The URL comes from the stylesheet below;
+       update it if Google bumps the font version (v24). -->
+  <link rel="preload" href="https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2BL9A.woff2" as="font" type="font/woff2" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@500;800&family=Syne:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/tokens.css">
