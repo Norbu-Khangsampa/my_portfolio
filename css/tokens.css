@@ -59,8 +59,7 @@
   --measure: 54ch;            /* about 70-75 characters of Syne per line */
 
   /* Motion: slow and calm */
-  --beat: 706ms;               /* one beat at 85 BPM */
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);   /* strong ease-out for every transition */
 
   /* Layout */
   --gutter: clamp(1rem, 4vw, 3rem);

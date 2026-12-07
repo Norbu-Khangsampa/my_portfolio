@@ -11,7 +11,7 @@ body {
   font-size: var(--step-0);
   line-height: 1.7;
   overflow-x: clip;
-  transition: background-color var(--beat) var(--ease), color var(--beat) var(--ease);
+  transition: background-color 200ms var(--ease-out), color 200ms var(--ease-out);
 }
 
 /* Paper grain over everything */
@@ -125,9 +125,11 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   width: 2.6rem;
   height: 2.6rem;
   transform: rotate(-4deg);
-  transition: transform var(--beat) var(--ease);
+  transition: transform 200ms var(--ease-out);
 }
-.hanko:hover { transform: rotate(0deg); }
+@media (hover: hover) and (pointer: fine) {
+  .hanko:hover { transform: rotate(0deg); }
+}
 .hanko svg { display: block; width: 100%; height: 100%; }
 .seal-mark {
   fill: none;
@@ -146,7 +148,7 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   text-decoration: none;
   padding: 0.5rem 0;
   border-bottom: 2px solid transparent;
-  transition: border-color var(--beat) var(--ease);
+  transition: border-color 150ms var(--ease-out);
 }
 .site-nav a:hover,
 .site-nav a[aria-current="true"] { border-bottom-color: var(--accent); }
@@ -160,8 +162,10 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   padding: 0.45rem 0.7rem;
   min-height: 2.2rem;
   cursor: pointer;
+  transition: transform 120ms var(--ease-out);
 }
 .theme-toggle:hover { border-color: var(--text); }
+.theme-toggle:active { transform: scale(0.97); }
 
 /* ---------- Hero ----------
    Sized to its content, not the viewport. Name sits left; the record
@@ -232,8 +236,9 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   background: var(--bg);
   color: var(--text);
   text-decoration: none;
-  transition: background-color calc(var(--beat) / 2) var(--ease), color calc(var(--beat) / 2) var(--ease), border-color calc(var(--beat) / 2) var(--ease);
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
 }
+.btn:active { transform: scale(0.97); }
 a.btn:hover { background: var(--text); color: var(--bg); }
 .btn-primary { background: var(--text); color: var(--bg); }
 a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--on-accent); }
@@ -256,7 +261,9 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
   height: 100%;
   animation: spin 16s linear infinite paused;
 }
-.vinyl:hover svg { animation-play-state: running; }
+@media (hover: hover) and (pointer: fine) {
+  .vinyl:hover svg { animation-play-state: running; }
+}
 .vinyl .grooves { opacity: var(--groove-opacity); }
 .vinyl .label-text { font-family: var(--font-mono); fill: var(--on-accent); letter-spacing: 0.14em; }
 .vinyl .label-name { font-family: var(--font-display); font-weight: 800; fill: var(--on-accent); }
@@ -287,7 +294,7 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
    Without JS it is simply there. */
 .js .slash {
   clip-path: inset(0 100% 0 0);
-  animation: brush calc(var(--beat) * 1.6) var(--ease) calc(var(--beat) * 0.3) forwards;
+  animation: brush 700ms var(--ease-out) 100ms forwards;
 }
 @keyframes brush { to { clip-path: inset(0 0 0 0); } }
 
@@ -552,9 +559,10 @@ code {
 .slots li:has(> a) {
   padding: 0;
   border: 1.5px solid var(--text);
-  transition: border-color calc(var(--beat) / 2) var(--ease);
+  transition: border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
 }
 .slots li:has(> a:hover) { border-color: var(--accent); }
+.slots li:has(> a:active) { transform: scale(0.98); }
 .slots li > a {
   position: relative;
   display: flex;
@@ -632,9 +640,10 @@ code {
   background: none;
   border: 1px solid var(--rule);
   cursor: pointer;
-  transition: border-color calc(var(--beat) / 2) var(--ease);
+  transition: border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
 }
 .copy-btn:hover { border-color: var(--text); }
+.copy-btn:active { transform: scale(0.97); }
 .copy-btn[hidden] { display: none; }
 .copy-status { color: var(--accent-text); }
 
@@ -662,7 +671,7 @@ code {
   background: var(--accent-text);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8.5l4-4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4.5 6 8.5l4-4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='square'/%3E%3C/svg%3E") center / contain no-repeat;
-  transition: transform calc(var(--beat) / 2) var(--ease);
+  transition: transform 200ms var(--ease-out);
 }
 .detail[open] > .detail-summary::after { transform: rotate(180deg); }
 .detail-summary:hover { color: var(--accent-text); }
