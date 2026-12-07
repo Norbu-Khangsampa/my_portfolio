@@ -65,11 +65,11 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
 
 .mono {
   font-family: var(--font-mono);
-  font-size: var(--step--2);
+  font-size: var(--step--1);
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
 }
+/* Small supporting text: labels, kickers, status lines, nav, buttons */
+.meta { font-size: var(--step--1); }
 
 .skip {
   position: absolute;
@@ -168,10 +168,7 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
 
 .theme-toggle {
   font: inherit;
-  font-family: var(--font-mono);
-  font-size: var(--step--2);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--step--1);
   color: var(--text);
   background: none;
   border: 1px solid var(--rule);
@@ -394,15 +391,13 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
   margin: 3rem 0 1rem;
   padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--rule);
-  font-weight: 500;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--text);
 }
 
 code {
   font-family: var(--font-mono);
   font-size: 0.9em;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 /* Architecture diagram: flat blocks joined like a signal chain */
@@ -537,7 +532,6 @@ code {
   line-height: 1.6;
 }
 .spec li span:first-child { color: var(--text-muted); }
-.spec li span:last-child { text-transform: none; letter-spacing: 0.03em; font-size: var(--step--1); }
 
 /* Tags: a run-on credit line, not boxed chips */
 /* Every tag carries a leading dot. The list is pulled left by one dot's width
@@ -598,7 +592,7 @@ code {
   padding: 0.9rem 1rem;
   text-decoration: none;
 }
-.slots li > a span { text-transform: none; letter-spacing: 0.03em; color: var(--link); }
+.slots li > a span { color: var(--link); }
 .slots-gap { margin-top: 1.5rem; }
 
 .next {
@@ -606,7 +600,7 @@ code {
   padding-top: 1.2rem;
   border-top: 1px solid var(--rule);
 }
-.next .mono { margin-right: 0.8rem; color: var(--accent-text); }
+.next .meta { margin-right: 0.8rem; font-weight: 600; color: var(--accent-text); }
 
 .plain { margin: 0; padding: 0; list-style: none; }
 .plain li {
@@ -650,7 +644,6 @@ code {
 .email-addr {
   font-family: var(--font-mono);
   font-size: var(--step-0);
-  letter-spacing: 0.02em;
   color: var(--link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -660,10 +653,7 @@ code {
 .email-addr:hover { color: var(--text); text-decoration-color: var(--accent); }
 .copy-btn {
   font: inherit;
-  font-family: var(--font-mono);
-  font-size: var(--step--2);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: var(--step--1);
   min-height: 2.75rem;
   padding: 0.45rem 0.9rem;
   color: var(--text);
@@ -781,10 +771,10 @@ code {
      stay reachable by scrolling; every target is at least 44px tall. */
   .site-header { flex-wrap: nowrap; gap: 0.75rem; padding-top: 0.35rem; padding-bottom: 0.35rem; }
   .hanko { flex: none; width: 2.2rem; height: 2.2rem; }
-  .site-nav { flex-wrap: nowrap; gap: 0 0.9rem; letter-spacing: 0.06em; }
+  .site-nav { flex-wrap: nowrap; gap: 0 0.9rem; }
   .site-nav .nav-extra { display: none; }
   .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; }
-  .theme-toggle { min-height: 2.75rem; padding: 0.45rem 0.6rem; letter-spacing: 0.06em; }
+  .theme-toggle { min-height: 2.75rem; padding: 0.45rem 0.6rem; }
   /* Each heading names its section, so the side label is dropped */
   .v-label { display: none; }
   /* The record sits low in the hero, half off the right edge, behind the text */
