@@ -2,6 +2,50 @@
    Light = washi paper and sumi ink. Dark = late-night session on deep ink-blue.
    The theme follows the system setting; the toggle sets data-theme to override it.
    All text pairs below pass WCAG AA on --bg and --bg-raised. */
+
+/* Metric-matched fallbacks: while the Google Fonts load, text is set in a
+   local font resized to the web font's width and line metrics, so the swap
+   changes the letterforms but not the layout. Values are computed from the
+   font files (average advance over this page's text, hhea/typo metrics);
+   recompute them if the fonts change. Arial, Courier New and Georgia are
+   metric-compatible with Liberation Sans, Liberation Mono and Gelasio. */
+@font-face {
+  font-family: "Shippori Fallback";
+  src: local("Georgia Bold"), local("Georgia-Bold"), local("Gelasio Bold");
+  font-weight: 800;
+  size-adjust: 97.54%;
+  ascent-override: 118.93%;
+  descent-override: 29.53%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 400;
+  size-adjust: 97.76%;
+  ascent-override: 94.62%;
+  descent-override: 28.13%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 600 700;
+  size-adjust: 106.72%;
+  ascent-override: 86.68%;
+  descent-override: 25.77%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Plex Mono Fallback";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono");
+  font-weight: 400;
+  size-adjust: 99.98%;
+  ascent-override: 102.52%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Palette: raw colours */
   --washi: #E9E6DE;
@@ -40,9 +84,9 @@
   --slash-opacity: 0.85;
 
   /* Type */
-  --font-display: "Shippori Mincho B1", "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
-  --font-body: "Syne", "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-display: "Shippori Mincho B1", "Shippori Fallback", "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  --font-body: "Syne", "Syne Fallback", "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Plex Mono Fallback", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
   /* One type scale: ratio 1.25 on a 17px root */
   --step--2: 0.72rem;
