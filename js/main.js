@@ -24,9 +24,17 @@
 
   btn.addEventListener('click', function () {
     var next = current() === 'light' ? 'dark' : 'light';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    label();
+    function apply() {
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    }
+    // Crossfade a snapshot of the whole page, so every surface changes together
+    // instead of some snapping ahead of others. Instant where unsupported or
+    // with reduced motion.
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !reduce) document.startViewTransition(apply);
+    else apply();
   });
 
   label();
