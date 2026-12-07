@@ -180,6 +180,9 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   padding-top: clamp(3rem, 9vh, 6.5rem);
   padding-bottom: clamp(3rem, 8vh, 5.5rem);
 }
+/* The frame's empty area lets clicks through to the disc behind it */
+.hero-frame { pointer-events: none; }
+.hero-frame > * { pointer-events: auto; }
 .hero-body { grid-column: 1 / 8; position: relative; }
 
 .hero-kicker { margin: 0 0 1.6rem; color: var(--text-muted); }
@@ -269,6 +272,37 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
 .vinyl .label-name { font-family: var(--font-display); font-weight: 800; fill: var(--on-accent); }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+
+/* Motor demo (js/motor.js): the disc is the DC motor, the line under it the
+   200 ms heartbeat. The script drives the rotation, so the hover spin is off. */
+.vinyl.is-motor { cursor: pointer; }
+.vinyl.is-motor svg { animation: none; }
+.motor-hud {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: calc(50% - 3.5rem);   /* line centered under the spindle, label runs left */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+  pointer-events: none;
+}
+/* .motor-hud prefix outranks the disc's `.vinyl svg` sizing */
+.motor-hud .motor-line { display: block; width: 7rem; height: 1.2rem; overflow: visible; }
+.motor-line path {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.motor-line .motor-blip {
+  stroke: var(--accent);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleY(0);
+}
+.motor-fault { margin: 0; color: var(--accent-text); white-space: nowrap; opacity: 0; }
 
 /* "Now building" strip */
 .now {
