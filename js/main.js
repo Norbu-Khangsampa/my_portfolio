@@ -45,7 +45,7 @@
     navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () {
       status.textContent = 'Copied';
     }, function () {
-      status.textContent = 'Copy failed: select the address instead';
+      status.textContent = 'Copy failed';  // short enough to fit beside the button at every width
     }).then(function () {
       clearTimeout(timer);
       timer = setTimeout(function () { status.textContent = ''; }, 2500);
