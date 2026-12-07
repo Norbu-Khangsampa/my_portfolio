@@ -90,8 +90,8 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
 .stroke-gold { stroke: var(--gold); }
 
 /* ---------- Grid ----------
-   Twelve columns. Columns 1–2 stay empty;
-   content sits in 3–10 or narrower, leaving the right side open on purpose. */
+   Twelve columns. Content starts at column 1 and mostly sits in 1–8,
+   leaving the right side open on purpose. */
 .frame {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -100,10 +100,10 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   margin: 0 auto;
   padding: 0 var(--gutter);
 }
-.body        { grid-column: 3 / 11; min-width: 0; }
-.body-wide   { grid-column: 3 / 13; }
-.body-narrow { grid-column: 3 / 9; }
-.body-offset { grid-column: 5 / 11; }
+.body        { grid-column: 1 / 9; min-width: 0; }
+.body-wide   { grid-column: 1 / 11; }
+.body-narrow { grid-column: 1 / 7; }
+.body-offset { grid-column: 3 / 9; }
 
 /* ---------- Header ---------- */
 .site-header {
@@ -176,7 +176,7 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   padding-top: clamp(3rem, 9vh, 6.5rem);
   padding-bottom: clamp(3rem, 8vh, 5.5rem);
 }
-.hero-body { grid-column: 3 / 10; position: relative; }
+.hero-body { grid-column: 1 / 8; position: relative; }
 
 .hero-kicker { margin: 0 0 1.6rem; color: var(--text-muted); }
 
@@ -712,9 +712,9 @@ code {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-  .body-narrow { grid-column: 3 / 11; }
-  .body-offset { grid-column: 4 / 12; }
-  .hero-body   { grid-column: 3 / 12; }
+  .body-narrow { grid-column: 1 / 9; }
+  .body-offset { grid-column: 2 / 10; }
+  .hero-body   { grid-column: 1 / 10; }
 }
 
 @media (max-width: 900px) {
