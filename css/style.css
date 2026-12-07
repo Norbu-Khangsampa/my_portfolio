@@ -302,9 +302,9 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
 .now a:hover { border-bottom-color: var(--accent); }
 
 /* ---------- Motion ---------- */
-/* Brush strokes draw in left to right: the slash on load, title strokes on scroll.
+/* The brush stroke draws in left to right on load.
    The slash is the hero's one moving part; the hero text is there from first paint.
-   Without JS they are simply there. */
+   Without JS it is simply there. */
 .js .slash {
   clip-path: inset(0 100% 0 0);
   animation: brush calc(var(--beat) * 1.6) var(--ease) calc(var(--beat) * 0.3) forwards;
@@ -312,13 +312,7 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
 @keyframes brush { to { clip-path: inset(0 0 0 0); } }
 
 /* Hidden states are gated on .reveal-ready, which main.js sets itself:
-   if the script never runs, every section and stroke stays visible. */
-.reveal-ready [data-reveal] .stroke {
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path calc(var(--beat) * 2) var(--ease) calc(var(--beat) / 2);
-}
-.reveal-ready [data-reveal].is-in .stroke { clip-path: inset(0 0 0 0); }
-
+   if the script never runs, every section stays visible. */
 /* Sections fade in on scroll (classes added by main.js) */
 .reveal-ready [data-reveal] {
   opacity: 0;
@@ -334,7 +328,7 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
     transition: none !important;
   }
   .reveal-ready [data-reveal] { opacity: 1; transform: none; }
-  .js .slash, .reveal-ready [data-reveal] .stroke { clip-path: none; }
+  .js .slash { clip-path: none; }
 }
 
 /* ---------- Sections ---------- */
@@ -371,17 +365,6 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
   text-wrap: balance;
 }
 .section-title-sm { font-size: clamp(var(--step-2), 3vw, var(--step-4)); }
-
-.stroke {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: min(100%, 16rem);
-  height: 0.7rem;
-  overflow: visible;
-}
-.stroke path { fill: var(--text); }
-.stroke-red path { fill: var(--accent); }
 
 .status {
   display: flex;
