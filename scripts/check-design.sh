@@ -16,6 +16,8 @@ check "ease-in or transition: all (DESIGN.md > Motion)" \
   'ease-in([^-]|$)|transition:[[:space:]]*all' css/*.css js/*.js
 check "CDN import not pinned to an exact version (DESIGN.md > Motion)" \
   '(jsdelivr\.net/npm|unpkg\.com|esm\.sh)/[^"'"'"']+@[0-9]+(/|"|'"'"')' index.html js/*.js
+check "press scale deeper than 0.98 (DESIGN.md > Motion)" \
+  ':active.*scale[(:][[:space:]]*0\.(9[0-7]|[0-8])' css/*.css
 check "uppercase labels (DESIGN.md > Typography)" \
   'text-transform:[[:space:]]*uppercase' css/*.css
 
