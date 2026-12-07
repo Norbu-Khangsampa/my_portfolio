@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 material/
+node_modules/
+.baseline/
+.playwright-cli/

@@ -18,15 +18,23 @@
 
   function label() {
     var next = current() === 'light' ? 'dark' : 'light';
-    btn.textContent = next;
+    btn.setAttribute('data-next', next);
     btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
   }
 
   btn.addEventListener('click', function () {
     var next = current() === 'light' ? 'dark' : 'light';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    label();
+    function apply() {
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+      label();
+    }
+    // Crossfade a snapshot of the whole page, so every surface changes together
+    // instead of some snapping ahead of others. Instant where unsupported or
+    // with reduced motion.
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (document.startViewTransition && !reduce) document.startViewTransition(apply);
+    else apply();
   });
 
   label();
@@ -45,39 +53,11 @@
     navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () {
       status.textContent = 'Copied';
     }, function () {
-      status.textContent = 'Copy failed: select the address instead';
+      status.textContent = 'Copy failed';  // short enough to fit beside the button at every width
     }).then(function () {
       clearTimeout(timer);
       timer = setTimeout(function () { status.textContent = ''; }, 2500);
     });
-  });
-})();
-
-// Fade sections in as they scroll into view.
-(function () {
-  // Sections are only hidden once this script is running (.reveal-ready);
-  // without it, or without IntersectionObserver, everything stays visible.
-  var items = document.querySelectorAll('[data-reveal]');
-  if (!items.length || !('IntersectionObserver' in window)) return;
-
-  // Anything already on screen is shown at once, so nothing flickers out and back.
-  var fold = window.innerHeight;
-  items.forEach(function (el) {
-    if (el.getBoundingClientRect().top < fold) el.classList.add('is-in');
-  });
-  document.documentElement.classList.add('reveal-ready');
-
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -10% 0px' });
-
-  items.forEach(function (el) {
-    if (!el.classList.contains('is-in')) io.observe(el);
   });
 })();
 
