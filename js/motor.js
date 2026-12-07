@@ -22,7 +22,7 @@ async function start() {
   try {
     anime = await import(ANIME_URL);
   } catch (e) {
-    return; // CDN unavailable: the disc keeps its plain hover spin
+    return; // CDN unavailable: the disc stays still
   }
   const { animate, createTimer, cubicBezier } = anime;
   const easeOut = cubicBezier(0.23, 1, 0.32, 1); // same curve as --ease-out
