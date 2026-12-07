@@ -18,7 +18,7 @@
 
   function label() {
     var next = current() === 'light' ? 'dark' : 'light';
-    btn.textContent = next.charAt(0).toUpperCase() + next.slice(1);
+    btn.setAttribute('data-next', next);
     btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
   }
 

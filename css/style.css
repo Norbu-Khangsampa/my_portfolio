@@ -154,6 +154,8 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
 .site-nav a[aria-current="true"] { border-bottom-color: var(--accent); }
 
 .theme-toggle {
+  display: inline-grid;
+  place-items: center;
   font: inherit;
   font-size: var(--step--1);
   color: var(--text);
@@ -166,6 +168,11 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
 }
 .theme-toggle:hover { border-color: var(--text); }
 .theme-toggle:active { transform: scale(0.97); }
+/* Both labels share one cell, so the button is always as wide as the longer
+   one and the nav beside it doesn't move when the label flips */
+.theme-toggle > span { grid-area: 1 / 1; }
+.theme-toggle[data-next="light"] > [data-label="dark"],
+.theme-toggle[data-next="dark"] > [data-label="light"] { visibility: hidden; }
 
 /* ---------- Hero ----------
    Sized to its content, not the viewport. Name sits left; the record
