@@ -281,7 +281,12 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
 
 /* Motor demo (js/motor.js): the disc is the DC motor, the line under it the
    200 ms heartbeat. The script drives the rotation, so the hover spin is off. */
-.vinyl.is-motor { cursor: pointer; }
+.vinyl.is-motor {
+  cursor: pointer;
+  border-radius: 50%;                       /* focus ring follows the disc */
+  transition: scale 120ms var(--ease-out);
+}
+.vinyl.is-motor:active { scale: 0.98; }     /* `scale` stacks on the positioning transform */
 .vinyl.is-motor svg { animation: none; }
 .motor-hud {
   position: absolute;
@@ -610,6 +615,7 @@ code {
 }
 .slots li:has(> a:hover) { border-color: var(--accent); }
 .slots li:has(> a:active) { transform: scale(0.98); }
+.slots-gap li:has(> a:active) { transform: scale(0.99); }   /* full-width tile: keep the press small */
 .slots li > a {
   position: relative;
   display: flex;
