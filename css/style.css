@@ -124,10 +124,6 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   width: 2.6rem;
   height: 2.6rem;
   transform: rotate(-4deg);
-  transition: transform 200ms var(--ease-out);
-}
-@media (hover: hover) and (pointer: fine) {
-  .hanko:hover { transform: rotate(0deg); }
 }
 .hanko svg { display: block; width: 100%; height: 100%; }
 .seal-mark {
@@ -263,31 +259,23 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
   transform: translateY(-50%);
   color: var(--text);
 }
-/* The record only turns while the pointer rests on it, and stops where it is */
 .vinyl svg {
   display: block;
   width: 100%;
   height: 100%;
-  animation: spin 16s linear infinite paused;
-}
-@media (hover: hover) and (pointer: fine) {
-  .vinyl:hover svg { animation-play-state: running; }
 }
 .vinyl .grooves { opacity: var(--groove-opacity); }
 .vinyl .label-text { font-family: var(--font-mono); fill: var(--on-accent); letter-spacing: 0.14em; }
 .vinyl .label-name { font-family: var(--font-display); font-weight: 800; fill: var(--on-accent); }
 
-@keyframes spin { to { transform: rotate(360deg); } }
-
 /* Motor demo (js/motor.js): the disc is the DC motor, the line under it the
-   200 ms heartbeat. The script drives the rotation, so the hover spin is off. */
+   200 ms heartbeat. Without the script the disc stays still. */
 .vinyl.is-motor {
   cursor: pointer;
   border-radius: 50%;                       /* focus ring follows the disc */
   transition: scale 120ms var(--ease-out);
 }
 .vinyl.is-motor:active { scale: 0.98; }     /* `scale` stacks on the positioning transform */
-.vinyl.is-motor svg { animation: none; }
 .motor-hud {
   position: absolute;
   top: calc(100% + 0.5rem);
