@@ -100,7 +100,8 @@
   --step-6: 3.815rem;
   --step-7: 4.768rem;
   --step-8: 5.96rem;
-  --measure: 54ch;            /* about 70-75 characters of Syne per line */
+  --measure: 31.75em;         /* 54ch of Syne ("0" is 0.588em), about 70-75 characters per line.
+                                 In em, not ch, so the line length stays put when the font swaps in */
 
   /* Motion: slow and calm */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);   /* strong ease-out for every transition */
