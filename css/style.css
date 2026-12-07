@@ -143,7 +143,7 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   text-decoration: none;
   padding: 0.5rem 0;
   border-bottom: 2px solid transparent;
-  transition: border-color 150ms var(--ease-out);
+  transition: border-color 150ms ease;
 }
 .site-nav a:hover,
 .site-nav a[aria-current="true"] { border-bottom-color: var(--accent); }
@@ -159,7 +159,7 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   padding: 0.45rem 0.7rem;
   min-height: 2.2rem;
   cursor: pointer;
-  transition: transform 120ms var(--ease-out);
+  transition: border-color 150ms ease, transform 120ms var(--ease-out);
 }
 .theme-toggle:hover { border-color: var(--text); }
 .theme-toggle:active { transform: scale(0.97); }
@@ -241,7 +241,7 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   background: var(--bg);
   color: var(--text);
   text-decoration: none;
-  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms var(--ease-out);
 }
 .btn:active { transform: scale(0.97); }
 a.btn:hover { background: var(--text); color: var(--bg); }
@@ -318,7 +318,7 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
 }
 .now-label { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text-muted); }
 .now-dot { width: 0.5rem; height: 0.5rem; background: var(--accent); }
-.now a { text-decoration: none; border-bottom: 1px solid var(--rule); padding: 0.3rem 0; }
+.now a { text-decoration: none; border-bottom: 1px solid var(--rule); padding: 0.3rem 0; transition: border-color 150ms ease; }
 .now a:hover { border-bottom-color: var(--accent); }
 
 /* ---------- Motion ---------- */
@@ -326,7 +326,7 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 200ms;
-  animation-timing-function: var(--ease-out);
+  animation-timing-function: ease;
 }
 
 /* The brush stroke draws in left to right on load; the motor demo on the disc
@@ -599,7 +599,7 @@ code {
 .slots li:has(> a) {
   padding: 0;
   border: 1.5px solid var(--text);
-  transition: border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+  transition: border-color 150ms ease, transform 120ms var(--ease-out);
 }
 .slots li:has(> a:hover) { border-color: var(--accent); }
 .slots li:has(> a:active) { transform: scale(0.98); }
@@ -670,6 +670,7 @@ code {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
   overflow-wrap: anywhere;
+  transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 .email-addr:hover { color: var(--text); text-decoration-color: var(--accent); }
 .copy-btn {
@@ -681,7 +682,7 @@ code {
   background: none;
   border: 1px solid var(--rule);
   cursor: pointer;
-  transition: border-color 150ms var(--ease-out), transform 120ms var(--ease-out);
+  transition: border-color 150ms ease, transform 120ms var(--ease-out);
 }
 .copy-btn:hover { border-color: var(--text); }
 .copy-btn:active { transform: scale(0.97); }
@@ -702,6 +703,7 @@ code {
   list-style: none;
   cursor: pointer;
   color: var(--text);
+  transition: color 150ms ease;
 }
 .detail-summary::-webkit-details-marker { display: none; }
 .detail-summary::after {
@@ -746,7 +748,7 @@ code {
   border-top: 1px solid var(--rule);
   color: var(--text-muted);
 }
-.site-footer a { text-decoration: none; padding: 0.3rem 0; }
+.site-footer a { text-decoration: none; padding: 0.3rem 0; transition: color 150ms ease; }
 .site-footer a:hover { color: var(--text); }
 
 /* ---------- Responsive ---------- */
