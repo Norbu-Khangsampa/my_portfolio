@@ -178,6 +178,7 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   isolation: isolate;
 }
 .hero-frame {
+  --v: clamp(18rem, 40vw, 34rem);   /* disc size, shared with the motor status line */
   position: relative;
   padding-top: clamp(3rem, 9vh, 6.5rem);
   padding-bottom: clamp(3rem, 8vh, 5.5rem);
@@ -249,7 +250,6 @@ a.btn:hover { background: var(--text); color: var(--bg); }
 a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--on-accent); }
 /* Vinyl record, part off the right edge */
 .vinyl {
-  --v: clamp(18rem, 40vw, 34rem);
   position: absolute;
   z-index: -2;
   right: calc(var(--v) * -0.3);
@@ -276,17 +276,20 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
   transition: scale 120ms var(--ease-out);
 }
 .vinyl.is-motor:active { scale: 0.98; }     /* `scale` stacks on the positioning transform */
+/* The status line sits in the hero frame, not the disc, so it can stay inside
+   the hero: .hero clips its overflow, and on short wide windows the space
+   below the disc is shorter than the line. Its height is fixed (line 1.2rem +
+   gap 0.3rem + label 1.5rem = 3rem) so the clamp can use it. */
 .motor-hud {
   position: absolute;
-  top: calc(100% + 0.5rem);
-  right: calc(50% - 3.5rem);   /* line centered under the spindle, label runs left */
+  top: min(calc(50% + var(--v) / 2 + 0.5rem), calc(100% - 3rem - 0.75rem));
+  right: calc(var(--v) * 0.2 - 3.5rem);   /* line centered under the spindle, label runs left */
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 0.3rem;
   pointer-events: none;
 }
-/* .motor-hud prefix outranks the disc's `.vinyl svg` sizing */
 .motor-hud .motor-line { display: block; width: 7rem; height: 1.2rem; overflow: visible; }
 .motor-line path {
   fill: none;
@@ -301,7 +304,7 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
   transform-origin: center;
   transform: scaleY(0);
 }
-.motor-fault { margin: 0; color: var(--accent-text); white-space: nowrap; opacity: 0; }
+.motor-fault { margin: 0; line-height: 1.5rem; color: var(--accent-text); white-space: nowrap; opacity: 0; }
 
 /* "Now building" strip */
 .now {

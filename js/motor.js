@@ -145,7 +145,8 @@ async function start() {
       '<path class="motor-blip" d="M50 10h4l3-8 5 16 3-8h5"/>' +
       '</svg>' +
       '<p class="motor-fault mono">FAULT · press to reset</p>';
-    vinyl.appendChild(el);
+    // In the hero frame beside the disc, so CSS can keep it inside the hero
+    vinyl.parentElement.appendChild(el);
     return el;
   }
 }
