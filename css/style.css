@@ -162,7 +162,7 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   transition: border-color 150ms ease, transform 120ms var(--ease-out);
 }
 .theme-toggle:hover { border-color: var(--text); }
-.theme-toggle:active { transform: scale(0.97); }
+.theme-toggle:active { transform: scale(0.98); }
 /* Both labels share one cell, so the button is always as wide as the longer
    one and the nav beside it doesn't move when the label flips */
 .theme-toggle > span { grid-area: 1 / 1; }
@@ -243,7 +243,7 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   text-decoration: none;
   transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms var(--ease-out);
 }
-.btn:active { transform: scale(0.97); }
+.btn:active { transform: scale(0.98); }
 a.btn:hover { background: var(--text); color: var(--bg); }
 .btn-primary { background: var(--text); color: var(--bg); }
 a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: var(--on-accent); }
@@ -685,7 +685,7 @@ code {
   transition: border-color 150ms ease, transform 120ms var(--ease-out);
 }
 .copy-btn:hover { border-color: var(--text); }
-.copy-btn:active { transform: scale(0.97); }
+.copy-btn:active { transform: scale(0.98); }
 .copy-btn[hidden] { display: none; }
 .copy-status { color: var(--accent-text); }
 
