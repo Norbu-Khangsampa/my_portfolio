@@ -65,7 +65,11 @@ async function start() {
     animate(fault, { opacity: [0, 1], translateY: [4, 0], duration: 200, ease: easeOut });
   }
 
+  let started = false;
+  let active = true;
+
   function run() {
+    started = true;
     if (beats) beats.cancel();
     if (watchdog) watchdog.cancel();
     animate(fault, { opacity: 0, translateY: 0, duration: 120, ease: easeOut });
@@ -98,6 +102,7 @@ async function start() {
 
   // Turning on reduced motion, or narrowing the window, ends the demo
   function teardown() {
+    active = false;
     if (beats) beats.cancel();
     if (watchdog) watchdog.cancel();
     spin.cancel();
@@ -117,9 +122,18 @@ async function start() {
   reduceMotion.addEventListener('change', onMediaChange);
   wideScreen.addEventListener('change', onMediaChange);
 
-  // Start once the page has finished loading, so the first heartbeats keep time
-  if (document.readyState === 'complete') run();
-  else window.addEventListener('load', run, { once: true });
+  // Start after the page has loaded (so the first heartbeats keep time) and after
+  // the brush stroke on the name has drawn, so the two moves don't compete
+  const loaded = document.readyState === 'complete'
+    ? Promise.resolve()
+    : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
+  const slash = document.querySelector('.slash');
+  const brushDone = slash && slash.getAnimations
+    ? Promise.all(slash.getAnimations().map((a) => a.finished)).catch(() => {})
+    : Promise.resolve();
+  Promise.all([loaded, brushDone]).then(() => {
+    if (active && !started) run();
+  });
 
   function buildHud() {
     const el = document.createElement('div');

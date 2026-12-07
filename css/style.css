@@ -341,9 +341,9 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
   animation-timing-function: var(--ease-out);
 }
 
-/* The brush stroke draws in left to right on load.
-   The slash is the hero's one moving part; the hero text is there from first paint.
-   Without JS it is simply there. */
+/* The brush stroke draws in left to right on load; the motor demo on the disc
+   starts once it has finished. The hero text is there from first paint.
+   Without JS the stroke is simply there. */
 .js .slash {
   clip-path: inset(0 100% 0 0);
   animation: brush 700ms var(--ease-out) 100ms forwards;
