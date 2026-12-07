@@ -115,7 +115,7 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
-  padding: 0.7rem var(--gutter);
+  padding: 0.7rem var(--edge);
   background: color-mix(in srgb, var(--bg) 94%, transparent);
   border-bottom: 1px solid var(--rule);
 }
@@ -272,7 +272,7 @@ a.btn-primary:hover { background: var(--accent-deep); border-color: var(--accent
   align-items: center;
   gap: 0.4rem 1.2rem;
   margin: 0;
-  padding: 0.9rem var(--gutter);
+  padding: 0.9rem var(--edge);
   border-top: 1px solid var(--rule);
   background: var(--bg);
 }
@@ -703,7 +703,7 @@ code {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  padding: 1.4rem var(--gutter);
+  padding: 1.4rem var(--edge);
   border-top: 1px solid var(--rule);
   color: var(--text-muted);
 }

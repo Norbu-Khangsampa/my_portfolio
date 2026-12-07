@@ -65,6 +65,9 @@
   /* Layout */
   --gutter: clamp(1rem, 4vw, 3rem);
   --max: 80rem;
+  /* Side padding for full-bleed bars (header, featured strip, footer) so their
+     contents line up with the content column inside .frame */
+  --edge: max(var(--gutter), (100% - var(--max)) / 2 + var(--gutter));
 }
 
 @media (prefers-color-scheme: dark) {
