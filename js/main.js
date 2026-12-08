@@ -1,42 +1,23 @@
-// Theme toggle: follows the system setting until the visitor picks one.
+// Hero loop: plays muted unless the visitor asked for reduced motion, in
+// which case the poster stays. The button pauses and resumes it, since it
+// loops for longer than five seconds.
 (function () {
-  var root = document.documentElement;
-  var btn = document.getElementById('theme-toggle');
-  if (!btn) return;
+  var video = document.querySelector('.hero-video');
+  var btn = document.querySelector('.fig-toggle');
+  if (!video || !btn) return;
 
-  var systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  function current() {
-    var set = root.getAttribute('data-theme');
-    if (set === 'light' || set === 'dark') return set;
-    return systemDark && systemDark.matches ? 'dark' : 'light';
-  }
-
-  if (systemDark && systemDark.addEventListener) {
-    systemDark.addEventListener('change', function () { label(); });
-  }
-
-  function label() {
-    var next = current() === 'light' ? 'dark' : 'light';
-    btn.setAttribute('data-next', next);
-    btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
-  }
-
+  function label() { btn.textContent = video.paused ? 'Play' : 'Pause'; }
+  video.addEventListener('play', label);
+  video.addEventListener('pause', label);
   btn.addEventListener('click', function () {
-    var next = current() === 'light' ? 'dark' : 'light';
-    function apply() {
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-      label();
-    }
-    // Crossfade a snapshot of the whole page, so every surface changes together
-    // instead of some snapping ahead of others. Instant where unsupported or
-    // with reduced motion.
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (document.startViewTransition && !reduce) document.startViewTransition(apply);
-    else apply();
+    if (video.paused) video.play().catch(function () {});
+    else video.pause();
   });
 
+  btn.hidden = false;
+  if (!reduce) video.play().catch(function () {});   // autoplay can be refused; the button still works
   label();
 })();
 
