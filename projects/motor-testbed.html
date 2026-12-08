@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Motor control testbed — Tenzin Norbu Gurung</title>
+  <meta name="description" content="Arduino Uno and Raspberry Pi 5 motor testbed with a 2000 ms comm-loss watchdog. Measured 2002 ms cut-off in 19 of 20 trials; lockout held in 20 of 20.">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Motor control testbed, Tenzin Norbu Gurung">
+  <meta property="og:description" content="A 2000 ms comm-loss watchdog on an Arduino Uno. Measured 2002 ms cut-off in 19 of 20 trials; lockout held in 20 of 20.">
+  <meta property="og:url" content="https://norbu-khangsampa.github.io/my_portfolio/projects/motor-testbed.html">
+  <meta property="og:image" content="https://norbu-khangsampa.github.io/my_portfolio/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip meta" href="#main">Skip to content</a>
+
+  <div class="frame grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <header class="site-header">
+    <nav class="site-nav meta" aria-label="Sections">
+      <a href="../index.html">Home</a>
+      <a href="../index.html#projects">Projects</a>
+      <a class="nav-extra" href="../index.html#research">Research</a>
+      <a href="../index.html#contact">Contact</a>
+      <a href="../assets/resume.pdf">Resume</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ TITLE ============ -->
+    <section class="hero" id="top" aria-labelledby="page-title">
+      <div class="frame hero-frame">
+        <div class="hero-body">
+          <p class="eyebrow meta">Personal project, fall 2026, built solo</p>
+          <h1 class="page-title" id="page-title">Motor control testbed</h1>
+          <p class="hero-pitch">A DC motor I can start, stop and speed-control from a physical button and knob, or from my phone or laptop. An Arduino runs the motor, a Raspberry Pi 5 is the gateway, and a watchdog on the Arduino shuts the motor off if the link to the Pi is lost.</p>
+          <ul class="actions meta">
+            <li><a class="btn btn-primary" href="https://github.com/Norbu-Khangsampa/arduno_project1" target="_blank" rel="noopener">Code on GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="btn" href="https://github.com/Norbu-Khangsampa/arduno_project1/blob/main/docs/stop_time_test.md" target="_blank" rel="noopener">Stop-time test data<span class="sr-only"> (opens in a new tab)</span></a></li>
+          </ul>
+        </div>
+        <div class="hero-aside">
+          <ul class="spec mono">
+            <li><span>Status</span><span>Working</span></li>
+            <li><span>Edge</span><span>Arduino Uno R3, C firmware</span></li>
+            <li><span>Gateway</span><span>Raspberry Pi 5, Python, Flask, Mosquitto MQTT</span></li>
+            <li><span>Link</span><span>USB serial, 9600 baud</span></li>
+            <li><span>Result</span><span>2002 ms cut-off in 19 of 20 trials, lockout held 20 of 20</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEMO + SYSTEM ============ -->
+    <section class="section" id="demo" aria-labelledby="demo-title">
+      <div class="frame">
+        <header class="section-head span-all">
+          <h2 class="section-title section-title-sm" id="demo-title">What it does</h2>
+        </header>
+        <figure class="fig span-wide">
+          <div class="fig-frame">
+            <video controls preload="none" playsinline poster="../assets/motor-setup.jpg" width="1280" height="720">
+              <source src="../assets/motor-demo.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="fig-label mono">FIG. 01 Demo, 1:34, sound on</figcaption>
+          <p class="fig-caption">Button and knob control, web control over MQTT, then a simulated Wi-Fi drop: the Uno stops the motor after 2 seconds and stays locked out until the breadboard button is pressed.</p>
+        </figure>
+
+        <figure class="fig span-all fig-gap">
+          <div class="fig-frame fig-frame-diagram">
+            <img src="../assets/diagrams/system.svg" alt="System overview. A browser dashboard talks HTTP to a Flask app on the Raspberry Pi 5. Flask publishes motor/cmd packets (&lt;1,speed&gt;, &lt;0&gt;, &lt;H&gt;) to the Mosquitto broker; a serial bridge forwards them over USB serial at 9600 baud to the Arduino Uno, and sends motor/telemetry (&lt;state,speed,pot&gt;) back. On the Uno, the button on D2 and knob on A0 feed the motor_fsm firmware (OFF, KNOB, WEB, LOCKOUT), which drives the S8050 transistor stage and motor on D9. The watchdog is armed in WEB only." width="1002" height="403" loading="lazy">
+          </div>
+          <figcaption class="fig-label mono">FIG. 02 System overview</figcaption>
+          <p class="fig-caption">Three layers. The Arduino does the timeout check itself, so it still stops the motor if everything above it crashes.</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ WATCHDOG ============ -->
+    <section class="section" id="watchdog" aria-labelledby="watchdog-title">
+      <div class="frame">
+        <div class="split-main">
+          <header class="section-head">
+            <h2 class="section-title section-title-sm" id="watchdog-title">The comm-loss watchdog</h2>
+          </header>
+          <p>The dashboard page sends a heartbeat through the Pi to the Arduino every 200&nbsp;ms. While the web slider is in control, if no packet arrives for more than 2000&nbsp;ms (the tab is closed, or the dashboard or bridge stops), the firmware stops the motor and locks into a fault state that only the physical button clears. An earlier direct-serial version stops the motor on the same timeout without the lockout.</p>
+          <p class="measured"><strong>Measured:</strong> the Arduino cut the motor 2002&nbsp;ms after the last heartbeat in 19 of 20 trials (2003&nbsp;ms once), timed on the Uno itself. The lockout held in 20 of 20 trials. It is a timeout for a lost connection, not a safety system.</p>
+        </div>
+        <figure class="fig body fig-gap">
+          <div class="fig-frame fig-frame-plot">
+            <svg class="plot" viewBox="0 0 640 260" role="img" aria-labelledby="trials-title">
+              <title id="trials-title">Stop time in 20 trials: 2002 ms in 19 trials and 2003 ms in trial 1, against the 2000 ms timeout. The lockout held in all 20.</title>
+              <path class="plot-grid" d="M64 177H620"/>
+              <text class="plot-tick" x="54" y="181" text-anchor="end">2000</text>
+              <path class="plot-grid" d="M64 120H620"/>
+              <text class="plot-tick" x="54" y="124" text-anchor="end">2002</text>
+              <path class="plot-grid" d="M64 63H620"/>
+              <text class="plot-tick" x="54" y="67" text-anchor="end">2004</text>
+              <path class="plot-limit" d="M64 177H620"/>
+              <text class="plot-tick" x="620" y="193" text-anchor="end">2000 ms timeout</text>
+              <circle class="plot-dot" cx="77.9" cy="91" r="4.5"><title>Trial 1: 2003 ms</title></circle>
+              <circle class="plot-dot" cx="105.7" cy="120" r="4.5"><title>Trial 2: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="133.5" cy="120" r="4.5"><title>Trial 3: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="161.3" cy="120" r="4.5"><title>Trial 4: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="189.1" cy="120" r="4.5"><title>Trial 5: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="216.9" cy="120" r="4.5"><title>Trial 6: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="244.7" cy="120" r="4.5"><title>Trial 7: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="272.5" cy="120" r="4.5"><title>Trial 8: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="300.3" cy="120" r="4.5"><title>Trial 9: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="328.1" cy="120" r="4.5"><title>Trial 10: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="355.9" cy="120" r="4.5"><title>Trial 11: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="383.7" cy="120" r="4.5"><title>Trial 12: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="411.5" cy="120" r="4.5"><title>Trial 13: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="439.3" cy="120" r="4.5"><title>Trial 14: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="467.1" cy="120" r="4.5"><title>Trial 15: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="494.9" cy="120" r="4.5"><title>Trial 16: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="522.7" cy="120" r="4.5"><title>Trial 17: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="550.5" cy="120" r="4.5"><title>Trial 18: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="578.3" cy="120" r="4.5"><title>Trial 19: 2002 ms</title></circle>
+              <circle class="plot-dot" cx="606.1" cy="120" r="4.5"><title>Trial 20: 2002 ms</title></circle>
+              <text class="plot-tick" x="88" y="83">2003 ms, trial 1</text>
+              <path class="plot-axis" d="M64 206H620"/>
+              <text class="plot-tick" x="77.9" y="226" text-anchor="middle">1</text>
+              <text class="plot-tick" x="189.1" y="226" text-anchor="middle">5</text>
+              <text class="plot-tick" x="328.1" y="226" text-anchor="middle">10</text>
+              <text class="plot-tick" x="467.1" y="226" text-anchor="middle">15</text>
+              <text class="plot-tick" x="606.1" y="226" text-anchor="middle">20</text>
+              <text class="plot-tick" x="620" y="250" text-anchor="end">trial</text>
+              <text class="plot-tick" x="54" y="20" text-anchor="end">ms</text>
+            </svg>
+          </div>
+          <figcaption class="fig-label mono">FIG. 03 Stop time, 20 trials</figcaption>
+          <p class="fig-caption">Milliseconds from the last packet to PWM&nbsp;=&nbsp;0, reported by the firmware on each trip and logged to CSV.</p>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ STATE MACHINE + PROTOCOL ============ -->
+    <section class="section" id="fsm" aria-labelledby="fsm-title">
+      <div class="frame">
+        <div class="span-wide">
+          <header class="section-head">
+            <h2 class="section-title section-title-sm" id="fsm-title">State machine</h2>
+          </header>
+          <p>Firmware in C with switch/case over four states. Any complete packet from the Pi counts as a heartbeat; the timeout is only checked in WEB.</p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr><th scope="col">Current state</th><th scope="col">Event or guard</th><th scope="col">Action</th><th scope="col">Next state</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono">OFF</td><td>Button on D2 pressed</td><td>PWM 0</td><td class="mono">KNOB</td></tr>
+                <tr><td class="mono">OFF, KNOB, WEB</td><td>Packet <code>&lt;1,speed&gt;</code> or <code>&lt;1&gt;</code></td><td>Speed clamped to 0–255, knob baseline saved</td><td class="mono">WEB</td></tr>
+                <tr><td class="mono">KNOB, WEB</td><td>Packet <code>&lt;0&gt;</code></td><td>PWM 0</td><td class="mono">OFF</td></tr>
+                <tr><td class="mono">KNOB</td><td>Knob moved more than 12 counts</td><td>Speed follows the knob</td><td class="mono">KNOB</td></tr>
+                <tr><td class="mono">KNOB</td><td>Button pressed</td><td>PWM 0</td><td class="mono">OFF</td></tr>
+                <tr><td class="mono">WEB</td><td>Knob moved more than 75 counts</td><td>Knob takes control back</td><td class="mono">KNOB</td></tr>
+                <tr><td class="mono">WEB</td><td>Button pressed</td><td>PWM 0</td><td class="mono">OFF</td></tr>
+                <tr class="is-fault"><td class="mono">WEB</td><td>No packet for more than 2000 ms</td><td>PWM 0, report <code>#STOP,&lt;ms&gt;</code></td><td class="mono">LOCKOUT</td></tr>
+                <tr><td class="mono">LOCKOUT</td><td>Any web packet</td><td>Ignored</td><td class="mono">LOCKOUT</td></tr>
+                <tr><td class="mono">LOCKOUT</td><td>Button pressed</td><td>PWM stays 0</td><td class="mono">OFF</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="sub meta">Wire protocol</h3>
+          <ul class="spec mono">
+            <li><span>Pi to Uno</span><span>&lt;1,speed&gt; web override, &lt;1&gt; on, &lt;0&gt; off, &lt;H&gt; heartbeat</span></li>
+            <li><span>Uno to Pi</span><span>&lt;state,speed,pot&gt; every 200 ms, state 0 to 3</span></li>
+            <li><span>On a trip</span><span>#STOP,&lt;ms&gt; once, outside the &lt; &gt; framing so the bridge ignores it</span></li>
+          </ul>
+          <p>Packets are framed by <code>&lt;</code> and <code>&gt;</code>. A new <code>&lt;</code> restarts the buffer, so a half-received packet is dropped rather than parsed. The receive buffer holds 15 characters and extra characters are discarded, and the speed field is clamped to 0–255 before it reaches the PWM pin.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HARDWARE ============ -->
+    <section class="section" id="hardware" aria-labelledby="hardware-title">
+      <div class="frame">
+        <header class="section-head span-all">
+          <h2 class="section-title section-title-sm" id="hardware-title">Hardware</h2>
+        </header>
+        <figure class="fig span-wide">
+          <div class="fig-frame fig-frame-diagram">
+            <img src="../assets/diagrams/schematic.svg" alt="Wiring schematic. Arduino Uno R3: D9 PWM through R1 330 ohm to the base of Q1 S8050 NPN; the DC motor M1 sits between +5 V and the collector with a 1N4007 flyback diode across it; emitter to ground. A 10k potentiometer R2 feeds A0. Push button SW1 on D2 to ground, using INPUT_PULLUP. C1 10 µF across +5 V. USB J1 to the Pi 5." width="877" height="710" loading="lazy">
+          </div>
+          <figcaption class="fig-label mono">FIG. 04 Wiring schematic, Rev A</figcaption>
+        </figure>
+        <div class="span-wide fig-gap">
+          <ul class="spec mono">
+            <li><span>Controller</span><span>Elegoo Uno R3</span></li>
+            <li><span>Gateway</span><span>Raspberry Pi 5</span></li>
+            <li><span>Drive</span><span>S8050 NPN, 330 Ω base resistor: 13 mA, under the 20 mA pin limit</span></li>
+            <li><span>Protection</span><span>1N4007 flyback diode, 10 µF decoupling</span></li>
+            <li><span>Inputs</span><span>Push button on D2 (INPUT_PULLUP), 10 kΩ potentiometer on A0</span></li>
+            <li><span>Load</span><span>Small DC motor on the Uno 5&nbsp;V pin, flyback diode across it</span></li>
+            <li><span>Known limit</span><span>The motor shares the logic 5 V rail. Fine for a small hobby motor; a larger one needs its own supply with a common ground.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROBLEMS ============ -->
+    <section class="section" id="problems" aria-labelledby="problems-title">
+      <div class="frame">
+        <div class="span-wide">
+          <header class="section-head">
+            <h2 class="section-title section-title-sm" id="problems-title">Problems I solved</h2>
+          </header>
+          <div class="problems">
+            <div>
+              <h3>The knob and the web slider fought each other</h3>
+              <p>Two inputs wanted to set one speed, and electrical noise on the knob reading could look like a turn. The firmware averages eight knob readings, and the knob only takes back control from the web slider after a turn of more than 75 counts (out of 1023), so noise leaves the web setting alone.</p>
+            </div>
+            <div>
+              <h3>The motor had to stop if the computer side died</h3>
+              <p>I put the heartbeat timeout and fault lockout in the firmware instead of trusting the PC. The part that can fail is not the part responsible for stopping.</p>
+            </div>
+            <div>
+              <h3>A background tab tripped the watchdog</h3>
+              <p>Browsers slow down timers in tabs you aren't looking at, so the heartbeat went quiet and the motor stopped. In the direct-serial version I moved the heartbeat tick into a Web Worker, which keeps its timing. The MQTT dashboard doesn't have this fix yet.</p>
+            </div>
+            <div>
+              <h3>The if/else chain kept growing</h3>
+              <p>I rewrote the firmware as an explicit state machine with switch/case. The behaviour became predictable and much easier to debug.</p>
+            </div>
+          </div>
+
+          <h3 class="sub meta">Rev 2 roadmap</h3>
+          <p>Closed-loop speed control with an encoder motor and a PI loop, with a step-response plot of setpoint against measured speed.</p>
+
+          <p class="back meta"><a href="../index.html#projects">Back to all projects</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer meta">
+    <span>© 2026 Tenzin Norbu Gurung</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>
