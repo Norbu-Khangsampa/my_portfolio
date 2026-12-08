@@ -4,5 +4,3 @@ material/
 node_modules/
 .baseline/
 .playwright-cli/
-
-.notes/

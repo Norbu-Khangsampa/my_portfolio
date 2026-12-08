@@ -1,13 +1,41 @@
-/* Design tokens: Braun Lab Vellum (see DESIGN.md). Light only.
-   --ink and --ink-2 pass WCAG AA for small text on --canvas and --panel.
-   --signal does not (about 3.5:1 on --canvas), so it is used for borders,
-   fills, focus rings and large text, never for small text. Ink on a
-   --signal fill passes (about 4.8:1). */
+/* Design tokens.
+   Light = washi paper and sumi ink. Dark = late-night session on deep ink-blue.
+   The theme follows the system setting; the toggle sets data-theme to override it.
+   All text pairs below pass WCAG AA on --bg and --bg-raised. */
 
-/* Metric-matched fallback for IBM Plex Mono: while the web font loads, text
-   is set in a local font resized to Plex Mono's width and line metrics, so
-   the swap changes the letterforms but not the layout. Courier New is
-   metric-compatible with Liberation Mono. */
+/* Metric-matched fallbacks: while the Google Fonts load, text is set in a
+   local font resized to the web font's width and line metrics, so the swap
+   changes the letterforms but not the layout. Values are computed from the
+   font files (average advance over this page's text, hhea/typo metrics);
+   recompute them if the fonts change. Arial, Courier New and Georgia are
+   metric-compatible with Liberation Sans, Liberation Mono and Gelasio. */
+@font-face {
+  font-family: "Shippori Fallback";
+  src: local("Georgia Bold"), local("Georgia-Bold"), local("Gelasio Bold");
+  font-weight: 800;
+  size-adjust: 97.54%;
+  ascent-override: 118.93%;
+  descent-override: 29.53%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 400;
+  size-adjust: 97.76%;
+  ascent-override: 94.62%;
+  descent-override: 28.13%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Syne Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 600 700;
+  size-adjust: 106.72%;
+  ascent-override: 86.68%;
+  descent-override: 25.77%;
+  line-gap-override: 0%;
+}
 @font-face {
   font-family: "Plex Mono Fallback";
   src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono");
@@ -19,29 +47,49 @@
 }
 
 :root {
-  /* Palette */
-  --canvas: #F4F3EF;      /* page background */
-  --panel: #EAE8E1;       /* spec tables, figure frames, code blocks */
-  --hairline: #D5D2C8;    /* every border and divider, 1px solid */
-  --ink: #141413;         /* headings and body copy */
-  --ink-2: #5C5B56;       /* captions, labels, secondary metadata */
-  --signal: #E84C1E;      /* active state, fault state, primary controls only */
-  --ok: #1A7F5A;          /* heartbeat OK only */
+  /* Palette: raw colours */
+  --washi: #E9E6DE;
+  --washi-deep: #DFDBD1;
+  --sumi: #1E1B18;
+  --sumi-soft: #57524A;
+  --vermilion: #C8402A;        /* seal red: shapes and large marks only */
+  --vermilion-ink: #A8311F;    /* readable vermilion for small text on washi, and a fill under small light text */
+  --aizome: #24456A;           /* indigo */
+  --ochre: #6E5520;            /* faded gold, darkened for text on washi */
+
+  --night: #111A27;
+  --night-deep: #172233;
+  --paper: #E7E1D4;
+  --paper-soft: #A9AEB3;
+  --vermilion-glow: #EE7A62;
+  --aizome-light: #93AFD0;
+  --ochre-light: #CFA960;
+  --seal-paper: #F2EEE6;       /* initials on the seal, both themes */
+
+  /* Semantic: light theme */
+  --bg: var(--washi);
+  --bg-raised: var(--washi-deep);
+  --text: var(--sumi);
+  --text-muted: var(--sumi-soft);
+  --rule: rgba(30, 27, 24, 0.24);
+  --accent: var(--vermilion);
+  --accent-text: var(--vermilion-ink);
+  --accent-deep: var(--vermilion-ink);  /* fill behind small seal-paper text, both themes */
+  --link: var(--aizome);
+  --gold: var(--ochre);
+  --on-accent: var(--seal-paper);
+  --ok: var(--aizome);
+  --grain-opacity: 0.22;
+  --groove-opacity: 0.28;
+  --slash-opacity: 0.85;
 
   /* Type */
-  --font-display: "Space Grotesk", "Segoe UI", Arial, sans-serif;
-  --font-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --font-display: "Shippori Mincho B1", "Shippori Fallback", "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", Georgia, serif;
+  --font-body: "Syne", "Syne Fallback", "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", "Plex Mono Fallback", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
-  --text-display: clamp(2.75rem, 6vw, 5.25rem);          /* hero name */
-  --text-body: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);    /* 16px to 18px */
-  --text-data: clamp(0.6875rem, 0.6rem + 0.2vw, 0.8125rem); /* 11px to 13px */
-  --tracking-display: -0.03em;
-  --leading-display: 1.02;
-  --leading-body: 1.6;
-  --measure: 60ch;
-
-  /* Steps for everything between data and display: ratio 1.25 on a 16px root */
+  /* One type scale: ratio 1.25 on a 17px root */
+  --step--2: 0.72rem;
   --step--1: 0.85rem;
   --step-0: 1rem;
   --step-1: 1.25rem;
@@ -50,18 +98,50 @@
   --step-4: 2.441rem;
   --step-5: 3.052rem;
   --step-6: 3.815rem;
+  --step-7: 4.768rem;
+  --step-8: 5.96rem;
+  --measure: 31.75em;         /* 54ch of Syne ("0" is 0.588em), about 70-75 characters per line.
+                                 In em, not ch, so the line length stays put when the font swaps in */
 
-  /* Shape */
-  --radius: 2px;
-
-  /* Motion */
+  /* Motion: slow and calm */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);   /* strong ease-out for every transition */
 
   /* Layout */
   --gutter: clamp(1rem, 4vw, 3rem);
-  --col-gap: clamp(1rem, 2.2vw, 2rem);   /* between grid columns; the grid lines sit in its middle */
   --max: 80rem;
   /* Side padding for full-bleed bars (header, featured strip, footer) so their
      contents line up with the content column inside .frame */
   --edge: max(var(--gutter), (100% - var(--max)) / 2 + var(--gutter));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--night);
+    --bg-raised: var(--night-deep);
+    --text: var(--paper);
+    --text-muted: var(--paper-soft);
+    --rule: rgba(231, 225, 212, 0.2);
+    --accent-text: var(--vermilion-glow);
+    --link: var(--aizome-light);
+    --gold: var(--ochre-light);
+    --ok: var(--aizome-light);
+    --grain-opacity: 0.12;
+    --groove-opacity: 0.22;
+    --slash-opacity: 1;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: var(--night);
+  --bg-raised: var(--night-deep);
+  --text: var(--paper);
+  --text-muted: var(--paper-soft);
+  --rule: rgba(231, 225, 212, 0.2);
+  --accent-text: var(--vermilion-glow);
+  --link: var(--aizome-light);
+  --gold: var(--ochre-light);
+  --ok: var(--aizome-light);
+  --grain-opacity: 0.12;
+  --groove-opacity: 0.22;
+  --slash-opacity: 1;
 }
