@@ -248,22 +248,23 @@
         <figure class="fig split-aside research-fig">
           <div class="fig-frame fig-frame-plot">
             <svg class="plot" viewBox="0 0 400 300" role="img" aria-labelledby="research-fig-title">
-              <title id="research-fig-title">Concept: when packet jitter spikes, the deadband threshold widens, then relaxes as the link steadies.</title>
+              <title id="research-fig-title">Concept, not measured data. Top: packet jitter over time, flat with one spike. Bottom: the deadband threshold, drawn as a band around the signal, widens during the spike and narrows again as the link steadies.</title>
               <!-- top panel: jitter -->
               <text class="plot-label" x="20" y="40">Packet jitter</text>
               <path class="plot-axis" d="M20 120H380"/>
               <path class="plot-line" d="M20 112 L60 110 L90 113 L120 109 L150 111 L170 104 L185 70 L200 58 L215 76 L230 98 L250 108 L280 110 L320 112 L380 111"/>
-              <!-- bottom panel: threshold -->
-              <text class="plot-label" x="20" y="170">Deadband threshold</text>
-              <path class="plot-axis" d="M20 260H380"/>
-              <path class="plot-base" d="M20 236H380"/>
-              <path class="plot-line plot-line-strong" d="M20 236 L175 236 C190 236 195 196 210 196 L240 196 C270 196 300 236 340 236 L380 236"/>
-              <path class="plot-guide" d="M200 58V260"/>
-              <text class="plot-tick" x="206" y="286">jitter spike</text>
-              <text class="plot-tick" x="20" y="286">time</text>
+              <!-- bottom panel: deadband, a band that widens with the jitter -->
+              <text class="plot-label" x="20" y="166">Deadband threshold</text>
+              <path class="plot-base" d="M20 222H380"/>
+              <path class="plot-line plot-line-strong" d="M20 210 L172 210 C188 210 192 186 208 186 L236 186 C266 186 296 210 336 210 L380 210"/>
+              <path class="plot-line plot-line-strong" d="M20 234 L172 234 C188 234 192 258 208 258 L236 258 C266 258 296 234 336 234 L380 234"/>
+              <path class="plot-axis" d="M20 270H380"/>
+              <path class="plot-guide" d="M200 58V270"/>
+              <text class="plot-tick" x="206" y="290">jitter spike</text>
+              <text class="plot-tick" x="20" y="290">time</text>
             </svg>
           </div>
-          <figcaption class="fig-label mono">FIG. 06 Concept sketch, not measured data</figcaption>
+          <figcaption class="fig-label mono">FIG. 06 Concept, not measured data</figcaption>
         </figure>
       </div>
     </section>
