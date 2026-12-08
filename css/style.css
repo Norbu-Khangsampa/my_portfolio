@@ -5,8 +5,8 @@ html { -webkit-text-size-adjust: 100%; }   /* 1rem = 16px; scrolling is instant,
 
 body {
   margin: 0;
-  background: var(--canvas);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--fg);
   font-family: var(--font-body);
   font-size: var(--text-body);
   line-height: var(--leading-body);
@@ -15,7 +15,7 @@ body {
 
 a { color: inherit; }
 
-::selection { background: var(--ink); color: var(--canvas); }
+::selection { background: var(--ink); color: var(--chassis); }
 
 :focus-visible {
   outline: 2px solid var(--signal);
@@ -23,7 +23,10 @@ a { color: inherit; }
 }
 
 h1, h2, h3, h4 { overflow-wrap: break-word; }
-h1, h2 { letter-spacing: var(--tracking-display); line-height: var(--leading-display); }
+h1, h2 { font-family: var(--font-display); letter-spacing: var(--tracking-display); }
+h1 { line-height: var(--leading-h1); }
+h2 { line-height: var(--leading-h2); }
+strong { font-weight: 500; }
 h3, h4 { text-wrap: balance; }
 p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the last line */
 
@@ -56,8 +59,25 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
   font-size: var(--text-data);
   font-variant-numeric: tabular-nums;
 }
-/* Small supporting text: labels, eyebrows, nav, buttons */
+/* Small supporting text: nav, sub-heads, notes */
 .meta { font-size: var(--step--1); }
+/* Mono UI text: buttons, tables, eyebrows, status and footer metadata */
+.eyebrow,
+.btn,
+.bench-btn,
+.bench-switch,
+.copy-btn,
+.fig-toggle,
+.fig-bar,
+.table,
+.kv li span:first-child,
+.now-label,
+.hero-status,
+.site-footer {
+  font-family: var(--font-mono);
+  font-size: var(--text-ui);
+  font-variant-numeric: tabular-nums;
+}
 
 code {
   font-family: var(--font-mono);
@@ -71,7 +91,7 @@ code {
   z-index: 200;
   padding: 0.6rem 1rem;
   background: var(--ink);
-  color: var(--canvas);
+  color: var(--chassis);
 }
 .skip:focus { left: 0; }
 
@@ -103,7 +123,7 @@ code {
   top: 0;
   bottom: 0;
   left: calc(var(--col-gap) / -2);
-  border-left: 1px solid var(--hairline);
+  border-left: 1px solid var(--line);
 }
 .grid-lines span:last-child::after { left: auto; right: calc(var(--col-gap) / -2); }
 
@@ -125,8 +145,22 @@ code {
   justify-content: space-between;
   gap: 0.5rem 1.5rem;
   padding: 0.7rem var(--edge);
-  background: var(--canvas);
-  border-bottom: 1px solid var(--hairline);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+/* Scroll-progress rail on the header's bottom edge. main.js sets --progress
+   (0 to 1) as the page scrolls; it follows the scroll with no easing. */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--signal);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
 }
 
 .site-nav {
@@ -143,7 +177,7 @@ code {
 }
 /* Hover styles apply only to pointers that can hover, so a tap never leaves one stuck on */
 @media (hover: hover) and (pointer: fine) {
-  .site-nav a:hover { border-bottom-color: var(--ink); }
+  .site-nav a:hover { border-bottom-color: var(--fg); }
 }
 .site-nav a[aria-current="true"] { border-bottom-color: var(--signal); }
 
@@ -158,14 +192,14 @@ code {
 .hero-fig,
 .hero-aside { grid-column: 8 / 13; align-self: center; min-width: 0; }
 
-.eyebrow { margin: 0 0 1rem; color: var(--ink-2); }
+.eyebrow { margin: 0 0 1rem; color: var(--fg-2); }
 .hero-body > .eyebrow { margin-bottom: 1.6rem; }
 
 .hero-name,
 .page-title {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 700;
   font-size: var(--text-display);
 }
 .hero-name .line { display: block; }
@@ -177,7 +211,26 @@ code {
   line-height: 1.55;
 }
 .hero-status { display: flex; align-items: center; gap: 0.6rem; margin: 1.2rem 0 0; }
-.status-led { flex: none; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--ok); }
+.hero-status { color: var(--fg-2); }
+/* The live LED sits in a small OLED housing: green on the chassis is
+   1.7:1, on --oled-bg 10.2:1 */
+.status-led {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: var(--oled-bg);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+.status-led::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;   /* an LED, literally round */
+  background: var(--telemetry);
+}
 
 .actions {
   display: flex;
@@ -194,11 +247,10 @@ code {
   gap: 0.5rem;
   min-height: 2.75rem;
   padding: 0.6rem 1.1rem;
-  font: inherit;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--fg);
   border-radius: var(--radius);
-  background: var(--canvas);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--fg);
   text-decoration: none;
   cursor: pointer;
   transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms var(--ease-out);
@@ -207,12 +259,12 @@ code {
 .bench-btn:active { transform: scale(0.98); }
 @media (hover: hover) and (pointer: fine) {
   a.btn:hover,
-  .bench-btn:hover { background: var(--ink); color: var(--canvas); }
+  .bench-btn:hover { background: var(--fg); color: var(--bg); }
 }
 /* Primary control: signal fill with ink text (ink on signal passes AA) */
 .btn-primary { background: var(--signal); border-color: var(--signal); color: var(--ink); }
 @media (hover: hover) and (pointer: fine) {
-  a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+  a.btn-primary:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 }
 
 /* "Featured build" strip */
@@ -223,38 +275,119 @@ code {
   gap: 0.4rem 1.2rem;
   margin: 0;
   padding: 0.9rem var(--edge);
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--line);
 }
-.now-label { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink-2); }
-.now-dot { width: 0.5rem; height: 0.5rem; background: var(--ink); }
-.now a { text-decoration: none; border-bottom: 1px solid var(--hairline); padding: 0.3rem 0; transition: border-color 150ms ease; }
+.now-label { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--fg-2); }
+.now-dot { width: 0.5rem; height: 0.5rem; background: var(--fg); }
+.now a { text-decoration: none; border-bottom: 1px solid var(--line); padding: 0.3rem 0; transition: border-color 150ms ease; }
 @media (hover: hover) and (pointer: fine) {
-  .now a:hover { border-bottom-color: var(--ink); }
+  .now a:hover { border-bottom-color: var(--fg); }
 }
 
-/* ---------- Figures ----------
-   A frame on --panel with a FIG. label set into its top-left corner. */
+/* ---------- Registration marks ----------
+   A 7px crosshair where a section's top rule meets the two outer grid lines,
+   drawn with a mask so its colour stays a token. */
+.section,
+.now,
+.site-footer { position: relative; }
+.section::before,
+.section::after,
+.now::before,
+.now::after,
+.site-footer::before,
+.site-footer::after {
+  content: "";
+  position: absolute;
+  top: calc(-1px - (var(--mark) - 1px) / 2);
+  left: calc(var(--edge) - var(--col-gap) / 2 - (var(--mark) - 1px) / 2);
+  width: var(--mark);
+  height: var(--mark);
+  background: var(--ink-muted);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath d='M3.5 0v7M0 3.5h7' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7'%3E%3Cpath d='M3.5 0v7M0 3.5h7' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.section::after,
+.now::after,
+.site-footer::after {
+  left: auto;
+  right: calc(var(--edge) - var(--col-gap) / 2 - (var(--mark) - 1px) / 2);
+}
+
+/* ---------- Viewports ----------
+   Every figure is a recessed OLED instrument display: a 1px ink frame on the
+   chassis, a metadata bar (the figcaption, first in the figure) and a dark
+   bezel around the media. Inside, the surface roles switch to the OLED
+   palette, so plots, controls and labels recolour themselves. */
+.fig-bar,
+.fig-frame,
+.fig-toggle,
+.bench-panel,
+.bench-nojs {
+  --bg: var(--oled-bg);
+  --fg: var(--oled-ink);
+  --fg-2: var(--oled-muted);
+  --line: var(--oled-grid);
+}
+
 .fig { position: relative; margin: 0; }
+.fig-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  border-bottom: 0;
+  border-radius: var(--radius-frame) var(--radius-frame) 0 0;
+  color: var(--fg-2);
+  line-height: 1.4;
+}
+.fig-bar b { font-weight: 500; color: var(--fg); }
+.fig-tag { color: var(--fg); }
+
 .fig-frame {
-  aspect-ratio: 16 / 9;
+  position: relative;
+  padding: var(--bezel);
   overflow: hidden;
-  background: var(--panel);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--ink);
+  border-top-color: var(--line);
+  border-radius: 0 0 var(--radius-frame) var(--radius-frame);
 }
 /* The frame clips its overflow, so draw focus rings inside it */
 .fig-frame :focus-visible { outline-offset: -2px; }
 .fig-frame > img,
-.fig-frame > video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.fig-frame-3x2 { aspect-ratio: 3 / 2; }
-/* Plots and diagrams keep their own proportions; the top padding leaves
-   room for the corner label */
-.fig-frame-plot { aspect-ratio: auto; padding: 3rem 1.25rem 1.25rem; }
+.fig-frame > video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.fig-frame-3x2 > img,
+.fig-frame-3x2 > .plot { aspect-ratio: 3 / 2; }
+/* Plots and diagrams keep their own proportions, over a faint graticule */
+.fig-frame-plot { padding: 1.25rem; }
+.fig-frame-plot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--line);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M0 .5H32M.5 0V32' stroke='black' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 32px 32px repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M0 .5H32M.5 0V32' stroke='black' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 32px 32px repeat;
+  pointer-events: none;
+}
+.fig-frame-plot > * { position: relative; }
 .fig-gap { margin-top: 3.5rem; }
 
 /* Numbered callouts on a photo: a dot on the part, a 1px leader, a label */
 .callout-frame { position: relative; }
-.callouts { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.callouts { position: absolute; inset: var(--bezel); margin: 0; padding: 0; list-style: none; }
 .callouts li { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
 .callouts li::before {
   content: "";
@@ -264,8 +397,8 @@ code {
   width: 10px;
   height: 10px;
   border-radius: 50%;   /* a round marker on a round point */
-  background: var(--canvas);
-  border: 1px solid var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--fg);
 }
 .callouts li::after {
   content: "";
@@ -274,7 +407,7 @@ code {
   top: -30px;
   width: 1px;
   height: 24px;
-  background: var(--canvas);
+  background: var(--fg);
 }
 .callouts span {
   position: absolute;
@@ -285,83 +418,69 @@ code {
   font-family: var(--font-mono);
   font-size: var(--text-data);
   font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  background: var(--canvas);
-  border: 1px solid var(--ink);
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--fg);
   border-radius: var(--radius);
 }
 .callouts .is-below::after { top: 6px; }
 .callouts .is-below span { top: 30px; transform: translate(-50%, 0); }
 .callout-key { margin-top: 1rem; }
 
-.fig-label {
-  position: absolute;
-  top: 0;
-  left: 0;
-  margin: 0;
-  padding: 0.4rem 0.65rem;
-  background: var(--canvas);
-  border-right: 1px solid var(--hairline);
-  border-bottom: 1px solid var(--hairline);
-  border-top-left-radius: var(--radius);
-  color: var(--ink);
-}
 .fig-caption {
   margin: 0.8rem 0 0;
   max-width: var(--measure);
   font-size: var(--step--1);
-  color: var(--ink-2);
+  color: var(--ink-muted);
 }
 /* Pause and play for the hero loop (main.js shows it) */
 .fig-toggle {
   position: absolute;
-  right: 0.6rem;
-  bottom: 0.6rem;
+  right: calc(var(--bezel) + 0.6rem);
+  bottom: calc(var(--bezel) + 0.6rem);
   min-height: 2.75rem;
   padding: 0.4rem 0.9rem;
-  font: inherit;
-  font-size: var(--step--1);
-  color: var(--ink);
-  background: var(--canvas);
-  border: 1px solid var(--hairline);
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--fg-2);
   border-radius: var(--radius);
   cursor: pointer;
   transition: border-color 150ms ease, transform 120ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .fig-toggle:hover { border-color: var(--ink); }
+  .fig-toggle:hover { border-color: var(--fg); }
 }
 .fig-toggle:active { transform: scale(0.98); }
 .fig-toggle[hidden] { display: none; }
 
-/* Plots drawn in SVG: ink on the panel, ticks in the data font */
+/* Plots drawn in SVG: --fg lines on the viewport, ticks in the data font */
 .plot { display: block; width: 100%; height: auto; overflow: visible; }
-.plot-grid, .plot-base { stroke: var(--hairline); stroke-width: 1; }
-.plot-axis { stroke: var(--ink-2); stroke-width: 1; }
-.plot-limit { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 5 4; }
-.plot-guide { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 4; }
-.plot-dot { fill: var(--ink); }
-.plot-line { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-linejoin: round; }
-.plot-line-strong { stroke: var(--ink); stroke-width: 2; }
-.plot-tick { fill: var(--ink-2); font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
-.plot-label { fill: var(--ink); font-family: var(--font-body); font-size: 14px; }
-/* Block diagrams: boxes on the canvas colour, arrows in the secondary ink */
-.plot-box { fill: var(--canvas); stroke: var(--ink); stroke-width: 1; }
-.plot-arrowhead { fill: var(--ink-2); }
-.plot-layer { fill: none; stroke: var(--ink-2); stroke-width: 1; }
-.plot-label-strong { font-weight: 600; }
+.plot-grid, .plot-base { stroke: var(--line); stroke-width: 1; }
+.plot-axis { stroke: var(--fg-2); stroke-width: 1; }
+.plot-limit { stroke: var(--fg); stroke-width: 1; stroke-dasharray: 5 4; }
+.plot-guide { stroke: var(--fg-2); stroke-width: 1; stroke-dasharray: 3 4; }
+.plot-dot { fill: var(--fg); }
+.plot-line { fill: none; stroke: var(--fg-2); stroke-width: 1.5; stroke-linejoin: round; }
+.plot-line-strong { stroke: var(--fg); stroke-width: 2; }
+.plot-tick { fill: var(--fg-2); font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+.plot-label { fill: var(--fg); font-family: var(--font-body); font-size: 14px; }
+/* Block diagrams: boxes on the viewport colour, arrows in --fg-2 */
+.plot-box { fill: var(--bg); stroke: var(--fg); stroke-width: 1; }
+.plot-arrowhead { fill: var(--fg-2); }
+.plot-layer { fill: none; stroke: var(--fg-2); stroke-width: 1; }
+.plot-label-strong { font-weight: 500; }
 .plot-fault { stroke: var(--signal); stroke-width: 2; }
 /* Wide drawings keep a readable size on phones and scroll sideways instead */
-.plot-scroll { overflow-x: auto; scrollbar-color: var(--ink-2) var(--panel); }
+.plot-scroll { overflow-x: auto; scrollbar-color: var(--fg-2) var(--bg); }
 .plot-wide { min-width: 40rem; }
 /* Schematic: parts and power in ink, the three signal nets in signal orange */
-.sch-wire { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
-.sch-part { fill: none; stroke: var(--ink); stroke-width: 1.5; }
-.sch-dot { fill: var(--ink); }
+.sch-wire { fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-linejoin: round; }
+.sch-part { fill: none; stroke: var(--fg); stroke-width: 1.5; }
+.sch-dot { fill: var(--fg); }
 .sch-signal { stroke: var(--signal); }
 .sch-signal-fill { fill: var(--signal); }
-.sch-text { fill: var(--ink); font-family: var(--font-mono); font-size: 13px; }
-.sch-small { font-size: 11px; fill: var(--ink-2); }
+.sch-text { fill: var(--fg); font-family: var(--font-mono); font-size: 13px; }
+.sch-small { font-size: 11px; fill: var(--fg-2); }
 
 /* ---------- Motion ---------- */
 /* Reduced motion drops movement (press scale, the switch thumb slide) and
@@ -381,10 +500,9 @@ code {
 /* ---------- Sections ---------- */
 .section {
   padding: clamp(4rem, 11vh, 7.5rem) 0;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--line);
   scroll-margin-top: 4rem;
 }
-.section-alt { background: var(--panel); }
 
 .section-head { margin-bottom: 2.2rem; }
 
@@ -393,7 +511,7 @@ code {
   max-width: 22em;
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
   font-size: clamp(var(--step-3), 4.2vw, var(--step-5));
   text-wrap: balance;
 }
@@ -410,12 +528,12 @@ code {
 .sub {
   margin: 3rem 0 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--hairline);
-  font-weight: 600;
-  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-weight: 500;
+  color: var(--fg);
 }
 
-/* Key-value rows: label in --ink-2 on the left, value on the right */
+/* Key-value rows: label in --ink-muted on the left, value on the right */
 .spec,
 .kv { margin: 0; padding: 0; list-style: none; }
 .spec li,
@@ -424,12 +542,12 @@ code {
   grid-template-columns: 7.5rem 1fr;
   gap: 0.75rem;
   padding: 0.55rem 0;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--line);
 }
 .spec li { line-height: 1.6; }
 .spec li span:first-child,
-.kv li span:first-child { color: var(--ink-2); }
-.kv li span:first-child { font-size: var(--step--1); padding-top: 0.15em; }
+.kv li span:first-child { color: var(--fg-2); }
+.kv li span:first-child { padding-top: 0.2em; }
 .kv li { grid-template-columns: 9rem 1fr; }
 .kv { margin-bottom: 2rem; }
 
@@ -437,7 +555,7 @@ code {
 .plain li {
   position: relative;
   padding: 0.5rem 0 0.5rem 1.1rem;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--line);
 }
 .plain li::before {
   content: "";
@@ -446,14 +564,15 @@ code {
   top: 1.25rem;
   width: 0.4rem;
   height: 1px;
-  background: var(--ink-2);
+  background: var(--fg-2);
 }
 
 /* ---------- Projects ---------- */
 .card-title {
   margin: 0 0 0.8rem;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   font-size: var(--step-2);
   line-height: 1.15;
 }
@@ -462,7 +581,7 @@ code {
   display: inline-block;
   margin: 0.4rem 0 1.2rem;
   padding: 0.35rem 0.6rem;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--fg);
   border-radius: var(--radius);
 }
 
@@ -477,7 +596,7 @@ code {
   grid-column: span 6;
   min-width: 0;
   padding-top: 1.2rem;
-  border-top: 1px solid var(--ink);
+  border-top: 1px solid var(--fg);
 }
 .card > p:not([class]) { margin: 0; }
 .card-fig { margin-bottom: 1.4rem; }
@@ -491,26 +610,28 @@ code {
   align-items: start;
   margin-top: 5rem;
   padding-top: 2rem;
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid var(--line);
   scroll-margin-top: 5rem;
 }
 .bench-intro { grid-column: 1 / 5; min-width: 0; }
 .bench-intro > p:not([class]) { margin: 0 0 1rem; }
-.aside { margin: 1.4rem 0 0; color: var(--ink-2); }
+.aside { margin: 1.4rem 0 0; color: var(--fg-2); }
 .bench-fig { grid-column: 5 / 13; min-width: 0; }
 
 .bench-panel {
   display: grid;
   gap: 1.5rem;
-  padding: 3.2rem 1.5rem 1.5rem;
-  background: var(--panel);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius);
-  transition: border-color 150ms ease;
+  padding: 1.5rem;
+  background: var(--bg);
+  color: var(--fg);
+  border: 1px solid var(--ink);
+  border-top-color: var(--line);
+  border-radius: 0 0 var(--radius-frame) var(--radius-frame);
 }
 .bench-panel[hidden] { display: none; }
-.bench-panel.is-fault { border-color: var(--signal); }
-.bench-nojs { margin: 0; padding: 3.2rem 1.5rem 1.5rem; background: var(--panel); border: 1px solid var(--hairline); border-radius: var(--radius); }
+.bench-panel.is-fault { border-color: var(--signal); border-top-color: var(--line); }
+.bench-fig:has(.is-fault) .fig-bar { border-color: var(--signal); }
+.bench-nojs { margin: 0; padding: 1.5rem; background: var(--bg); color: var(--fg); border: 1px solid var(--ink); border-top-color: var(--line); border-radius: 0 0 var(--radius-frame) var(--radius-frame); }
 
 .bench-top {
   display: grid;
@@ -519,10 +640,10 @@ code {
   align-items: center;
 }
 .bench-motor { display: block; width: 100%; height: auto; }
-.m-case { fill: var(--canvas); stroke: var(--ink); stroke-width: 1.5; }
-.m-ring { fill: none; stroke: var(--ink-2); stroke-width: 1; }
-.m-spokes { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: square; }
-.m-hub { fill: var(--ink); }
+.m-case { fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; }
+.m-ring { fill: none; stroke: var(--fg-2); stroke-width: 1; }
+.m-spokes { fill: none; stroke: var(--fg); stroke-width: 3; stroke-linecap: square; }
+.m-hub { fill: var(--fg); }
 
 .bench-read { margin: 0; }
 .bench-read > div {
@@ -530,27 +651,27 @@ code {
   grid-template-columns: 12rem 1fr;
   gap: 0.75rem;
   padding: 0.4rem 0;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--line);
 }
-.bench-read dt { color: var(--ink-2); }
+.bench-read dt { color: var(--fg-2); }
 .bench-read dd { margin: 0; display: flex; align-items: center; gap: 0.5rem; }
 .bench-state {
   padding: 0.05rem 0.45rem;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--fg);
   border-radius: var(--radius);
 }
-.is-fault .bench-state { background: var(--signal); border-color: var(--signal); }
+.is-fault .bench-state { background: var(--signal); border-color: var(--signal); color: var(--ink); }
 
 .led {
   flex: none;
   width: 0.6rem;
   height: 0.6rem;
   border-radius: 50%;
-  border: 1px solid var(--ok);
-  background: var(--ok);
+  border: 1px solid var(--telemetry);
+  background: var(--telemetry);
 }
 .led.is-dim { background: transparent; }
-.led.is-dead { background: transparent; border-color: var(--ink-2); }
+.led.is-dead { background: transparent; border-color: var(--fg-2); }
 
 /* Heartbeat pulse strip: a small scope trace beside the LED */
 .hb-row { flex-wrap: wrap; }
@@ -558,12 +679,12 @@ code {
   flex: none;
   width: 10rem;
   height: 30px;
-  background: var(--canvas);
-  border: 1px solid var(--hairline);
+  background: var(--bg);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.pulse-trace { fill: none; stroke: var(--ok); stroke-width: 1.5; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
-.pulse-trace.is-flat { stroke: var(--ink-2); }
+.pulse-trace { fill: none; stroke: var(--telemetry); stroke-width: 1.5; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+.pulse-trace.is-flat { stroke: var(--fg-2); }
 .pulse-trip { fill: none; stroke: var(--signal); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 
 .bench-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
@@ -574,15 +695,15 @@ code {
    signal orange while it is being moved or has keyboard focus. WebKit and
    Firefox need separate rules: one unknown pseudo-element drops a whole list. */
 .bench-field input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; }
-.bench-field input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: var(--ink-2); border: 0; border-radius: 0; }
-.bench-field input[type="range"]::-moz-range-track { height: 2px; background: var(--ink-2); border: 0; border-radius: 0; }
+.bench-field input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: var(--fg-2); border: 0; border-radius: 0; }
+.bench-field input[type="range"]::-moz-range-track { height: 2px; background: var(--fg-2); border: 0; border-radius: 0; }
 .bench-field input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 10px;
   height: 20px;
   margin-top: -9px;   /* centres the 20px thumb on the 2px track */
-  background: var(--ink);
+  background: var(--fg);
   border: 0;
   border-radius: var(--radius);
   transition: background-color 150ms ease;
@@ -590,7 +711,7 @@ code {
 .bench-field input[type="range"]::-moz-range-thumb {
   width: 10px;
   height: 20px;
-  background: var(--ink);
+  background: var(--fg);
   border: 0;
   border-radius: var(--radius);
   transition: background-color 150ms ease;
@@ -600,12 +721,11 @@ code {
 .bench-field input[type="range"]:active::-moz-range-thumb,
 .bench-field input[type="range"]:focus-visible::-moz-range-thumb { background: var(--signal); }
 .bench-buttons { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.7rem; }
-.bench-btn { font-size: var(--step--1); }
 /* The locked web slider: the thumb drops to secondary ink */
 .bench-field input[type="range"]:disabled { cursor: not-allowed; }
-.bench-field input[type="range"]:disabled::-webkit-slider-thumb { background: var(--ink-2); }
-.bench-field input[type="range"]:disabled::-moz-range-thumb { background: var(--ink-2); }
-.bench-lock { margin-left: 0.5rem; color: var(--ink); font-weight: 600; }
+.bench-field input[type="range"]:disabled::-webkit-slider-thumb { background: var(--fg-2); }
+.bench-field input[type="range"]:disabled::-moz-range-thumb { background: var(--fg-2); }
+.bench-lock { margin-left: 0.5rem; color: var(--signal); font-weight: 500; }
 .bench-lock[hidden] { display: none; }
 
 /* Rotary pot on A0. Literally round, so the 50% radius is allowed. */
@@ -620,13 +740,13 @@ code {
 }
 .knob.is-turning { cursor: grabbing; }
 .knob svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.k-tick { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
-.k-band { fill: none; stroke: var(--ink-2); stroke-width: 3; }
-.k-body { fill: var(--canvas); stroke: var(--ink); stroke-width: 1.5; }
-.k-pointer { stroke: var(--ink); stroke-width: 3; stroke-linecap: square; transition: stroke 150ms ease; }
+.k-tick { fill: none; stroke: var(--fg-2); stroke-width: 1.5; }
+.k-band { fill: none; stroke: var(--fg-2); stroke-width: 3; }
+.k-body { fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; }
+.k-pointer { stroke: var(--fg); stroke-width: 3; stroke-linecap: square; transition: stroke 150ms ease; }
 .knob.is-turning .k-pointer,
 .knob:focus-visible .k-pointer { stroke: var(--signal); }
-.knob-read { color: var(--ink-2); }
+.knob-read { color: var(--fg-2); }
 
 /* Cut Wi-Fi link: a toggle switch, the bench's primary control */
 .bench-switch {
@@ -635,11 +755,9 @@ code {
   gap: 0.7rem;
   min-height: 2.75rem;
   padding: 0.45rem 0.9rem 0.45rem 0.7rem;
-  font: inherit;
-  font-size: var(--step--1);
-  color: var(--ink);
-  background: var(--canvas);
-  border: 1px solid var(--ink);
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--fg);
   border-radius: var(--radius);
   cursor: pointer;
   transition: transform 120ms var(--ease-out);
@@ -659,7 +777,7 @@ code {
   left: 2px;
   width: 1rem;
   height: calc(100% - 4px);
-  background: var(--ink);
+  background: var(--fg);
   border-radius: var(--radius);
   transition: transform 160ms var(--ease-out);
 }
@@ -674,19 +792,19 @@ code {
   .fsm-wide { display: none; }
   .fsm-narrow { display: block; }
 }
-.fsm-edge { fill: none; stroke: var(--ink-2); stroke-width: 1.25; }
+.fsm-edge { fill: none; stroke: var(--fg-2); stroke-width: 1.25; }
 .fsm-edge-fault { stroke: var(--signal); stroke-width: 2; }
 .fsm-arrowhead-fault { fill: var(--signal); }
-.fsm-knock { fill: var(--panel); }
-.fsm-node rect { fill: var(--canvas); stroke: var(--ink); stroke-width: 1; }
-.fsm-node text { fill: var(--ink); font-family: var(--font-mono); font-size: 13px; }
-.fsm-node.is-active rect { fill: var(--ink); }
-.fsm-node.is-active text { fill: var(--canvas); }
+.fsm-knock { fill: var(--bg); }
+.fsm-node rect { fill: var(--bg); stroke: var(--fg); stroke-width: 1; }
+.fsm-node text { fill: var(--fg); font-family: var(--font-mono); font-size: 13px; }
+.fsm-node.is-active rect { fill: var(--fg); }
+.fsm-node.is-active text { fill: var(--bg); }
 .fsm-node.is-fault-node.is-active rect { fill: var(--signal); stroke: var(--signal); }
 .fsm-node.is-fault-node.is-active text { fill: var(--ink); }
 /* Room for the longest message (two lines, three below 360px), so the
    page below does not jump as the messages change length */
-.bench-log { margin: 0; min-height: calc(2 * 1.6em); color: var(--ink-2); }
+.bench-log { margin: 0; min-height: calc(2 * 1.6em); color: var(--fg-2); }
 @media (max-width: 359px) { .bench-log { min-height: calc(3 * 1.6em); } }
 
 /* ---------- Research, capabilities ---------- */
@@ -703,7 +821,7 @@ code {
 .coursework { grid-column: 1 / 11; margin: 3rem 0 0; }
 
 /* ---------- Case study ---------- */
-.hero-aside .spec { border-top: 1px solid var(--ink); }
+.hero-aside .spec { border-top: 1px solid var(--fg); }
 
 .measured {
   margin-top: 1.5rem;
@@ -715,30 +833,32 @@ code {
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--step--1);
-  line-height: 1.5;
+  line-height: 1.55;
 }
 .table th,
 .table td {
-  padding: 0.6rem 0.9rem 0.6rem 0;
+  padding: 0.6rem 0.9rem;
   text-align: left;
   vertical-align: top;
-  border-bottom: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--line);
 }
-.table th { font-weight: 600; border-bottom-color: var(--ink); }
+.table th { font-weight: 500; background: var(--chassis-panel); border-bottom-color: var(--fg); }
+.table .mono,
+.table code { font-size: inherit; }
 /* The one fault transition: its next state carries the signal colour */
-.table .is-fault td:last-child { background: var(--signal); padding-left: 0.6rem; }
+.table .is-fault td:last-child { background: var(--signal); color: var(--ink); }
 
 .problems {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 2.5rem;
 }
-.problems > div { padding: 1.2rem 0; border-bottom: 1px solid var(--hairline); }
+.problems > div { padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
 .problems h3 {
   margin: 0 0 0.4rem;
   font-family: var(--font-display);
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   font-size: var(--step-1);
   line-height: 1.3;
 }
@@ -762,7 +882,7 @@ code {
 .email-addr {
   font-family: var(--font-mono);
   font-size: var(--step-0);
-  color: var(--ink);
+  color: var(--fg);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
@@ -770,22 +890,20 @@ code {
   transition: color 150ms ease, text-decoration-color 150ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .email-addr:hover { color: var(--ink-2); }
+  .email-addr:hover { color: var(--fg-2); }
 }
 .copy-btn {
-  font: inherit;
-  font-size: var(--step--1);
   min-height: 2.75rem;
   padding: 0.45rem 0.9rem;
-  color: var(--ink);
+  color: var(--fg);
   background: none;
-  border: 1px solid var(--ink);
+  border: 1px solid var(--fg);
   border-radius: var(--radius);
   cursor: pointer;
   transition: border-color 150ms ease, transform 120ms var(--ease-out);
 }
 @media (hover: hover) and (pointer: fine) {
-  .copy-btn:hover { border-color: var(--ink); }
+  .copy-btn:hover { border-color: var(--fg); }
 }
 .copy-btn:active { transform: scale(0.98); }
 .copy-btn[hidden] { display: none; }
@@ -801,12 +919,12 @@ code {
   justify-content: space-between;
   gap: 0.5rem 2rem;
   padding: 1.4rem var(--edge);
-  border-top: 1px solid var(--hairline);
-  color: var(--ink-2);
+  border-top: 1px solid var(--line);
+  color: var(--fg-2);
 }
 .site-footer a { text-decoration: none; padding: 0.3rem 0; transition: color 150ms ease; }
 @media (hover: hover) and (pointer: fine) {
-  .site-footer a:hover { color: var(--ink); }
+  .site-footer a:hover { color: var(--fg); }
 }
 
 /* ---------- Responsive ---------- */
@@ -833,7 +951,7 @@ code {
     top: 0;
     bottom: 0;
     right: calc(var(--col-gap) / -2);
-    border-left: 1px solid var(--hairline);
+    border-left: 1px solid var(--line);
   }
   .hero-fig,
   .hero-aside { margin-top: 2.5rem; }
@@ -847,13 +965,15 @@ code {
   .card + .card { margin-top: 3.5rem; }
   .bench { margin-top: 4rem; }
   .bench-fig { margin-top: 1.5rem; }
-  .bench-panel { padding: 3rem 1rem 1rem; }
+  .bench-panel { padding: 1rem; }
   .bench-top { grid-template-columns: 5.5rem 1fr; gap: 1rem; }
   .bench-read > div { grid-template-columns: 1fr; gap: 0.1rem; }
   .bench-controls { grid-template-columns: 1fr; }
   .matrix > div + div { margin-top: 2rem; }
   .split-aside { margin-top: 2.5rem; }
   .problems { grid-template-columns: 1fr; }
+  /* Mono runs wide: tables keep readable columns and scroll sideways in .table-wrap */
+  .table { min-width: 40rem; }
   .spec li { grid-template-columns: 6rem 1fr; }
   .kv li { grid-template-columns: 1fr; gap: 0.1rem; }
 }

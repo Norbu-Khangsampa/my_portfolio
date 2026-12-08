@@ -23,7 +23,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/style.css">
@@ -79,16 +79,17 @@
           <h2 class="section-title section-title-sm" id="demo-title">What it does</h2>
         </header>
         <figure class="fig span-wide">
+          <figcaption class="fig-bar"><span><b>FIG. 01</b><span aria-hidden="true"> // </span>Demo, 30 s, captioned</span><span class="fig-tag">VIDEO</span></figcaption>
           <div class="fig-frame">
             <video controls preload="none" playsinline muted poster="../assets/demo-30s-poster.jpg" width="1280" height="720">
               <source src="../assets/demo-30s.mp4" type="video/mp4">
             </video>
           </div>
-          <figcaption class="fig-label mono">FIG. 01 Demo, 30 s, captioned</figcaption>
           <p class="fig-caption">Button and knob control, web control over MQTT, then a simulated Wi-Fi drop: the Uno stops the motor after 2 seconds and stays locked out until the breadboard button is pressed. <a href="../assets/motor-demo.mp4">Full 1:34 demo with narration (MP4)</a></p>
         </figure>
 
         <figure class="fig span-all fig-gap">
+          <figcaption class="fig-bar"><span><b>FIG. 02</b><span aria-hidden="true"> // </span>Three layers, 200 ms heartbeat</span><span class="fig-tag">DIAGRAM</span></figcaption>
           <div class="fig-frame fig-frame-plot">
             <div class="plot-scroll">
               <svg class="plot plot-wide" viewBox="0 52 960 360" role="img" aria-labelledby="arch-title">
@@ -122,7 +123,6 @@
               </svg>
             </div>
           </div>
-          <figcaption class="fig-label mono">FIG. 02 Three layers, 200 ms heartbeat</figcaption>
           <p class="fig-caption">Three layers. The Arduino does the timeout check itself, so it still stops the motor if everything above it crashes.</p>
         </figure>
       </div>
@@ -139,6 +139,7 @@
           <p class="measured"><strong>Measured:</strong> the Arduino cut the motor 2002&nbsp;ms after the last heartbeat in 19 of 20 trials (2003&nbsp;ms once), timed on the Uno itself. The lockout held in 20 of 20 trials. It is a timeout for a lost connection, not a safety system.</p>
         </div>
         <figure class="fig body fig-gap">
+          <figcaption class="fig-bar"><span><b>FIG. 03</b><span aria-hidden="true"> // </span>Stop time, 20 trials</span><span class="fig-tag">MEASURED</span></figcaption>
           <div class="fig-frame fig-frame-plot">
             <svg class="plot" viewBox="0 0 640 260" role="img" aria-labelledby="trials-title">
               <title id="trials-title">Stop time in 20 trials: 2002 ms in 19 trials and 2003 ms in trial 1, against the 2000 ms timeout. The lockout held in all 20.</title>
@@ -181,7 +182,6 @@
               <text class="plot-tick" x="54" y="20" text-anchor="end">ms</text>
             </svg>
           </div>
-          <figcaption class="fig-label mono">FIG. 03 Stop time, 20 trials</figcaption>
           <p class="fig-caption">Milliseconds from the last packet to PWM&nbsp;=&nbsp;0, reported by the firmware on each trip and logged to CSV.</p>
         </figure>
 
@@ -196,6 +196,7 @@
           </div>
 
           <figure class="fig bench-fig">
+            <figcaption class="fig-bar"><span><b>FIG. 04</b><span aria-hidden="true"> // </span>Watchdog simulator</span><span class="fig-tag">SIMULATED</span></figcaption>
             <div class="bench-panel" data-bench hidden>
               <div class="bench-top">
                 <svg class="bench-motor" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
@@ -292,7 +293,6 @@
               <p class="bench-log meta" role="status" data-out="log">Web override at PWM 150. Heartbeat every 200 ms.</p>
             </div>
             <noscript><p class="bench-nojs">The simulator needs JavaScript. The demo video above shows the same lockout on the real hardware.</p></noscript>
-            <figcaption class="fig-label mono">FIG. 04 Watchdog simulator</figcaption>
           </figure>
         </article>
       </div>
@@ -387,6 +387,7 @@
           <h2 class="section-title section-title-sm" id="hardware-title">Hardware</h2>
         </header>
         <figure class="fig span-wide">
+          <figcaption class="fig-bar"><span><b>FIG. 05</b><span aria-hidden="true"> // </span>Bench, top down</span><span class="fig-tag">PHOTO</span></figcaption>
           <div class="fig-frame callout-frame">
             <img src="../assets/motor-setup.jpg" alt="The testbed from above: Arduino Uno at the top, breadboard below it with the potentiometer and the S8050 drive stage, the DC motor on the left, and the Raspberry Pi 5 on the right, joined to the Uno by a USB cable." width="1600" height="900" loading="lazy">
             <!-- Marker positions are percentages of the 1600 x 900 photo -->
@@ -397,7 +398,6 @@
               <li style="--x: 90%; --y: 36.7%"><span>03</span></li>
             </ol>
           </div>
-          <figcaption class="fig-label mono">FIG. 05 Bench, top down</figcaption>
           <ul class="spec mono callout-key">
             <li><span>01</span><span>Potentiometer R2, 10k, wiper on A0</span></li>
             <li><span>02</span><span>S8050 stage: R1 330 Ω from D9 into the base of Q1</span></li>
@@ -405,6 +405,7 @@
           </ul>
         </figure>
         <figure class="fig span-wide fig-gap">
+          <figcaption class="fig-bar"><span><b>FIG. 06</b><span aria-hidden="true"> // </span>Wiring schematic, Rev A</span><span class="fig-tag">SCHEMATIC</span></figcaption>
           <div class="fig-frame fig-frame-plot">
             <div class="plot-scroll">
               <svg class="plot plot-wide" viewBox="0 0 750 455" role="img" aria-labelledby="sch-title">
@@ -491,7 +492,6 @@
               </svg>
             </div>
           </div>
-          <figcaption class="fig-label mono">FIG. 06 Wiring schematic, Rev A</figcaption>
         </figure>
         <div class="span-wide fig-gap">
           <ul class="spec mono">
@@ -548,6 +548,7 @@
     <a href="#top">Back to top ↑</a>
   </footer>
 
+  <script src="../js/main.js" defer></script>
   <script src="../js/bench.js" defer></script>
 </body>
 </html>

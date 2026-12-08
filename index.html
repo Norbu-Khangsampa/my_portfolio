@@ -23,7 +23,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
@@ -75,6 +75,7 @@
         </div>
 
         <figure class="fig hero-fig">
+          <figcaption class="fig-bar" id="hero-fig-caption"><span><b>FIG. 01</b><span aria-hidden="true"> // </span>Motor testbed, button and knob control</span><span class="fig-tag">LOOP</span></figcaption>
           <div class="fig-frame">
             <!-- Silent 7-second loop from the demo: the D2 button and the knob on the bench.
                  main.js starts it unless reduced motion is on; the button pauses it. -->
@@ -83,7 +84,6 @@
               <source src="assets/hero-loop.mp4" type="video/mp4">
             </video>
           </div>
-          <figcaption class="fig-label mono" id="hero-fig-caption">FIG. 01 Motor testbed, button and knob control</figcaption>
           <button class="fig-toggle meta" type="button" hidden>Pause</button>
         </figure>
       </div>
@@ -105,10 +105,10 @@
           <!-- Motor control testbed -->
           <article class="card" aria-labelledby="motor-title">
             <figure class="fig card-fig">
+              <figcaption class="fig-bar"><span><b>FIG. 02</b><span aria-hidden="true"> // </span>Uno, breadboard and Pi 5</span><span class="fig-tag">PHOTO</span></figcaption>
               <div class="fig-frame fig-frame-3x2">
                 <img src="assets/motor-setup.jpg" alt="The testbed on the bench: Arduino Uno, breadboard with the transistor stage, DC motor and Raspberry Pi 5" width="1600" height="900" loading="lazy">
               </div>
-              <figcaption class="fig-label mono">FIG. 02 Uno, breadboard and Pi 5</figcaption>
             </figure>
             <p class="eyebrow meta">Personal project, fall 2026, built solo</p>
             <h3 class="card-title" id="motor-title">Motor control testbed</h3>
@@ -128,6 +128,7 @@
           <!-- Pi Sentinel -->
           <article class="card" aria-labelledby="sentinel-title">
             <figure class="fig card-fig">
+              <figcaption class="fig-bar"><span><b>FIG. 03</b><span aria-hidden="true"> // </span>Tracking loop, diagram</span><span class="fig-tag">DIAGRAM</span></figcaption>
               <div class="fig-frame fig-frame-3x2">
                 <svg class="plot" viewBox="0 0 480 320" role="img" aria-labelledby="sentinel-fig-title">
                   <title id="sentinel-fig-title">Tracking loop: the camera frame goes to OpenCV, the target's offset from center in pixels passes a 20 pixel deadband, is multiplied by 0.05 degrees per pixel, and drives the SG90 servo, which turns the camera.</title>
@@ -153,7 +154,6 @@
                   <text class="plot-tick" x="92" y="187">camera rides on the servo</text>
                 </svg>
               </div>
-              <figcaption class="fig-label mono">FIG. 03 Tracking loop, diagram</figcaption>
             </figure>
             <p class="eyebrow meta">OpenCV and proportional control</p>
             <h3 class="card-title" id="sentinel-title">Pi Sentinel: single-axis vision tracker</h3>
@@ -174,6 +174,7 @@
           <!-- PID speed control -->
           <article class="card" aria-labelledby="pid-title">
             <figure class="fig card-fig">
+              <figcaption class="fig-bar"><span><b>FIG. 04</b><span aria-hidden="true"> // </span>Speed loop, retuned gains</span><span class="fig-tag">DIAGRAM</span></figcaption>
               <div class="fig-frame fig-frame-3x2">
                 <svg class="plot" viewBox="0 0 480 320" role="img" aria-labelledby="pid-fig-title">
                   <title id="pid-fig-title">Speed loop: the setpoint minus the measured speed goes to the PID controller, with retuned gains Kp 30, Ki 50 and Kd 1.2, which drives the DC motor model; the speed is fed back.</title>
@@ -194,7 +195,6 @@
                   <text class="plot-tick" x="200" y="266">speed fed back</text>
                 </svg>
               </div>
-              <figcaption class="fig-label mono">FIG. 04 Speed loop, retuned gains</figcaption>
             </figure>
             <p class="eyebrow meta">MATLAB, fall 2025</p>
             <h3 class="card-title" id="pid-title">PID speed control of a DC motor</h3>
@@ -211,10 +211,10 @@
           <!-- Hovercraft -->
           <article class="card" aria-labelledby="hover-title">
             <figure class="fig card-fig">
+              <figcaption class="fig-bar"><span><b>FIG. 05</b><span aria-hidden="true"> // </span>Final craft, 605 g</span><span class="fig-tag">PHOTO</span></figcaption>
               <div class="fig-frame fig-frame-3x2">
                 <img src="assets/hovercraft.jpg" alt="The finished hovercraft: balsa lift shroud and deck, a tall thrust shroud with propeller, servo, ESC and rudder mounts" width="1200" height="800" loading="lazy">
               </div>
-              <figcaption class="fig-label mono">FIG. 05 Final craft, 605 g</figcaption>
             </figure>
             <p class="eyebrow meta">Team of six, Kent State, spring 2025</p>
             <h3 class="card-title" id="hover-title">Hovercraft competition: propulsion lead</h3>
@@ -251,6 +251,7 @@
         </div>
 
         <figure class="fig split-aside research-fig">
+          <figcaption class="fig-bar"><span><b>FIG. 06</b><span aria-hidden="true"> // </span>Concept, not measured data</span><span class="fig-tag">DIAGRAM</span></figcaption>
           <div class="fig-frame fig-frame-plot">
             <svg class="plot" viewBox="0 0 400 300" role="img" aria-labelledby="research-fig-title">
               <title id="research-fig-title">Concept, not measured data. Top: packet jitter over time, flat with one spike. Bottom: the deadband threshold, drawn as a band around the signal, widens during the spike and narrows again as the link steadies.</title>
@@ -269,7 +270,6 @@
               <text class="plot-tick" x="20" y="290">time</text>
             </svg>
           </div>
-          <figcaption class="fig-label mono">FIG. 06 Concept, not measured data</figcaption>
         </figure>
       </div>
     </section>
@@ -346,7 +346,7 @@
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="section section-alt contact" id="contact" aria-labelledby="contact-title">
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="frame">
         <div class="body-narrow">
           <header class="section-head">
