@@ -968,7 +968,25 @@ code {
   transition: transform 160ms var(--ease-out);
 }
 .bench-switch[aria-checked="true"] .switch-track { background: var(--signal); }
-.bench-switch[aria-checked="true"] .switch-thumb { transform: translateX(calc(2.4rem - 1rem - 6px)); }
+.bench-switch[aria-checked="true"] .switch-thumb {
+  transform: translateX(calc(2.4rem - 1rem - 6px));
+  background: var(--ink);   /* on the signal track, ink holds 5.7:1; the light thumb would fall to 2.8:1 */
+}
+/* Shortcut hint: one quiet line, hidden where there is no keyboard to use it */
+.bench-keys { grid-column: 1 / -1; margin: -0.4rem 0 0; text-wrap: wrap; font-size: var(--text-data); color: var(--fg-2); }
+.bench-keys kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 0.3em;
+  font: inherit;
+  text-align: center;
+  color: var(--fg);
+  border: 1px solid var(--fg-2);
+  border-radius: var(--radius);
+}
+@media (hover: none) and (pointer: coarse) {
+  .bench-keys { display: none; }
+}
 
 /* State diagram: the active state fills with ink, the lockout with signal */
 .fsm { display: block; width: 100%; max-width: 34rem; height: auto; }

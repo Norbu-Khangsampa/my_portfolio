@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Motor rotor on an ink tile, with one signal-orange status dot -->
-  <rect width="32" height="32" rx="3" fill="#0E1116"/>
-  <circle cx="15" cy="17" r="9" fill="none" stroke="#F3F5F8" stroke-width="2"/>
-  <path d="M15 10.5v13M8.5 17h13" stroke="#F3F5F8" stroke-width="2"/>
+  <!-- Motor rotor on an OLED tile, with one signal-orange status dot -->
+  <rect width="32" height="32" rx="3" fill="#0A0D10"/>
+  <circle cx="15" cy="17" r="9" fill="none" stroke="#E6EDF3" stroke-width="2"/>
+  <path d="M15 10.5v13M8.5 17h13" stroke="#E6EDF3" stroke-width="2"/>
   <circle cx="26" cy="6" r="3" fill="#FF4D1C"/>
 </svg>

@@ -102,6 +102,10 @@
     for (var i = 0; i < nodes.length; i++) {
       nodes[i].classList.toggle('is-active', nodes[i].getAttribute('data-state') === state);
     }
+    // Disabling the focused slider would drop keyboard focus to the page and
+    // strand the visitor; hand it to D2, the one control that clears the fault
+    var locking = state === S.LOCK && !web.disabled;
+    if (locking && document.activeElement === web) d2.focus();
     web.disabled = state === S.LOCK;
     out.lock.hidden = state !== S.LOCK;
     put(out.timerLabel, state === S.LOCK ? 'Cut-off after' : 'Since last packet');
@@ -352,6 +356,18 @@
     } else {
       setState(S.OFF, 'D2: MANUAL_OFF, motor off.');
     }
+  });
+
+  // Keyboard shortcuts, live only while focus is inside the simulator, so a
+  // single letter never fires from elsewhere on the page (WCAG 2.1.4).
+  // Space is left alone: it scrolls the page and presses the focused control.
+  var KEYS = { c: cut, r: d2 };
+  panel.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
+    var target = KEYS[e.key.toLowerCase()];
+    if (!target) return;
+    e.preventDefault();
+    target.click();
   });
 
   // Run only while the simulator is on screen and the tab is visible
