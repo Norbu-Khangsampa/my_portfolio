@@ -356,10 +356,7 @@ code {
   object-fit: cover;
 }
 .fig-frame-3x2 > img,
-.fig-frame-3x2 > .plot { aspect-ratio: 3 / 2; }
-/* A diagram sits on the bezel's own colour, so the bezel adds nothing but
-   lost width: diagram frames drop it and the drawing scales up */
-.fig-frame-3x2:has(> .plot) { padding: 0; }
+.fig-frame-3x2 > .scope { aspect-ratio: 3 / 2; }
 /* Plots and diagrams keep their own proportions, over a faint graticule */
 .fig-frame-plot { padding: 1.25rem; }
 .fig-frame:has(+ .fig-foot) { border-radius: 0; }
@@ -474,13 +471,8 @@ code {
 .plot-scroll { overflow-x: auto; scrollbar-color: var(--fg-2) var(--bg); }
 .plot-wide { min-width: 51rem; }    /* 960-wide drawings: 13px ticks render at 11px or more */
 .plot-trials { min-width: 34rem; }  /* the 640-wide stop-time plot, same rule */
-/* Card diagrams (480 wide) and the research concept (400 wide) can't scroll
-   inside their small frames, so their text grows as the figure narrows */
-@container (max-width: 424px) {
-  .fig-frame-3x2 .plot-tick,
-  .fig-frame-3x2 .plot-label { font-size: 15.6px; }
-  .fig-frame-3x2 .plot-tick { letter-spacing: -0.03em; }
-}
+/* The research concept (400 wide) can't scroll inside its small frame, so
+   its text grows as the figure narrows */
 @container (max-width: 380px) {
   .research-fig .plot-tick,
   .research-fig .plot-label { font-size: 14px; }
@@ -622,6 +614,70 @@ code {
 .card > p:not([class]) { margin: 0; }
 .card-fig { margin-bottom: 1.4rem; }
 .card .actions { margin-top: auto; padding-top: 1.4rem; }   /* pinned to the card bottom, so action bars in a row line up */
+
+/* ---------- Step-response scope (js/pid-scope.js) ----------
+   The SVG is redrawn at its own pixel size, so its 12px labels render at
+   12px on every screen. Controls and the readout are HTML above the plot. */
+.scope {
+  display: flex;
+  flex-direction: column;
+  /* 3:2 like the photos beside it, as a minimum: on a phone the controls
+     wrap and the plot keeps its height. The bezel is its outer margin. */
+  padding: 0.25rem 0.35rem 0;
+}
+.scope-top { font-size: var(--text-data); line-height: 1.5; }
+.scope-modes { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.45rem; }
+.scope-modes[hidden] { display: none; }
+.scope-modes .bench-btn { padding: 0 0.7rem; font-size: inherit; letter-spacing: 0.04em; }
+/* The pressed mode is a signal fill, so it carries ink text */
+.scope-modes .bench-btn[aria-pressed="true"] { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+/* Each curve's button doubles as its legend key: a 2px stroke sample */
+.scope-key { --key: var(--signal); }
+.scope-key.is-baseline { --key: var(--fg-2); }
+.scope-key[aria-pressed="true"] { --key: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  .scope-key:hover { --key: currentColor; }
+}
+.scope-swatch { display: block; width: 1rem; height: 2px; stroke: var(--key); stroke-width: 2; }
+/* Segments are separated by "|", but a segment that wraps to the start of a
+   line must not begin with one: every segment carries its separator in its
+   left padding, and the readout hangs that padding off its own left edge
+   where the clip hides it */
+.scope-readout {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 0 0 -1.2rem;
+  clip-path: inset(0 0 0 1.2rem);
+  color: var(--fg);
+}
+.scope-readout span { position: relative; padding-left: 1.2rem; }
+.scope-readout span::before { content: "|"; position: absolute; left: 0.4rem; color: var(--fg-2); }
+.scope-svg { display: block; flex: 1 1 0; width: 100%; min-height: 11.5rem; }
+.scope-svg text { font-family: var(--font-mono); font-size: 12px; fill: var(--fg-2); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.scope-grid { fill: none; stroke: var(--line); stroke-width: 1; }
+.scope-band { fill: var(--line); }
+.scope-setpoint { fill: none; stroke: var(--fg); stroke-width: 1; stroke-dasharray: 2 5; }
+.scope-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.scope-guide { fill: none; stroke-width: 1; stroke-dasharray: 3 3; }
+.scope-dot { stroke: var(--bg); stroke-width: 2; }
+.scope-curve.is-baseline .scope-line { stroke: var(--fg-2); stroke-width: 1.5; stroke-dasharray: 7 5; }
+.scope-curve.is-baseline .scope-guide { stroke: var(--fg-2); }
+.scope-curve.is-baseline .scope-dot { fill: var(--fg-2); }
+.scope-curve.is-baseline text { fill: var(--fg-2); }
+.scope-curve.is-retuned .scope-line,
+.scope-curve.is-retuned .scope-guide { stroke: var(--signal); }
+.scope-curve.is-retuned .scope-dot { fill: var(--signal); }
+.scope-curve.is-retuned text { fill: var(--signal); }
+/* One curve picked: it comes forward, the other stays as a faint reference */
+.scope[data-mode="baseline"] .is-baseline .scope-line { stroke: var(--fg); stroke-width: 2; }
+.scope[data-mode="baseline"] .is-baseline .scope-dot { fill: var(--fg); }
+.scope[data-mode="baseline"] .is-baseline .scope-guide { stroke: var(--fg); }
+.scope[data-mode="baseline"] .is-baseline text { fill: var(--fg); }
+.scope[data-mode="baseline"] .scope-curve.is-retuned,
+.scope[data-mode="retuned"] .scope-curve.is-baseline { opacity: 0.25; }
+.scope[data-mode="baseline"] .scope-curve.is-retuned :is(.scope-dot, .scope-guide, text),
+.scope[data-mode="retuned"] .scope-curve.is-baseline :is(.scope-dot, .scope-guide, text) { display: none; }
+.scope-eq { margin: 0.35rem 0 0; font-size: var(--text-data); color: var(--fg-2); }
 
 /* ---------- Tracking controller (js/sentinel.js) ----------
    A 640 px camera frame drawn 1:1 in the SVG's units. Text is HTML laid over
