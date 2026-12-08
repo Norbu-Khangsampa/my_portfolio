@@ -125,31 +125,36 @@
           <!-- Pi Sentinel -->
           <article class="card" aria-labelledby="sentinel-title">
             <figure class="fig card-fig">
-              <figcaption class="fig-bar"><span><b>FIG. 03</b><span aria-hidden="true"> // </span>Tracking loop, diagram</span><span class="fig-tag">DIAGRAM</span></figcaption>
+              <figcaption class="fig-bar"><span><b>FIG. 03</b><span aria-hidden="true"> // </span>Tracking controller, 640 px frame</span><span class="fig-tag">SIMULATED</span></figcaption>
               <div class="fig-frame fig-frame-3x2">
-                <svg class="plot" viewBox="0 0 480 320" role="img" aria-labelledby="sentinel-fig-title">
-                  <title id="sentinel-fig-title">Tracking loop: the camera frame goes to OpenCV, the target's offset from center in pixels passes a 20 pixel deadband, is multiplied by 0.05 degrees per pixel, and drives the SG90 servo, which turns the camera.</title>
-                  <defs><marker id="arrow-s" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="plot-arrowhead" d="M0 0L8 4L0 8z"/></marker></defs>
-                  <rect class="plot-box" x="16" y="84" width="128" height="60" rx="2"/>
-                  <text class="plot-label" x="28" y="110">Camera</text><text class="plot-tick" x="28" y="130">Picamera2</text>
-                  <rect class="plot-box" x="176" y="84" width="128" height="60" rx="2"/>
-                  <text class="plot-label" x="188" y="110">OpenCV</text><text class="plot-tick" x="188" y="130">HSV, contour</text>
-                  <rect class="plot-box" x="336" y="84" width="128" height="60" rx="2"/>
-                  <text class="plot-label" x="348" y="110">Offset</text><text class="plot-tick" x="348" y="130">in px</text>
-                  <rect class="plot-box" x="336" y="220" width="128" height="60" rx="2"/>
-                  <text class="plot-label" x="348" y="246">Deadband</text><text class="plot-tick" x="348" y="266">inside 20 px</text>
-                  <rect class="plot-box" x="176" y="220" width="128" height="60" rx="2"/>
-                  <text class="plot-label" x="188" y="246">Gain</text><text class="plot-tick" x="188" y="266">0.05° per px</text>
-                  <rect class="plot-box" x="16" y="220" width="128" height="60" rx="2"/>
-                  <text class="plot-label" x="28" y="246">SG90 servo</text><text class="plot-tick" x="28" y="266">GPIO 18 PWM</text>
-                  <path class="plot-line" marker-end="url(#arrow-s)" d="M144 114H176"/>
-                  <path class="plot-line" marker-end="url(#arrow-s)" d="M304 114H336"/>
-                  <path class="plot-line" marker-end="url(#arrow-s)" d="M400 144V220"/>
-                  <path class="plot-line" marker-end="url(#arrow-s)" d="M336 250H304"/>
-                  <path class="plot-line" marker-end="url(#arrow-s)" d="M176 250H144"/>
-                  <path class="plot-line" marker-end="url(#arrow-s)" d="M80 220V144"/>
-                  <text class="plot-tick" x="92" y="187">camera rides on the servo</text>
-                </svg>
+                <!-- The controller in pi_sentinel/src/sentinel.py, run in the browser (js/sentinel.js).
+                     Without JavaScript this is a static snapshot at +48 px. -->
+                <div class="track" data-track role="slider" tabindex="0" aria-label="Target position in the camera frame" aria-valuemin="-320" aria-valuemax="319" aria-valuenow="48" aria-valuetext="+048 px from center, tracking, servo command minus 2.40 degrees this frame" aria-describedby="track-help">
+                  <svg class="track-svg" viewBox="0 0 640 427" aria-hidden="true" focusable="false">
+                    <path class="trk-grid" d="M0 220H640M320 0V427"/>
+                    <path class="trk-tick" d="M80 213V227M160 213V227M240 213V227M400 213V227M480 213V227M560 213V227"/>
+                    <path class="trk-db" d="M300 0V427M340 0V427"/>
+                    <path class="trk-err" data-out="errline" d="M320 220H368"/>
+                    <circle class="trk-target" data-out="target" cx="368" cy="220" r="14"/>
+                    <path class="trk-tick" d="M320 338V330M329.2 338.6L330.3 330.7M310.8 338.6L309.7 330.7M338.2 340.6L340.4 332.9M301.8 340.6L299.6 332.9"/>
+                    <rect class="trk-servo" x="292" y="392" width="56" height="44" rx="2"/>
+                    <g data-out="horn" transform="rotate(2.40 320 404)">
+                      <rect class="trk-horn" x="314" y="344" width="12" height="66" rx="6"/>
+                    </g>
+                    <circle class="trk-pivot" cx="320" cy="404" r="3"/>
+                  </svg>
+                  <div class="track-top mono" aria-hidden="true">
+                    <p class="track-hud"><span>ERR: <b data-out="err">+048</b> px</span><span>DB: &plusmn;20 px</span><span>GAIN: 0.05&deg;/px</span><span>CMD: <b data-out="cmd">&minus;2.40&deg;</b></span></p>
+                    <p class="track-status" data-out="status">TRACKING // PROPORTIONAL</p>
+                  </div>
+                  <p class="track-db mono" aria-hidden="true">&plusmn;20px DEADBAND</p>
+                </div>
+                <div class="track-steps" data-steps hidden>
+                  <button class="bench-btn" type="button" data-step="-10" aria-label="Move the target 10 px left">&larr;</button>
+                  <button class="bench-btn" type="button" data-step="10" aria-label="Move the target 10 px right">&rarr;</button>
+                </div>
+                <p class="sr-only" id="track-help">Simulated. Move the target with the pointer, by dragging, or with the arrow keys. In a 640 px frame the error is the target's distance from center. Within 20 px the servo holds still; beyond that the firmware changes the servo angle by 0.05 degrees per pixel of error each frame, with the sign flipped so the camera turns toward the target.</p>
+                <p class="sr-only" role="status" data-out="announce"></p>
               </div>
             </figure>
             <p class="eyebrow meta">OpenCV and proportional control</p>
@@ -382,5 +387,6 @@
   </footer>
 
   <script src="js/main.js" defer></script>
+  <script src="js/sentinel.js" defer></script>
 </body>
 </html>
