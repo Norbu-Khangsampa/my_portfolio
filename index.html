@@ -138,7 +138,7 @@
                   <rect class="plot-box" x="176" y="84" width="128" height="60" rx="2"/>
                   <text class="plot-label" x="188" y="110">OpenCV</text><text class="plot-tick" x="188" y="130">HSV, contour</text>
                   <rect class="plot-box" x="336" y="84" width="128" height="60" rx="2"/>
-                  <text class="plot-label" x="348" y="110">Offset</text><text class="plot-tick" x="348" y="130">px off center</text>
+                  <text class="plot-label" x="348" y="110">Offset</text><text class="plot-tick" x="348" y="130">in px</text>
                   <rect class="plot-box" x="336" y="220" width="128" height="60" rx="2"/>
                   <text class="plot-label" x="348" y="246">Deadband</text><text class="plot-tick" x="348" y="266">inside 20 px</text>
                   <rect class="plot-box" x="176" y="220" width="128" height="60" rx="2"/>
@@ -179,19 +179,19 @@
                 <svg class="plot" viewBox="0 0 480 320" role="img" aria-labelledby="pid-fig-title">
                   <title id="pid-fig-title">Speed loop: the setpoint minus the measured speed goes to the PID controller, with retuned gains Kp 30, Ki 50 and Kd 1.2, which drives the DC motor model; the speed is fed back.</title>
                   <defs><marker id="arrow-p" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="plot-arrowhead" d="M0 0L8 4L0 8z"/></marker></defs>
-                  <text class="plot-label" x="16" y="120">Setpoint</text>
+                  <text class="plot-label" x="16" y="110">Setpoint</text>
                   <circle class="plot-box" cx="96" cy="140" r="14"/>
                   <text class="plot-tick" x="68" y="128">+</text><text class="plot-tick" x="104" y="174">−</text>
-                  <rect class="plot-box" x="140" y="98" width="128" height="84" rx="2"/>
+                  <rect class="plot-box" x="140" y="98" width="136" height="84" rx="2"/>
                   <text class="plot-label" x="152" y="124">PID</text><text class="plot-tick" x="152" y="146">Kp 30, Ki 50</text><text class="plot-tick" x="152" y="166">Kd 1.2</text>
                   <rect class="plot-box" x="300" y="110" width="128" height="60" rx="2"/>
                   <text class="plot-label" x="312" y="136">DC motor</text><text class="plot-tick" x="312" y="156">model, G(s)</text>
                   <path class="plot-line" marker-end="url(#arrow-p)" d="M16 140H82"/>
                   <path class="plot-line" marker-end="url(#arrow-p)" d="M110 140H140"/>
-                  <path class="plot-line" marker-end="url(#arrow-p)" d="M268 140H300"/>
+                  <path class="plot-line" marker-end="url(#arrow-p)" d="M276 140H300"/>
                   <path class="plot-line" marker-end="url(#arrow-p)" d="M428 140H464"/>
                   <path class="plot-line" marker-end="url(#arrow-p)" d="M446 140V244H96V154"/>
-                  <text class="plot-label" x="474" y="126" text-anchor="end">Speed</text>
+                  <text class="plot-label" x="468" y="100" text-anchor="end">Speed</text>
                   <text class="plot-tick" x="200" y="266">speed fed back</text>
                 </svg>
               </div>

@@ -89,7 +89,7 @@ code {
   left: -999px;
   top: 0;
   z-index: 200;
-  padding: 0.6rem 1rem;
+  padding: 0.75rem 1rem;
   background: var(--ink);
   color: var(--chassis);
 }
@@ -274,12 +274,12 @@ code {
   align-items: center;
   gap: 0.4rem 1.2rem;
   margin: 0;
-  padding: 0.9rem var(--edge);
+  padding: 0.35rem var(--edge);
   border-top: 1px solid var(--line);
 }
 .now-label { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--fg-2); }
 .now-dot { width: 0.5rem; height: 0.5rem; background: var(--fg); }
-.now a { text-decoration: none; border-bottom: 1px solid var(--line); padding: 0.3rem 0; transition: border-color 150ms ease; }
+.now a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color 150ms ease; }
 @media (hover: hover) and (pointer: fine) {
   .now a:hover { border-bottom-color: var(--fg); }
 }
@@ -330,7 +330,9 @@ code {
   --line: var(--oled-grid);
 }
 
-.fig { position: relative; margin: 0; }
+/* Each figure is a size container, so diagram text can grow when the
+   figure is narrow and stay at 11px or more on screen */
+.fig { position: relative; margin: 0; container-type: inline-size; }
 .fig-bar {
   display: flex;
   flex-wrap: wrap;
@@ -347,7 +349,7 @@ code {
   line-height: 1.4;
 }
 .fig-bar b { font-weight: 500; color: var(--fg); }
-.fig-tag { color: var(--fg); }
+.fig-tag { margin-left: auto; color: var(--fg); }   /* stays right when the bar wraps */
 
 .fig-frame {
   position: relative;
@@ -371,6 +373,9 @@ code {
 }
 .fig-frame-3x2 > img,
 .fig-frame-3x2 > .plot { aspect-ratio: 3 / 2; }
+/* A diagram sits on the bezel's own colour, so the bezel adds nothing but
+   lost width: diagram frames drop it and the drawing scales up */
+.fig-frame-3x2:has(> .plot) { padding: 0; }
 /* Plots and diagrams keep their own proportions, over a faint graticule */
 .fig-frame-plot { padding: 1.25rem; }
 .fig-frame-plot::before {
@@ -472,7 +477,19 @@ code {
 .plot-fault { stroke: var(--signal); stroke-width: 2; }
 /* Wide drawings keep a readable size on phones and scroll sideways instead */
 .plot-scroll { overflow-x: auto; scrollbar-color: var(--fg-2) var(--bg); }
-.plot-wide { min-width: 40rem; }
+.plot-wide { min-width: 51rem; }    /* 960-wide drawings: 13px ticks render at 11px or more */
+.plot-trials { min-width: 34rem; }  /* the 640-wide stop-time plot, same rule */
+/* Card diagrams (480 wide) and the research concept (400 wide) can't scroll
+   inside their small frames, so their text grows as the figure narrows */
+@container (max-width: 424px) {
+  .fig-frame-3x2 .plot-tick,
+  .fig-frame-3x2 .plot-label { font-size: 15.6px; }
+  .fig-frame-3x2 .plot-tick { letter-spacing: -0.03em; }
+}
+@container (max-width: 380px) {
+  .research-fig .plot-tick,
+  .research-fig .plot-label { font-size: 14px; }
+}
 /* Schematic: parts and power in ink, the three signal nets in signal orange */
 .sch-wire { fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-linejoin: round; }
 .sch-part { fill: none; stroke: var(--fg); stroke-width: 1.5; }
@@ -915,14 +932,14 @@ code {
 .site-footer {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  padding: 1.4rem var(--edge);
+  padding: 0.9rem var(--edge);
   border-top: 1px solid var(--line);
   color: var(--fg-2);
 }
-.site-footer a { text-decoration: none; padding: 0.3rem 0; transition: color 150ms ease; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; transition: color 150ms ease; }
 @media (hover: hover) and (pointer: fine) {
   .site-footer a:hover { color: var(--fg); }
 }
@@ -934,6 +951,9 @@ code {
   .matrix > div { grid-column: span 6; }
   .bench-intro { grid-column: 1 / -1; }
   .bench-fig   { grid-column: 1 / -1; margin-top: 1.5rem; }
+  /* Too narrow for the concept figure's text beside the copy: it moves below */
+  .split-main  { grid-column: 1 / 9; }
+  .split-aside { grid-column: 1 / 8; margin-top: 2.5rem; }
 }
 
 /* Below tablet the grid collapses to one column. */
