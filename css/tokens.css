@@ -18,6 +18,47 @@
   line-gap-override: 0%;
 }
 
+/* The same for IBM Plex Sans and Space Grotesk, one face per weight in use,
+   so the nav and buttons keep their width when the web fonts swap in.
+   Widths and line metrics were measured against Arial (Liberation Sans
+   has the same metrics). */
+@font-face {
+  font-family: "Plex Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 400;
+  size-adjust: 100.45%;
+  ascent-override: 102.04%;
+  descent-override: 27.38%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Plex Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 500;
+  size-adjust: 102.19%;
+  ascent-override: 100.31%;
+  descent-override: 26.91%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Plex Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 600;
+  size-adjust: 97.29%;
+  ascent-override: 105.35%;
+  descent-override: 28.27%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
+  font-weight: 500;
+  size-adjust: 107.49%;
+  ascent-override: 91.54%;
+  descent-override: 27.17%;
+  line-gap-override: 0%;
+}
+
 :root {
   /* Palette */
   --canvas: #F4F3EF;      /* page background */
@@ -29,8 +70,8 @@
   --ok: #1A7F5A;          /* heartbeat OK only */
 
   /* Type */
-  --font-display: "Space Grotesk", "Segoe UI", Arial, sans-serif;
-  --font-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", "Segoe UI", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Plex Sans Fallback", "Segoe UI", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", "Plex Mono Fallback", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
   --text-display: clamp(2.75rem, 6vw, 5.25rem);          /* hero name */
