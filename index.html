@@ -175,7 +175,7 @@
         <div class="cards">
           <!-- Pi Sentinel -->
           <article class="card" aria-labelledby="sentinel-title">
-            <p class="eyebrow meta">Personal project, spring 2026</p>
+            <p class="eyebrow meta">OpenCV and proportional control</p>
             <h3 class="card-title" id="sentinel-title">Pi Sentinel: single-axis vision tracker</h3>
             <p>A Raspberry Pi 5 camera finds a colored object and turns an SG90 servo so the camera follows it. A proportional loop moves the servo 0.05° for every pixel the target sits off center, and holds still inside 20 pixels so it stops hunting.</p>
             <p class="badge mono">0.05° per pixel, 20 px deadband</p>
@@ -184,6 +184,7 @@
               <li><span>Drive</span><span>Hardware PWM on GPIO 18</span></li>
               <li><span>Capture</span><span>Picamera2 on its own thread</span></li>
               <li><span>Runs</span><span>Headless, systemd service at boot</span></li>
+              <li><span>When</span><span>Spring 2026</span></li>
             </ul>
             <p class="card-note">Changing light made the center jump. An HSV tuning tool, erode and dilate, and a minimum blob size steadied it.</p>
             <ul class="actions meta">
@@ -236,12 +237,12 @@
       <div class="frame">
         <div class="split-main">
           <header class="section-head">
-            <p class="eyebrow meta">Research, Kent State SURE fellowship, summer 2026</p>
+            <p class="eyebrow meta">Kent State SURE, summer 2026</p>
             <h2 class="section-title section-title-sm" id="research-title">Jitter-aware perceptual deadband adaptation for haptic teleoperation over wireless networks</h2>
           </header>
           <ul class="kv">
             <li><span>Role</span><span>Undergraduate researcher, 8 weeks full-time, with a faculty advisor</span></li>
-            <li><span>Delivered</span><span>Research proposal, literature review, and an 8-week implementation roadmap with a two-laptop Linux NetEm test plan</span></li>
+            <li><span>Deliverables</span><span>Literature review, formal proposal, methodology, NetEm test plan, 8-week implementation roadmap</span></li>
           </ul>
           <p class="lede">
             In haptic teleoperation an operator feels forces from a remote robot, and that force data is streamed over a network. Perceptual deadband coding cuts the traffic by sending a new sample only when the change is big enough for a person to notice.
@@ -282,17 +283,18 @@
         </header>
         <div class="matrix">
           <div>
-            <h3 class="sub meta">Firmware and controls</h3>
+            <h3 class="sub meta">Firmware &amp; controls</h3>
             <ul class="plain">
               <li>Embedded C on AVR and Arduino</li>
               <li>Finite state machines</li>
               <li>PID and proportional control</li>
+              <li>MATLAB, Control System Toolbox</li>
               <li>PWM motor drive</li>
               <li>Watchdog timers, ADC, GPIO</li>
             </ul>
           </div>
           <div>
-            <h3 class="sub meta">Hardware and circuits</h3>
+            <h3 class="sub meta">Hardware &amp; circuits</h3>
             <ul class="plain">
               <li>Transistor drive stages</li>
               <li>Flyback protection</li>
@@ -302,7 +304,7 @@
             </ul>
           </div>
           <div>
-            <h3 class="sub meta">Linux and protocols</h3>
+            <h3 class="sub meta">Linux &amp; protocols</h3>
             <ul class="plain">
               <li>Python, Flask, OpenCV</li>
               <li>Raspberry Pi, Linux, systemd, SSH</li>
@@ -312,10 +314,9 @@
             </ul>
           </div>
           <div>
-            <h3 class="sub meta">CAD, math and fabrication</h3>
+            <h3 class="sub meta">CAD &amp; fabrication</h3>
             <ul class="plain">
               <li>Autodesk Inventor 2025</li>
-              <li>MATLAB, Control System Toolbox</li>
               <li>Lathe and mill to print tolerances</li>
               <li>Stick, MIG and oxyacetylene welding</li>
             </ul>
@@ -323,7 +324,7 @@
         </div>
         <ul class="kv coursework">
           <li><span>Coursework</span><span>Calculus I–III, Differential Equations, Linear Algebra, Physics I–II, Statics, Dynamics, Strength of Materials, Signals and Circuits, Materials and Processes, CAD</span></li>
-          <li><span>Upcoming, spring 2027</span><span>PLCs, Control Systems, Electronic Devices</span></li>
+          <li><span>Upcoming (spring 2027)</span><span>PLCs, control systems, electronic devices</span></li>
         </ul>
       </div>
     </section>
@@ -354,7 +355,6 @@
           </header>
           <p class="lede">Email is the fastest way to reach me. I'm glad to talk about any of the projects above.</p>
           <ul class="kv">
-            <li><span>Looking for</span><span>2027 internships and co-ops in automation, embedded systems and controls</span></li>
             <li><span>Location</span><span>Kent, OH. Open to relocation, available year-round</span></li>
           </ul>
           <p class="email-line">
