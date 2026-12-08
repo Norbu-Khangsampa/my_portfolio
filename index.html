@@ -65,7 +65,7 @@
           <p class="hero-pitch">
             I build embedded motion-control systems: firmware at the motor, a gateway above it, and a watchdog that stops the motor when the link drops.
           </p>
-          <p class="hero-status meta"><span class="status-led" aria-hidden="true"></span>Available for summer 2027 co-ops</p>
+          <p class="hero-status meta"><span class="status-led" aria-hidden="true"></span><span>AVAILABLE<span aria-hidden="true"> // </span>SUMMER AND FALL 2027 INTERNSHIPS &amp; CO-OPS</span></p>
 
           <ul class="actions meta">
             <li><a class="btn btn-primary" href="mailto:norbukhangsampa11@gmail.com">Email</a></li>
@@ -83,15 +83,12 @@
               <source src="assets/hero-loop.webm" type="video/webm">
               <source src="assets/hero-loop.mp4" type="video/mp4">
             </video>
+            <button class="fig-toggle" type="button" hidden>Pause</button>
           </div>
-          <button class="fig-toggle meta" type="button" hidden>Pause</button>
+          <p class="fig-foot"><a class="btn" href="projects/motor-testbed.html#bench">Try the watchdog simulator<span aria-hidden="true"> →</span></a></p>
         </figure>
       </div>
 
-      <p class="now meta">
-        <span class="now-label"><span class="now-dot" aria-hidden="true"></span>Featured build</span>
-        <a href="projects/motor-testbed.html">Motor control testbed: read the build</a>
-      </p>
     </section>
 
     <!-- ============ PROJECTS ============ -->
@@ -204,6 +201,10 @@
               <li><span>Gains</span><span>Kp 10 to 30, Ki 20 to 50, Kd 0.5 to 1.2</span></li>
               <li><span>Overshoot</span><span>44.2% to 38.2%</span></li>
               <li><span>Tools</span><span>MATLAB, Control System Toolbox</span></li>
+              <li><span>Plant</span><span>DC motor model, G(s)</span></li>
+            </ul>
+            <ul class="actions meta">
+              <li><a class="btn" href="https://github.com/Norbu-Khangsampa/MATLAB_PROJECTS/blob/main/PID_Control_of_DC_Motor_Speed.m" target="_blank" rel="noopener">Code<span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
             <!-- TODO: swap the diagram for the step-response plot (setpoint vs. speed) when it is exported -->
           </article>
@@ -221,9 +222,10 @@
             <p>Build a remote-controlled hovercraft in five weeks, under 800&nbsp;g and a parts budget. I led propulsion.</p>
             <p class="badge mono">2nd of 18 teams</p>
             <ul class="spec mono">
-              <li><span>Weight</span><span>467 g planned, 605 g built, under 800 g</span></li>
-              <li><span>Why +138 g</span><span>Larger shrouds, mount blocks, more glue than planned</span></li>
-              <li><span>Budget</span><span>511.77 planned, 515.54 spent (one extra balsa sheet)</span></li>
+              <li><span>Mass</span><span>605 g built against a 467 g plan, under the 800 g limit</span></li>
+              <li><span>Mass growth</span><span>+138 g from larger lift and thrust shrouds and motor mount blocks</span></li>
+              <li><span>Budget</span><span>$511.77 planned, $515.54 spent</span></li>
+              <li><span>Propulsion</span><span>Propeller in a thrust shroud, ESC, servo-driven rudder</span></li>
             </ul>
           </article>
         </div>
@@ -251,7 +253,7 @@
         </div>
 
         <figure class="fig split-aside research-fig">
-          <figcaption class="fig-bar"><span><b>FIG. 06</b><span aria-hidden="true"> // </span>Concept, not measured data</span><span class="fig-tag">DIAGRAM</span></figcaption>
+          <figcaption class="fig-bar"><span><b>FIG. 06</b><span aria-hidden="true"> // </span>Adaptive deadband model</span><span class="fig-tag">CONCEPT</span></figcaption>
           <div class="fig-frame fig-frame-plot">
             <svg class="plot" viewBox="0 0 400 300" role="img" aria-labelledby="research-fig-title">
               <title id="research-fig-title">Concept, not measured data. Top: packet jitter over time, flat with one spike. Bottom: the deadband threshold, drawn as a band around the signal, widens during the spike and narrows again as the link steadies.</title>
@@ -354,11 +356,12 @@
           </header>
           <p class="lede">Email is the fastest way to reach me. I'm glad to talk about any of the projects above.</p>
           <ul class="kv">
-            <li><span>Location</span><span>Kent, OH. Open to relocation, available year-round</span></li>
+            <li><span>Location</span><span>Kent, OH<span aria-hidden="true"> // </span>Open to relocation</span></li>
+            <li><span>Available</span><span>Summer and fall 2027</span></li>
           </ul>
           <p class="email-line">
             <a class="email-addr" href="mailto:norbukhangsampa11@gmail.com">norbukhangsampa11@gmail.com</a>
-            <button class="copy-btn meta" type="button" data-copy="norbukhangsampa11@gmail.com" hidden><span class="copy-label is-on">Copy</span><span class="copy-label">Copied</span><span class="copy-label">Failed</span></button>
+            <button class="copy-btn" type="button" data-copy="norbukhangsampa11@gmail.com" hidden><span class="copy-label">Copy</span></button>
             <span class="copy-status sr-only" role="status" aria-live="polite"></span>
           </p>
           <ul class="actions meta">

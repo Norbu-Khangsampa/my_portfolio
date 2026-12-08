@@ -71,7 +71,6 @@ p, li, figcaption { text-wrap: pretty; }   /* no single word stranded on the las
 .fig-bar,
 .table,
 .kv li span:first-child,
-.now-label,
 .hero-status,
 .site-footer {
   font-family: var(--font-mono);
@@ -226,10 +225,15 @@ code {
 }
 .status-led::after {
   content: "";
-  width: 0.4rem;
-  height: 0.4rem;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;   /* an LED, literally round */
   background: var(--telemetry);
+  animation: led-pulse 1.2s steps(1, end) 3;
+}
+/* Three on/off blinks, 3.6 s in all, then steady: under WCAG 2.2.2's 5 s */
+@keyframes led-pulse {
+  50% { background: var(--oled-grid); }
 }
 
 .actions {
@@ -267,33 +271,13 @@ code {
   a.btn-primary:hover { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 }
 
-/* "Featured build" strip */
-.now {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 1.2rem;
-  margin: 0;
-  padding: 0.35rem var(--edge);
-  border-top: 1px solid var(--line);
-}
-.now-label { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--fg-2); }
-.now-dot { width: 0.5rem; height: 0.5rem; background: var(--fg); }
-.now a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color 150ms ease; }
-@media (hover: hover) and (pointer: fine) {
-  .now a:hover { border-bottom-color: var(--fg); }
-}
-
 /* ---------- Registration marks ----------
    A 7px crosshair where a section's top rule meets the two outer grid lines,
    drawn with a mask so its colour stays a token. */
 .section,
-.now,
 .site-footer { position: relative; }
 .section::before,
 .section::after,
-.now::before,
-.now::after,
 .site-footer::before,
 .site-footer::after {
   content: "";
@@ -308,7 +292,6 @@ code {
   pointer-events: none;
 }
 .section::after,
-.now::after,
 .site-footer::after {
   left: auto;
   right: calc(var(--edge) - var(--col-gap) / 2 - (var(--mark) - 1px) / 2);
@@ -321,6 +304,7 @@ code {
    palette, so plots, controls and labels recolour themselves. */
 .fig-bar,
 .fig-frame,
+.fig-foot,
 .fig-toggle,
 .bench-panel,
 .bench-nojs {
@@ -378,6 +362,17 @@ code {
 .fig-frame-3x2:has(> .plot) { padding: 0; }
 /* Plots and diagrams keep their own proportions, over a faint graticule */
 .fig-frame-plot { padding: 1.25rem; }
+.fig-frame:has(+ .fig-foot) { border-radius: 0; }
+.fig-foot {
+  display: flex;
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  border-top: 0;
+  border-radius: 0 0 var(--radius-frame) var(--radius-frame);
+}
+.fig-foot .btn { background: var(--bg); color: var(--fg); border-color: var(--fg-2); }
 .fig-frame-plot::before {
   content: "";
   position: absolute;
@@ -611,13 +606,22 @@ code {
 }
 .card {
   grid-column: span 6;
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   padding-top: 1.2rem;
   border-top: 1px solid var(--fg);
 }
+.card .spec {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+.card .spec li { grid-template-columns: 1fr; align-content: start; gap: 0.15rem; }
+.card .badge { align-self: flex-start; }   /* the card is a flex column; the readout keeps its own width */
 .card > p:not([class]) { margin: 0; }
 .card-fig { margin-bottom: 1.4rem; }
-.card .actions { margin-top: 1.4rem; }
+.card .actions { margin-top: auto; padding-top: 1.4rem; }   /* pinned to the card bottom, so action bars in a row line up */
 
 /* ---------- Watchdog bench (js/bench.js) ---------- */
 .bench {
@@ -924,9 +928,7 @@ code {
 }
 .copy-btn:active { transform: scale(0.98); }
 .copy-btn[hidden] { display: none; }
-.copy-btn { display: inline-grid; }
-.copy-label { grid-area: 1 / 1; }
-.copy-label:not(.is-on) { visibility: hidden; }
+.copy-label { display: inline-block; min-width: 6ch; text-align: center; }
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -996,4 +998,9 @@ code {
   .table { min-width: 40rem; }
   .spec li { grid-template-columns: 6rem 1fr; }
   .kv li { grid-template-columns: 1fr; gap: 0.1rem; }
+}
+
+/* Narrow phones: the card spec grid drops to one column */
+@media (max-width: 479px) {
+  .card .spec { grid-template-columns: 1fr; }
 }

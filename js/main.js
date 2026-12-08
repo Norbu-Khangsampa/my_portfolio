@@ -46,29 +46,29 @@
 
 // Copy the email address. The button stays hidden unless the Clipboard API
 // is available, so the plain address (selectable text) is always the fallback.
-// The button holds all three labels stacked in one grid cell and shows one,
-// so it is always as wide as the longest and nothing beside it moves.
+// The label's text is swapped; the label is sized to the longest word in
+// the mono font (style.css), so nothing beside it moves.
 (function () {
   var btn = document.querySelector('.copy-btn');
   var status = document.querySelector('.copy-status');
   if (!btn || !status || !navigator.clipboard || !window.isSecureContext) return;
 
-  var labels = btn.querySelectorAll('.copy-label');  // Copy, Copied, Failed
-  function show(i, message) {
-    for (var j = 0; j < labels.length; j++) labels[j].classList.toggle('is-on', j === i);
-    status.textContent = message;  // announced to screen readers
+  var label = btn.querySelector('.copy-label');
+  function show(text, message) {
+    label.textContent = text;
+    status.textContent = message;  // the polite live region announces it
   }
 
   var timer;
   btn.hidden = false;
   btn.addEventListener('click', function () {
     navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(function () {
-      show(1, 'Email address copied');
+      show('Copied', 'Email address copied');
     }, function () {
-      show(2, 'Copy failed');
+      show('Failed', 'Copy failed');
     }).then(function () {
       clearTimeout(timer);
-      timer = setTimeout(function () { show(0, ''); }, 2500);
+      timer = setTimeout(function () { show('Copy', ''); }, 2500);
     });
   });
 })();
