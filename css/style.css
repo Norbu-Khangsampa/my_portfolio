@@ -668,16 +668,60 @@ code {
 .scope-curve.is-retuned .scope-guide { stroke: var(--signal); }
 .scope-curve.is-retuned .scope-dot { fill: var(--signal); }
 .scope-curve.is-retuned text { fill: var(--signal); }
-/* One curve picked: it comes forward, the other stays as a faint reference */
+/* One curve picked: it comes forward, the other stays as a thin dotted
+   reference in the muted ink (a palette colour, not a faded one) */
 .scope[data-mode="baseline"] .is-baseline .scope-line { stroke: var(--fg); stroke-width: 2; }
 .scope[data-mode="baseline"] .is-baseline .scope-dot { fill: var(--fg); }
 .scope[data-mode="baseline"] .is-baseline .scope-guide { stroke: var(--fg); }
 .scope[data-mode="baseline"] .is-baseline text { fill: var(--fg); }
-.scope[data-mode="baseline"] .scope-curve.is-retuned,
-.scope[data-mode="retuned"] .scope-curve.is-baseline { opacity: 0.25; }
+.scope[data-mode="baseline"] .scope-curve.is-retuned .scope-line,
+.scope[data-mode="retuned"] .scope-curve.is-baseline .scope-line { stroke: var(--fg-2); stroke-width: 1; stroke-dasharray: 2 4; }
 .scope[data-mode="baseline"] .scope-curve.is-retuned :is(.scope-dot, .scope-guide, text),
 .scope[data-mode="retuned"] .scope-curve.is-baseline :is(.scope-dot, .scope-guide, text) { display: none; }
 .scope-eq { margin: 0.35rem 0 0; font-size: var(--text-data); color: var(--fg-2); }
+
+/* ---------- Jitter scope, research FIG. 06 (js/jitter-scope.js) ----------
+   The box is sized by CSS alone (4:3, square on a phone), and the live parts
+   only become visible once the script is ready, so the swap from the static
+   fallback drawing never moves the page. */
+.jit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 4 / 3;
+  padding: 0.25rem 0.35rem 0;
+}
+.jit:not(.is-ready) > :not(.jit-fallback) { visibility: hidden; }
+.jit.is-ready > .jit-fallback { display: none; }
+.jit-fallback { position: absolute; inset: 0; height: 100%; }
+.jit-top { font-size: var(--text-data); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.jit-btn { margin-bottom: 0.45rem; padding: 0 0.8rem; font-size: inherit; letter-spacing: 0.04em; border-color: var(--signal); }
+.jit-btn[aria-pressed="true"] { background: var(--signal); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .jit-btn:hover { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+}
+/* Fixed-width values, so the readout never rewraps as the numbers change */
+.jit-hud b { display: inline-block; min-width: 4ch; font-weight: 500; }
+.jit-hud .jit-tx-state { min-width: 7ch; }
+.jit-hud .jit-frame-state { min-width: 12ch; color: var(--signal); }
+.jit-hud span[hidden] { display: none; }
+.jit.is-backoff .jit-tx-state { color: var(--signal); }
+.jit-svg { display: block; flex: 1 1 0; width: 100%; min-height: 0; }
+.jit-svg text { font-family: var(--font-mono); font-size: 12px; fill: var(--fg-2); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.jit-grid { fill: none; stroke: var(--line); stroke-width: 1; }
+.jit-divider { fill: none; stroke: var(--fg-2); stroke-width: 1; }
+.jit-ref { fill: none; stroke: var(--fg-2); stroke-width: 1; stroke-dasharray: 2 5; }
+.jit-hatch { fill: none; stroke: var(--signal); stroke-width: 1; }
+.jit-fill { stroke: none; }
+.jit-edge { fill: none; stroke: var(--signal); stroke-width: 1.5; stroke-linejoin: round; }
+.jit-force { fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-linejoin: round; }
+.jit-tx { fill: none; stroke: var(--fg-2); stroke-width: 1; }
+.jit-sigma { fill: none; stroke: var(--telemetry); stroke-width: 1.5; stroke-linejoin: round; }
+.jit-sigma.is-backoff { stroke: var(--signal); stroke-width: 2; }
+.jit-note { margin: 0.3rem 0 0.4rem; font-size: var(--text-data); color: var(--fg-2); }
+@container (max-width: 440px) {
+  .jit { aspect-ratio: 1 / 1; }
+}
 
 /* ---------- Tracking controller (js/sentinel.js) ----------
    A 640 px camera frame drawn 1:1 in the SVG's units. Text is HTML laid over
