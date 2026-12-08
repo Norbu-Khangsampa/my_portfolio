@@ -1,23 +1,46 @@
 // Hero loop: plays muted unless the visitor asked for reduced motion, in
 // which case the poster stays. The button pauses and resumes it, since it
-// loops for longer than five seconds.
+// loops for longer than five seconds. It also pauses while off screen or in
+// a hidden tab, and stops if reduced motion is turned on mid-visit; it only
+// resumes on its own if the visitor didn't pause it.
 (function () {
   var video = document.querySelector('.hero-video');
   var btn = document.querySelector('.fig-toggle');
   if (!video || !btn) return;
 
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var wanted = !reduce.matches;   // false once the visitor pauses it
+  var onScreen = true;
 
   function label() { btn.textContent = video.paused ? 'Play' : 'Pause'; }
+  function update() {
+    if (wanted && onScreen && document.visibilityState === 'visible') {
+      video.play().catch(function () {});   // autoplay can be refused; the button still works
+    } else if (!video.paused) {
+      video.pause();
+    }
+  }
+
   video.addEventListener('play', label);
   video.addEventListener('pause', label);
   btn.addEventListener('click', function () {
-    if (video.paused) video.play().catch(function () {});
+    wanted = video.paused;
+    if (wanted) video.play().catch(function () {});
     else video.pause();
   });
+  reduce.addEventListener('change', function () {
+    if (reduce.matches) { wanted = false; update(); }
+  });
+  document.addEventListener('visibilitychange', update);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      onScreen = entries[0].isIntersecting;
+      update();
+    }).observe(video);
+  }
 
   btn.hidden = false;
-  if (!reduce) video.play().catch(function () {});   // autoplay can be refused; the button still works
+  update();
   label();
 })();
 
