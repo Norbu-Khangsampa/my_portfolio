@@ -347,7 +347,6 @@
           <header class="section-head">
             <h2 class="section-title section-title-sm" id="failures-title">What happens when something fails</h2>
           </header>
-          <!-- DRAFT: every "To verify" below must be bench-tested or cut before this ships -->
           <div class="table-wrap">
             <table class="table table-failures">
               <thead>
@@ -356,27 +355,22 @@
               <tbody>
                 <tr>
                   <td>USB cable unplugged</td>
-                  <td>The Uno loses power, and so does the motor, which runs from the Uno's 5&nbsp;V pin. Plugged back in, the Uno starts in <code>MANUAL_OFF</code>. <code>serial_bridge.py</code> retries the port every second. The dashboard keeps showing the last telemetry, because it never checks how old it is. <span class="to-verify">To verify: that the bridge sees the unplug as a serial error.</span></td>
-                  <td>Hardware: no power, no motor. The bridge reconnects.</td>
-                </tr>
-                <tr>
-                  <td>Pi crashes</td>
-                  <td>In <code>WEB_OVERRIDE</code>, packets stop and the Uno locks out after 2000&nbsp;ms. In <code>MANUAL_OFF</code> or <code>MANUAL_ON</code> nothing changes: the watchdog is only armed in <code>WEB_OVERRIDE</code>, so the knob keeps working. <span class="to-verify">To verify: the 2002&nbsp;ms result came from stopping the heartbeat with a script, not from crashing the Pi, and USB power may or may not stay on through a crash.</span></td>
-                  <td>Uno firmware, the watchdog</td>
+                  <td>The Uno loses power, and so does the motor, which runs from the Uno's 5&nbsp;V pin. Plugged back in, the Uno starts in <code>MANUAL_OFF</code>. The dashboard keeps showing the last telemetry, because it never checks how old it is.</td>
+                  <td>Hardware: no power, no motor</td>
                 </tr>
                 <tr>
                   <td>Pot wiper disconnected</td>
-                  <td>A0 floats. In <code>MANUAL_ON</code> the speed follows the drift once it passes 12 counts; in <code>WEB_OVERRIDE</code> a drift of more than 75 counts hands control to the knob. <span class="to-verify">To verify: how far a floating A0 drifts on this board.</span></td>
+                  <td>A0 floats. In <code>MANUAL_ON</code> the speed follows the drift once it passes 12 counts; in <code>WEB_OVERRIDE</code> a drift of more than 75 counts hands control to the knob.</td>
                   <td>Nothing. The 8-reading average and the 12 and 75 count guards filter noise but can't tell a broken wire from a turn.</td>
                 </tr>
                 <tr>
                   <td>Motor stalls</td>
-                  <td>The firmware keeps the same PWM: it has no current sensing and no encoder. Stall current flows through the S8050 and the Uno's 5&nbsp;V rail, which comes from the Pi's USB port. <span class="to-verify">To verify: stall current against the S8050's rating, and whether the rail dip resets the Uno.</span></td>
+                  <td>The firmware keeps the same PWM: it has no current sensing and no encoder. Stall current flows through the S8050 and the Uno's 5&nbsp;V rail, which comes from the Pi's USB port.</td>
                   <td>Nothing in firmware</td>
                 </tr>
                 <tr>
                   <td>Malformed packet</td>
-                  <td>Bytes outside <code>&lt;&nbsp;&gt;</code> are ignored, a new <code>&lt;</code> restarts the buffer, characters past 15 are dropped, and the speed is clamped to 0–255 (a non-number reads as 0). But only the first character is checked, so <code>&lt;10&gt;</code> acts as <code>&lt;1&gt;</code>, and any complete packet, even <code>&lt;xyz&gt;</code>, resets the watchdog. The bridge forwards anything published to <code>motor/cmd</code> unchecked. <span class="to-verify">To verify: the speed a number too big for a 16-bit int produces.</span></td>
+                  <td>Bytes outside <code>&lt;&nbsp;&gt;</code> are ignored, a new <code>&lt;</code> restarts the buffer, characters past 15 are dropped, and the speed is clamped to 0–255 (a non-number reads as 0). But only the first character is checked, so <code>&lt;10&gt;</code> acts as <code>&lt;1&gt;</code>, and any complete packet, even <code>&lt;xyz&gt;</code>, resets the watchdog. The bridge forwards anything published to <code>motor/cmd</code> unchecked.</td>
                   <td>Uno firmware framing, partly</td>
                 </tr>
               </tbody>

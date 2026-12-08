@@ -727,7 +727,6 @@ code {
 }
 .table th { font-weight: 600; border-bottom-color: var(--ink); }
 /* The one fault transition: its next state carries the signal colour */
-.to-verify { color: var(--ink-2); }
 .table .is-fault td:last-child { background: var(--signal); padding-left: 0.6rem; }
 
 .problems {
