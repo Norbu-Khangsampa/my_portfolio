@@ -31,8 +31,8 @@ check "middle dot separator (DESIGN.md > Typography)" \
 check "theme toggle or dark mode (DESIGN.md > Decisions)" \
   'data-theme|prefers-color-scheme|theme-toggle|light dark' index.html projects/*.html css/*.css js/*.js
 
-# Colour: only the seven palette hexes, written once in css/tokens.css
-palette='f4f3ef|eae8e1|d5d2c8|141413|5c5b56|e84c1e|1a7f5a'
+# Colour: only the eleven palette hexes, written once in css/tokens.css
+palette='f3f5f8|e7ecf1|cfd7e0|0e1116|4e5866|0a0d10|1c232b|e6edf3|8b98a8|ff4d1c|10d68e'
 if grep -noE '#[0-9a-fA-F]{3}([0-9a-fA-F]{3}([0-9a-fA-F]{2})?)?\b' index.html projects/*.html css/*.css assets/*.svg \
     | grep -viE ":#($palette)\$"; then
   echo "FAIL: colour outside the palette (DESIGN.md > Colour)"

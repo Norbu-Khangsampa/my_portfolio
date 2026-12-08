@@ -1,27 +1,32 @@
-/* Design tokens: Braun Lab Vellum (see DESIGN.md). Light only.
-   --ink and --ink-2 pass WCAG AA for small text on --canvas and --panel.
-   --signal does not (about 3.5:1 on --canvas), so it is used for borders,
-   fills, focus rings and large text, never for small text. Ink on a
-   --signal fill passes (about 4.8:1). */
+/* Design tokens: Cleanroom Chassis + Recessed OLED Viewports (see DESIGN.md).
+   A light chassis; figures sit in dark recessed instrument viewports.
 
-/* Metric-matched fallback for IBM Plex Mono: while the web font loads, text
-   is set in a local font resized to Plex Mono's width and line metrics, so
-   the swap changes the letterforms but not the layout. Courier New is
-   metric-compatible with Liberation Mono. */
+   Contrast (WCAG 2.x), measured:
+   On --chassis:  --ink 17.3:1, --ink-muted 6.6:1, --signal 3.0:1 (borders,
+                  rails, focus rings and large text only, never small text),
+                  --telemetry 1.7:1 (never on the chassis: the LED sits in a
+                  small OLED housing).
+   On --chassis-panel: --ink 15.9:1, --ink-muted 6.1:1, --signal 2.8:1 (so no
+                  focus rings or orange controls on panel fills).
+   On --oled-bg:  --oled-ink 16.5:1, --oled-muted 6.6:1, --signal 5.9:1,
+                  --telemetry 10.2:1.
+   On a --signal fill: --ink text 5.7:1. --oled-ink on --signal fails, so a
+                  signal fill always carries --ink text, inside viewports too. */
+
+/* Metric-matched fallbacks: while a web font loads, text is set in a local
+   font resized to the web font's width and line metrics, so the swap changes
+   the letterforms but not the layout. Widths and line metrics were measured
+   against Arial and Courier New (Liberation Sans and Liberation Mono have the
+   same metrics). One face per weight in use. */
 @font-face {
-  font-family: "Plex Mono Fallback";
+  font-family: "JetBrains Mono Fallback";
   src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono");
-  font-weight: 400;
+  font-weight: 400 500;
   size-adjust: 99.98%;
-  ascent-override: 102.52%;
-  descent-override: 27.5%;
+  ascent-override: 102.02%;
+  descent-override: 30%;
   line-gap-override: 0%;
 }
-
-/* The same for IBM Plex Sans and Space Grotesk, one face per weight in use,
-   so the nav and buttons keep their width when the web fonts swap in.
-   Widths and line metrics were measured against Arial (Liberation Sans
-   has the same metrics). */
 @font-face {
   font-family: "Plex Sans Fallback";
   src: local("Arial"), local("ArialMT"), local("Liberation Sans");
@@ -41,44 +46,58 @@
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Plex Sans Fallback";
+  font-family: "Funnel Display Fallback";
   src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
   font-weight: 600;
-  size-adjust: 97.29%;
-  ascent-override: 105.35%;
-  descent-override: 28.27%;
+  size-adjust: 101.62%;
+  ascent-override: 98.41%;
+  descent-override: 24.6%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Space Grotesk Fallback";
-  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
-  font-weight: 500;
-  size-adjust: 107.49%;
-  ascent-override: 91.54%;
-  descent-override: 27.17%;
+  font-family: "Funnel Display Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
+  font-weight: 700;
+  size-adjust: 102.28%;
+  ascent-override: 97.77%;
+  descent-override: 24.44%;
   line-gap-override: 0%;
 }
 
 :root {
-  /* Palette */
-  --canvas: #F4F3EF;      /* page background */
-  --panel: #EAE8E1;       /* spec tables, figure frames, code blocks */
-  --hairline: #D5D2C8;    /* every border and divider, 1px solid */
-  --ink: #141413;         /* headings and body copy */
-  --ink-2: #5C5B56;       /* captions, labels, secondary metadata */
-  --signal: #E84C1E;      /* active state, fault state, primary controls only */
-  --ok: #1A7F5A;          /* heartbeat OK only */
+  /* Palette: the only colours on the site */
+  --chassis: #F3F5F8;         /* page background */
+  --chassis-panel: #E7ECF1;   /* subtle panel fills, table headers */
+  --grid-line: #CFD7E0;       /* 1px structural borders and dividers */
+  --ink: #0E1116;             /* primary text, button outlines, viewport frames */
+  --ink-muted: #4E5866;       /* secondary text, labels */
+  --oled-bg: #0A0D10;         /* recessed instrument viewports: media, diagrams, the simulator */
+  --oled-grid: #1C232B;       /* graticules and hairlines inside viewports */
+  --oled-ink: #E6EDF3;        /* primary readout text inside viewports */
+  --oled-muted: #8B98A8;      /* secondary labels inside viewports */
+  --signal: #FF4D1C;          /* active controls, faults, focus, signal traces, scroll rail */
+  --telemetry: #10D68E;       /* live status LEDs, heartbeat pulse, nominal lock only */
+
+  /* Surface roles. Components colour themselves with these; a viewport
+     (.oled in style.css) remaps them to the OLED palette, so the same
+     component reads correctly on either surface. */
+  --bg: var(--chassis);
+  --fg: var(--ink);
+  --fg-2: var(--ink-muted);
+  --line: var(--grid-line);
 
   /* Type */
-  --font-display: "Space Grotesk", "Space Grotesk Fallback", "Segoe UI", Arial, sans-serif;
+  --font-display: "Funnel Display", "Funnel Display Fallback", "Segoe UI", Arial, sans-serif;
   --font-body: "IBM Plex Sans", "Plex Sans Fallback", "Segoe UI", Arial, sans-serif;
-  --font-mono: "IBM Plex Mono", "Plex Mono Fallback", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 
-  --text-display: clamp(2.75rem, 6vw, 5.25rem);          /* hero name */
-  --text-body: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);    /* 16px to 18px */
+  --text-display: clamp(2.75rem, 6vw, 5.25rem);             /* hero name */
+  --text-body: 1rem;                                        /* 16px */
   --text-data: clamp(0.6875rem, 0.6rem + 0.2vw, 0.8125rem); /* 11px to 13px */
+  --text-ui: 0.8125rem;                                     /* 13px mono: buttons, tables, metadata */
   --tracking-display: -0.03em;
-  --leading-display: 1.02;
+  --leading-h1: 1.02;
+  --leading-h2: 1.1;
   --leading-body: 1.6;
   --measure: 60ch;
 
@@ -93,7 +112,10 @@
   --step-6: 3.815rem;
 
   /* Shape */
-  --radius: 2px;
+  --radius: 2px;         /* buttons, badges, controls */
+  --radius-frame: 3px;   /* viewport bezels */
+  --bezel: 0.5rem;       /* dark margin between a viewport's frame and its media */
+  --mark: 7px;           /* registration crosshair size */
 
   /* Motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);   /* strong ease-out for every transition */

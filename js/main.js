@@ -95,3 +95,26 @@
     if (el) io.observe(el);
   });
 })();
+
+// Scroll-progress rail on the header: sets --progress (0 to 1) on the header,
+// once per frame while scrolling. It follows the scroll directly, so there is
+// no easing to drop under reduced motion.
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  var queued = false;
+
+  function draw() {
+    queued = false;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    header.style.setProperty('--progress', p.toFixed(4));
+  }
+  function queue() {
+    if (!queued) { queued = true; requestAnimationFrame(draw); }
+  }
+
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  draw();
+})();
