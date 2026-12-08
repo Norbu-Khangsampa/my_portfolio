@@ -15,6 +15,8 @@ body {
 
 a { color: inherit; }
 
+::selection { background: var(--ink); color: var(--canvas); }
+
 :focus-visible {
   outline: 2px solid var(--signal);
   outline-offset: 3px;
@@ -236,9 +238,7 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
 .fig-frame-3x2 { aspect-ratio: 3 / 2; }
 /* Plots and diagrams keep their own proportions; the top padding leaves
    room for the corner label */
-.fig-frame-plot,
-.fig-frame-diagram { aspect-ratio: auto; padding: 3rem 1.25rem 1.25rem; }
-.fig-frame-diagram > img { height: auto; object-fit: contain; mix-blend-mode: multiply; }   /* the drawing's white paper takes the panel colour */
+.fig-frame-plot { aspect-ratio: auto; padding: 3rem 1.25rem 1.25rem; }
 .fig-gap { margin-top: 3.5rem; }
 
 .fig-label {
@@ -293,6 +293,20 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
 /* Block diagrams: boxes on the canvas colour, arrows in the secondary ink */
 .plot-box { fill: var(--canvas); stroke: var(--ink); stroke-width: 1; }
 .plot-arrowhead { fill: var(--ink-2); }
+.plot-layer { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+.plot-label-strong { font-weight: 600; }
+.plot-fault { stroke: var(--signal); stroke-width: 2; }
+/* Wide drawings keep a readable size on phones and scroll sideways instead */
+.plot-scroll { overflow-x: auto; scrollbar-color: var(--ink-2) var(--panel); }
+.plot-wide { min-width: 40rem; }
+/* Schematic: parts and power in ink, the three signal nets in signal orange */
+.sch-wire { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+.sch-part { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.sch-dot { fill: var(--ink); }
+.sch-signal { stroke: var(--signal); }
+.sch-signal-fill { fill: var(--signal); }
+.sch-text { fill: var(--ink); font-family: var(--font-mono); font-size: 13px; }
+.sch-small { font-size: 11px; fill: var(--ink-2); }
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -452,7 +466,7 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
 .bench-read { margin: 0; }
 .bench-read > div {
   display: grid;
-  grid-template-columns: 9.5rem 1fr;
+  grid-template-columns: 12rem 1fr;
   gap: 0.75rem;
   padding: 0.4rem 0;
   border-bottom: 1px solid var(--hairline);
@@ -477,13 +491,138 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
 .led.is-dim { background: transparent; }
 .led.is-dead { background: transparent; border-color: var(--ink-2); }
 
+/* Heartbeat pulse strip: a small scope trace beside the LED */
+.hb-row { flex-wrap: wrap; }
+.pulse {
+  flex: none;
+  width: 10rem;
+  height: 30px;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+}
+.pulse-trace { fill: none; stroke: var(--ok); stroke-width: 1.5; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
+.pulse-trace.is-flat { stroke: var(--ink-2); }
+.pulse-trip { fill: none; stroke: var(--signal); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+
 .bench-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; }
 .bench-field { display: grid; gap: 0.35rem; font-size: var(--step--1); }
-.bench-field input { width: 100%; margin: 0; min-height: 2.75rem; accent-color: var(--ink); cursor: pointer; }
+.bench-field input { width: 100%; margin: 0; min-height: 2.75rem; cursor: pointer; }
+
+/* Fader-style sliders: a 2px flat track and a 10 x 20 ink thumb that turns
+   signal orange while it is being moved or has keyboard focus. WebKit and
+   Firefox need separate rules: one unknown pseudo-element drops a whole list. */
+.bench-field input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; }
+.bench-field input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: var(--ink-2); border: 0; border-radius: 0; }
+.bench-field input[type="range"]::-moz-range-track { height: 2px; background: var(--ink-2); border: 0; border-radius: 0; }
+.bench-field input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 20px;
+  margin-top: -9px;   /* centres the 20px thumb on the 2px track */
+  background: var(--ink);
+  border: 0;
+  border-radius: var(--radius);
+  transition: background-color 150ms ease;
+}
+.bench-field input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 20px;
+  background: var(--ink);
+  border: 0;
+  border-radius: var(--radius);
+  transition: background-color 150ms ease;
+}
+.bench-field input[type="range"]:active::-webkit-slider-thumb,
+.bench-field input[type="range"]:focus-visible::-webkit-slider-thumb { background: var(--signal); }
+.bench-field input[type="range"]:active::-moz-range-thumb,
+.bench-field input[type="range"]:focus-visible::-moz-range-thumb { background: var(--signal); }
 .bench-buttons { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.7rem; }
 .bench-btn { font-size: var(--step--1); }
-.bench-cut[aria-pressed="true"],
-.bench-cut[aria-pressed="true"]:hover { background: var(--signal); border-color: var(--signal); color: var(--ink); }
+/* The locked web slider: the thumb drops to secondary ink */
+.bench-field input[type="range"]:disabled { cursor: not-allowed; }
+.bench-field input[type="range"]:disabled::-webkit-slider-thumb { background: var(--ink-2); }
+.bench-field input[type="range"]:disabled::-moz-range-thumb { background: var(--ink-2); }
+.bench-lock { margin-left: 0.5rem; color: var(--ink); font-weight: 600; }
+.bench-lock[hidden] { display: none; }
+
+/* Rotary pot on A0. Literally round, so the 50% radius is allowed. */
+.knob-row { display: flex; align-items: center; gap: 1rem; }
+.knob {
+  flex: none;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+}
+.knob.is-turning { cursor: grabbing; }
+.knob svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.k-tick { fill: none; stroke: var(--ink-2); stroke-width: 1.5; }
+.k-band { fill: none; stroke: var(--ink-2); stroke-width: 3; }
+.k-body { fill: var(--canvas); stroke: var(--ink); stroke-width: 1.5; }
+.k-pointer { stroke: var(--ink); stroke-width: 3; stroke-linecap: square; transition: stroke 150ms ease; }
+.knob.is-turning .k-pointer,
+.knob:focus-visible .k-pointer { stroke: var(--signal); }
+.knob-read { color: var(--ink-2); }
+
+/* Cut Wi-Fi link: a toggle switch, the bench's primary control */
+.bench-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem 0.45rem 0.7rem;
+  font: inherit;
+  font-size: var(--step--1);
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: transform 120ms var(--ease-out);
+}
+.bench-switch:active { transform: scale(0.98); }
+.switch-track {
+  position: relative;
+  width: 2.4rem;
+  height: 1.25rem;
+  border: 1px solid var(--signal);
+  border-radius: var(--radius);
+  transition: background-color 150ms ease;
+}
+.switch-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 1rem;
+  height: calc(100% - 4px);
+  background: var(--ink);
+  border-radius: var(--radius);
+  transition: transform 160ms var(--ease-out);
+}
+.bench-switch[aria-checked="true"] .switch-track { background: var(--signal); }
+.bench-switch[aria-checked="true"] .switch-thumb { transform: translateX(calc(2.4rem - 1rem - 6px)); }
+
+/* State diagram: the active state fills with ink, the lockout with signal */
+.fsm { display: block; width: 100%; max-width: 34rem; height: auto; }
+/* Phones get the stacked diagram, so state names stay at 13px instead of shrinking */
+.fsm-narrow { display: none; max-width: 22rem; }
+@media (max-width: 520px) {
+  .fsm-wide { display: none; }
+  .fsm-narrow { display: block; }
+}
+.fsm-edge { fill: none; stroke: var(--ink-2); stroke-width: 1.25; }
+.fsm-edge-fault { stroke: var(--signal); stroke-width: 2; }
+.fsm-arrowhead-fault { fill: var(--signal); }
+.fsm-knock { fill: var(--panel); }
+.fsm-node rect { fill: var(--canvas); stroke: var(--ink); stroke-width: 1; }
+.fsm-node text { fill: var(--ink); font-family: var(--font-mono); font-size: 13px; }
+.fsm-node.is-active rect { fill: var(--ink); }
+.fsm-node.is-active text { fill: var(--canvas); }
+.fsm-node.is-fault-node.is-active rect { fill: var(--signal); stroke: var(--signal); }
+.fsm-node.is-fault-node.is-active text { fill: var(--ink); }
 .bench-log { margin: 0; min-height: 1.6em; color: var(--ink-2); }
 
 /* ---------- Research, capabilities ---------- */
@@ -523,7 +662,6 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
   border-bottom: 1px solid var(--hairline);
 }
 .table th { font-weight: 600; border-bottom-color: var(--ink); }
-.table .mono { white-space: nowrap; }
 /* The one fault transition: its next state carries the signal colour */
 .to-verify { color: var(--ink-2); }
 .table .is-fault td:last-child { background: var(--signal); padding-left: 0.6rem; }
@@ -576,7 +714,7 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
   padding: 0.45rem 0.9rem;
   color: var(--ink);
   background: none;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--ink);
   border-radius: var(--radius);
   cursor: pointer;
   transition: border-color 150ms ease, transform 120ms var(--ease-out);
