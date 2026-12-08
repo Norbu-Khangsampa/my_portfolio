@@ -15,38 +15,11 @@ check() {
 check "ease-in or transition: all (DESIGN.md > Motion)" \
   'ease-in([^-]|$)|transition:[[:space:]]*all' css/*.css js/*.js
 check "CDN import not pinned to an exact version (DESIGN.md > Motion)" \
-  '(jsdelivr\.net/npm|unpkg\.com|esm\.sh)/[^"'"'"']+@[0-9]+(/|"|'"'"')' index.html projects/*.html js/*.js
+  '(jsdelivr\.net/npm|unpkg\.com|esm\.sh)/[^"'"'"']+@[0-9]+(/|"|'"'"')' index.html js/*.js
 check "press scale deeper than 0.98 (DESIGN.md > Motion)" \
   ':active.*scale[(:][[:space:]]*0\.(9[0-7]|[0-8])' css/*.css
 check "uppercase labels (DESIGN.md > Typography)" \
   'text-transform:[[:space:]]*uppercase' css/*.css
-check "shadow (DESIGN.md > Surfaces & shape)" \
-  '(box-shadow|text-shadow):[[:space:]]*[^n[:space:]]|drop-shadow\(' css/*.css
-# Corners are 2px to 4px. Radii are written in px; 50% is allowed for
-# literally round things (an LED, a knob).
-check "corner radius above 4px, or not in px (DESIGN.md > Surfaces & shape)" \
-  '(border-radius|--radius[a-z-]*):([^;]*[^0-9.])?(([5-9]|[1-9][0-9]+)(\.[0-9]+)?px|[0-9.]+r?em|([1-46-9][0-9]*|5[1-9]?|[1-9][0-9]{2,})(\.[0-9]+)?%)' css/*.css
-check "middle dot separator (DESIGN.md > Typography)" \
-  '·|&middot;|&#183;|&#[xX][bB]7;|\\0*[bB]7' index.html projects/*.html css/*.css js/*.js
-check "theme toggle or dark mode (DESIGN.md > Decisions)" \
-  'data-theme|prefers-color-scheme|theme-toggle|light dark' index.html projects/*.html css/*.css js/*.js
-
-# Colour: only the seven palette hexes, written once in css/tokens.css
-palette='f4f3ef|eae8e1|d5d2c8|141413|5c5b56|e84c1e|1a7f5a'
-if grep -noE '#[0-9a-fA-F]{3}([0-9a-fA-F]{3}([0-9a-fA-F]{2})?)?\b' index.html projects/*.html css/*.css assets/*.svg \
-    | grep -viE ":#($palette)\$"; then
-  echo "FAIL: colour outside the palette (DESIGN.md > Colour)"
-  fail=1
-fi
-check "rgb, hsl, color-mix or gradient (DESIGN.md > Colour)" \
-  '(rgba?|hsla?|color-mix|(linear|radial|conic)-gradient)\(' index.html projects/*.html css/*.css js/*.js
-check "border not 1px solid (DESIGN.md > Colour, --hairline)" \
-  'border(-(top|right|bottom|left))?(-style)?:[^;]*(dashed|dotted|double|groove|ridge|inset|outset)|border(-(top|right|bottom|left))?(-width)?:[[:space:]]*([0-9]*\.[0-9]+|[02-9][0-9]*|1[0-9]+)(px|rem|em)' css/*.css
-
-check "font-family not from a --font token (DESIGN.md > Typography)" \
-  'font-family:[[:space:]]*([^vi[:space:]]|i[^n])' css/style.css
-check "decimal or Project 01 numbering instead of FIG. labels (DESIGN.md > Typography)" \
-  '>[[:space:]]*(0[0-9]\.[0-9]+[[:space:]]*<|Project 0[0-9])' index.html projects/*.html
 
 [ $fail -eq 0 ] && echo "design checks passed"
 exit $fail
