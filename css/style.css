@@ -290,6 +290,9 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
 .plot-line-strong { stroke: var(--ink); stroke-width: 2; }
 .plot-tick { fill: var(--ink-2); font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
 .plot-label { fill: var(--ink); font-family: var(--font-body); font-size: 14px; }
+/* Block diagrams: boxes on the canvas colour, arrows in the secondary ink */
+.plot-box { fill: var(--canvas); stroke: var(--ink); stroke-width: 1; }
+.plot-arrowhead { fill: var(--ink-2); }
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -387,29 +390,16 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
   border: 1px solid var(--ink);
   border-radius: var(--radius);
 }
-.card-note { margin: 1rem 0 0; font-size: var(--step--1); color: var(--ink-2); }
 
-/* Flagship: figure on the left six columns, text on the right six */
-.feature {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-  align-items: start;
-}
-.feature-fig { grid-column: 1 / 7; }
-.feature-body { grid-column: 7 / 13; min-width: 0; }
-.feature-body > p:not([class]) { margin: 0; }
-
-/* Smaller projects, four columns each, separated by a rule above */
+/* Projects: two cards a row, six columns each, separated by a rule above */
 .cards {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: subgrid;
-  row-gap: 3.5rem;
-  margin-top: 5rem;
+  row-gap: 4.5rem;
 }
 .card {
-  grid-column: span 4;
+  grid-column: span 6;
   min-width: 0;
   padding-top: 1.2rem;
   border-top: 1px solid var(--ink);
@@ -535,6 +525,7 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
 .table th { font-weight: 600; border-bottom-color: var(--ink); }
 .table .mono { white-space: nowrap; }
 /* The one fault transition: its next state carries the signal colour */
+.to-verify { color: var(--ink-2); }
 .table .is-fault td:last-child { background: var(--signal); padding-left: 0.6rem; }
 
 .problems {
@@ -613,7 +604,6 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
 @media (max-width: 1100px) {
   .body-narrow { grid-column: 1 / 10; }
   .span-wide   { grid-column: 1 / -1; }
-  .card        { grid-column: span 6; }
   .matrix > div { grid-column: span 6; }
   .bench-intro { grid-column: 1 / -1; }
   .bench-fig   { grid-column: 1 / -1; margin-top: 1.5rem; }
@@ -622,7 +612,6 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
 /* Below tablet the grid collapses to one column. */
 @media (max-width: 767px) {
   .frame,
-  .feature,
   .cards,
   .bench,
   .matrix { display: block; }
@@ -646,9 +635,7 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
   .site-nav .nav-extra { display: none; }
   .site-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; }
   .section { scroll-margin-top: 6rem; }
-  .feature-body { margin-top: 1.5rem; }
   .card + .card { margin-top: 3.5rem; }
-  .cards { margin-top: 4rem; }
   .bench { margin-top: 4rem; }
   .bench-fig { margin-top: 1.5rem; }
   .bench-panel { padding: 3rem 1rem 1rem; }

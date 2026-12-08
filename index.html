@@ -96,19 +96,19 @@
           <h2 class="section-title" id="projects-title">Projects</h2>
         </header>
 
-        <!-- Motor control testbed -->
-        <article class="feature" aria-labelledby="motor-title">
-          <figure class="fig feature-fig">
-            <div class="fig-frame">
-              <img src="assets/motor-setup.jpg" alt="The testbed on the bench: Arduino Uno, breadboard with the transistor stage, DC motor and Raspberry Pi 5" width="1600" height="900" loading="lazy">
-            </div>
-            <figcaption class="fig-label mono">FIG. 02 Uno, breadboard and Pi 5</figcaption>
-          </figure>
-          <div class="feature-body">
+        <div class="cards">
+          <!-- Motor control testbed -->
+          <article class="card" aria-labelledby="motor-title">
+            <figure class="fig card-fig">
+              <div class="fig-frame fig-frame-3x2">
+                <img src="assets/motor-setup.jpg" alt="The testbed on the bench: Arduino Uno, breadboard with the transistor stage, DC motor and Raspberry Pi 5" width="1600" height="900" loading="lazy">
+              </div>
+              <figcaption class="fig-label mono">FIG. 02 Uno, breadboard and Pi 5</figcaption>
+            </figure>
             <p class="eyebrow meta">Personal project, fall 2026, built solo</p>
             <h3 class="card-title" id="motor-title">Motor control testbed</h3>
-            <p>A DC motor I can run from a button and knob, or from a browser on my phone. An Arduino runs the motor, a Raspberry Pi 5 is the gateway, and a watchdog on the Arduino stops the motor if the link to the Pi is lost.</p>
-            <p class="badge mono">2002 ms cut-off in 19 of 20 trials. Lockout held 20 of 20.</p>
+            <p>If the Wi-Fi drops while the web slider is driving the motor, the motor has to stop on its own.</p>
+            <p class="badge mono">2002 ms cut-off, 19 of 20 trials</p>
             <ul class="spec mono">
               <li><span>Edge</span><span>Arduino Uno R3, C, 4-state machine</span></li>
               <li><span>Gateway</span><span>Raspberry Pi 5, Flask, Mosquitto MQTT</span></li>
@@ -116,97 +116,91 @@
               <li><span>Watchdog</span><span>200 ms heartbeat, 2000 ms timeout</span></li>
             </ul>
             <ul class="actions meta">
-              <li><a class="btn btn-primary" href="projects/motor-testbed.html">Inspect the build and schematic</a></li>
-              <li><a class="btn" href="https://github.com/Norbu-Khangsampa/arduno_project1" target="_blank" rel="noopener">Code<span class="sr-only"> (opens in a new tab)</span></a></li>
+              <li><a class="btn btn-primary" href="projects/motor-testbed.html">Inspect build and schematic</a></li>
             </ul>
-          </div>
-        </article>
+          </article>
 
-        <!-- Watchdog bench: the firmware's state machine, run in the browser (js/bench.js) -->
-        <article class="bench" id="bench" aria-labelledby="bench-title">
-          <div class="bench-intro">
-            <p class="eyebrow meta">Try it</p>
-            <h3 class="card-title" id="bench-title">Watchdog bench</h3>
-            <p>This panel runs the testbed's state machine with the same rules as the firmware. The web slider sends a command and the page sends a heartbeat every 200&nbsp;ms. Cut the link, and after 2000&nbsp;ms with no packet the motor stops and the bench locks out. Web commands are ignored until you press the D2 button.</p>
-            <p>Turn the knob more than 75 counts and it takes control back from the web, the same noise guard as on the Uno.</p>
-            <p class="aside meta">Simulated in your browser. On the real Uno the cut-off measured 2002&nbsp;ms.</p>
-          </div>
-
-          <figure class="fig bench-fig">
-            <div class="bench-panel" data-bench hidden>
-              <div class="bench-top">
-                <svg class="bench-motor" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-                  <circle class="m-case" cx="60" cy="60" r="54"/>
-                  <g class="m-rotor">
-                    <circle class="m-ring" cx="60" cy="60" r="38"/>
-                    <path class="m-spokes" d="M60 22V98M22 60H98"/>
-                  </g>
-                  <circle class="m-hub" cx="60" cy="60" r="7"/>
-                </svg>
-                <dl class="bench-read mono">
-                  <div><dt>State</dt><dd><span class="bench-state" data-out="state">WEB</span></dd></div>
-                  <div><dt>PWM on D9</dt><dd data-out="pwm">150</dd></div>
-                  <div><dt>Since last packet</dt><dd data-out="since">0000 ms</dd></div>
-                  <div><dt>Heartbeat</dt><dd><span class="led" data-out="led"></span><span data-out="hb">every 200 ms</span></dd></div>
-                  <div><dt>Watchdog</dt><dd data-out="dog">armed</dd></div>
-                </dl>
-              </div>
-              <div class="bench-controls">
-                <div class="bench-field">
-                  <label for="bench-web">Web speed slider</label>
-                  <input id="bench-web" type="range" min="0" max="255" value="150" data-in="web">
-                </div>
-                <div class="bench-field">
-                  <label for="bench-knob">Knob on A0</label>
-                  <input id="bench-knob" type="range" min="0" max="1023" value="512" data-in="knob">
-                </div>
-                <div class="bench-buttons">
-                  <button class="bench-btn bench-cut" type="button" aria-pressed="false" data-in="cut">Cut Wi-Fi link</button>
-                  <button class="bench-btn" type="button" data-in="d2">Press the D2 button</button>
-                </div>
-              </div>
-              <p class="bench-log meta" role="status" data-out="log">Web override. Heartbeat every 200 ms.</p>
-            </div>
-            <noscript><p class="bench-nojs">The bench needs JavaScript. The demo video on the build page shows the same lockout on the real hardware.</p></noscript>
-            <figcaption class="fig-label mono">FIG. 03 Watchdog bench, simulated</figcaption>
-          </figure>
-        </article>
-
-        <div class="cards">
           <!-- Pi Sentinel -->
           <article class="card" aria-labelledby="sentinel-title">
+            <figure class="fig card-fig">
+              <div class="fig-frame fig-frame-3x2">
+                <svg class="plot" viewBox="0 0 480 320" role="img" aria-labelledby="sentinel-fig-title">
+                  <title id="sentinel-fig-title">Tracking loop: the camera frame goes to OpenCV, the target's offset from center in pixels passes a 20 pixel deadband, is multiplied by 0.05 degrees per pixel, and drives the SG90 servo, which turns the camera.</title>
+                  <defs><marker id="arrow-s" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="plot-arrowhead" d="M0 0L8 4L0 8z"/></marker></defs>
+                  <rect class="plot-box" x="16" y="84" width="128" height="60" rx="2"/>
+                  <text class="plot-label" x="28" y="110">Camera</text><text class="plot-tick" x="28" y="130">Picamera2</text>
+                  <rect class="plot-box" x="176" y="84" width="128" height="60" rx="2"/>
+                  <text class="plot-label" x="188" y="110">OpenCV</text><text class="plot-tick" x="188" y="130">HSV, contour</text>
+                  <rect class="plot-box" x="336" y="84" width="128" height="60" rx="2"/>
+                  <text class="plot-label" x="348" y="110">Offset</text><text class="plot-tick" x="348" y="130">px off center</text>
+                  <rect class="plot-box" x="336" y="220" width="128" height="60" rx="2"/>
+                  <text class="plot-label" x="348" y="246">Deadband</text><text class="plot-tick" x="348" y="266">inside 20 px</text>
+                  <rect class="plot-box" x="176" y="220" width="128" height="60" rx="2"/>
+                  <text class="plot-label" x="188" y="246">Gain</text><text class="plot-tick" x="188" y="266">0.05° per px</text>
+                  <rect class="plot-box" x="16" y="220" width="128" height="60" rx="2"/>
+                  <text class="plot-label" x="28" y="246">SG90 servo</text><text class="plot-tick" x="28" y="266">GPIO 18 PWM</text>
+                  <path class="plot-line" marker-end="url(#arrow-s)" d="M144 114H176"/>
+                  <path class="plot-line" marker-end="url(#arrow-s)" d="M304 114H336"/>
+                  <path class="plot-line" marker-end="url(#arrow-s)" d="M400 144V220"/>
+                  <path class="plot-line" marker-end="url(#arrow-s)" d="M336 250H304"/>
+                  <path class="plot-line" marker-end="url(#arrow-s)" d="M176 250H144"/>
+                  <path class="plot-line" marker-end="url(#arrow-s)" d="M80 220V144"/>
+                  <text class="plot-tick" x="92" y="187">camera rides on the servo</text>
+                </svg>
+              </div>
+              <figcaption class="fig-label mono">FIG. 03 Tracking loop, diagram</figcaption>
+            </figure>
             <p class="eyebrow meta">OpenCV and proportional control</p>
             <h3 class="card-title" id="sentinel-title">Pi Sentinel: single-axis vision tracker</h3>
-            <p>A Raspberry Pi 5 camera finds a colored object and turns an SG90 servo so the camera follows it. A proportional loop moves the servo 0.05° for every pixel the target sits off center, and holds still inside 20 pixels so it stops hunting.</p>
+            <p>Keep a colored object centered in the camera's view without the servo hunting back and forth.</p>
             <p class="badge mono">0.05° per pixel, 20 px deadband</p>
             <ul class="spec mono">
               <li><span>Vision</span><span>OpenCV, HSV threshold, largest contour</span></li>
               <li><span>Drive</span><span>Hardware PWM on GPIO 18</span></li>
-              <li><span>Capture</span><span>Picamera2 on its own thread</span></li>
               <li><span>Runs</span><span>Headless, systemd service at boot</span></li>
               <li><span>When</span><span>Spring 2026</span></li>
             </ul>
-            <p class="card-note">Changing light made the center jump. An HSV tuning tool, erode and dilate, and a minimum blob size steadied it.</p>
             <ul class="actions meta">
               <li><a class="btn" href="https://github.com/Norbu-Khangsampa/pi_sentinel" target="_blank" rel="noopener">Code<span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
-            <!-- TODO: add an 8-second tracking clip when it is filmed -->
+            <!-- TODO: swap the diagram for an 8-second tracking clip when it is filmed -->
           </article>
 
           <!-- PID speed control -->
           <article class="card" aria-labelledby="pid-title">
+            <figure class="fig card-fig">
+              <div class="fig-frame fig-frame-3x2">
+                <svg class="plot" viewBox="0 0 480 320" role="img" aria-labelledby="pid-fig-title">
+                  <title id="pid-fig-title">Speed loop: the setpoint minus the measured speed goes to the PID controller, with retuned gains Kp 30, Ki 50 and Kd 1.2, which drives the DC motor model; the speed is fed back.</title>
+                  <defs><marker id="arrow-p" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="plot-arrowhead" d="M0 0L8 4L0 8z"/></marker></defs>
+                  <text class="plot-label" x="16" y="120">Setpoint</text>
+                  <circle class="plot-box" cx="96" cy="140" r="14"/>
+                  <text class="plot-tick" x="68" y="128">+</text><text class="plot-tick" x="104" y="174">−</text>
+                  <rect class="plot-box" x="140" y="98" width="128" height="84" rx="2"/>
+                  <text class="plot-label" x="152" y="124">PID</text><text class="plot-tick" x="152" y="146">Kp 30, Ki 50</text><text class="plot-tick" x="152" y="166">Kd 1.2</text>
+                  <rect class="plot-box" x="300" y="110" width="128" height="60" rx="2"/>
+                  <text class="plot-label" x="312" y="136">DC motor</text><text class="plot-tick" x="312" y="156">model, G(s)</text>
+                  <path class="plot-line" marker-end="url(#arrow-p)" d="M16 140H82"/>
+                  <path class="plot-line" marker-end="url(#arrow-p)" d="M110 140H140"/>
+                  <path class="plot-line" marker-end="url(#arrow-p)" d="M268 140H300"/>
+                  <path class="plot-line" marker-end="url(#arrow-p)" d="M428 140H464"/>
+                  <path class="plot-line" marker-end="url(#arrow-p)" d="M446 140V244H96V154"/>
+                  <text class="plot-label" x="474" y="126" text-anchor="end">Speed</text>
+                  <text class="plot-tick" x="200" y="266">speed fed back</text>
+                </svg>
+              </div>
+              <figcaption class="fig-label mono">FIG. 04 Speed loop, retuned gains</figcaption>
+            </figure>
             <p class="eyebrow meta">MATLAB, fall 2025</p>
             <h3 class="card-title" id="pid-title">PID speed control of a DC motor</h3>
-            <p>I modeled a DC motor's transfer function in MATLAB and retuned its PID speed loop to settle faster with less overshoot.</p>
+            <p>The PID speed loop on a modeled DC motor overshot and settled slowly, so I retuned it in MATLAB.</p>
             <p class="badge mono">2% settling time 1.75 s to 0.95 s, 46% faster</p>
             <ul class="spec mono">
-              <li><span>Kp</span><span>10 to 30</span></li>
-              <li><span>Ki</span><span>20 to 50</span></li>
-              <li><span>Kd</span><span>0.5 to 1.2</span></li>
+              <li><span>Gains</span><span>Kp 10 to 30, Ki 20 to 50, Kd 0.5 to 1.2</span></li>
               <li><span>Overshoot</span><span>44.2% to 38.2%</span></li>
               <li><span>Tools</span><span>MATLAB, Control System Toolbox</span></li>
             </ul>
-            <!-- TODO: add the step-response plot (setpoint vs. speed) when it is exported -->
+            <!-- TODO: swap the diagram for the step-response plot (setpoint vs. speed) when it is exported -->
           </article>
 
           <!-- Hovercraft -->
@@ -215,18 +209,17 @@
               <div class="fig-frame fig-frame-3x2">
                 <img src="assets/hovercraft.jpg" alt="The finished hovercraft: balsa lift shroud and deck, a tall thrust shroud with propeller, servo, ESC and rudder mounts" width="1200" height="800" loading="lazy">
               </div>
-              <figcaption class="fig-label mono">FIG. 04 Final craft, 605 g</figcaption>
+              <figcaption class="fig-label mono">FIG. 05 Final craft, 605 g</figcaption>
             </figure>
             <p class="eyebrow meta">Team of six, Kent State, spring 2025</p>
             <h3 class="card-title" id="hover-title">Hovercraft competition: propulsion lead</h3>
-            <p>A five-week team build of a remote-controlled hovercraft under an 800&nbsp;g limit and a parts budget. I led propulsion and chose a dual-fan layout, a shrouded lift fan and a thrust fan with servo rudders, over three other layouts.</p>
+            <p>Build a remote-controlled hovercraft in five weeks, under 800&nbsp;g and a parts budget. I led propulsion.</p>
             <p class="badge mono">2nd of 18 teams</p>
             <ul class="spec mono">
               <li><span>Weight</span><span>467 g planned, 605 g built, under 800 g</span></li>
               <li><span>Why +138 g</span><span>Larger shrouds, mount blocks, more glue than planned</span></li>
               <li><span>Budget</span><span>511.77 planned, 515.54 spent (one extra balsa sheet)</span></li>
             </ul>
-            <p class="card-note">Next time: a stiffer rudder for turning, balanced forces so the craft doesn't spin, and a settled design before cutting material.</p>
           </article>
         </div>
       </div>
@@ -270,7 +263,7 @@
               <text class="plot-tick" x="20" y="286">time</text>
             </svg>
           </div>
-          <figcaption class="fig-label mono">FIG. 05 Concept sketch, not measured data</figcaption>
+          <figcaption class="fig-label mono">FIG. 06 Concept sketch, not measured data</figcaption>
         </figure>
       </div>
     </section>
@@ -380,6 +373,5 @@
   </footer>
 
   <script src="js/main.js" defer></script>
-  <script src="js/bench.js" defer></script>
 </body>
 </html>

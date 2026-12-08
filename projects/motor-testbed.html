@@ -150,6 +150,56 @@
           <figcaption class="fig-label mono">FIG. 03 Stop time, 20 trials</figcaption>
           <p class="fig-caption">Milliseconds from the last packet to PWM&nbsp;=&nbsp;0, reported by the firmware on each trip and logged to CSV.</p>
         </figure>
+
+        <!-- Watchdog bench: the firmware's state machine, run in the browser (js/bench.js) -->
+        <article class="bench" id="bench" aria-labelledby="bench-title">
+          <div class="bench-intro">
+            <p class="eyebrow meta">Try it</p>
+            <h3 class="card-title" id="bench-title">Watchdog bench</h3>
+            <p>This panel runs the testbed's state machine with the same rules as the firmware. The web slider sends a command and the page sends a heartbeat every 200&nbsp;ms. Cut the link, and after 2000&nbsp;ms with no packet the motor stops and the bench locks out. Web commands are ignored until you press the D2 button.</p>
+            <p>Turn the knob more than 75 counts and it takes control back from the web, the same noise guard as on the Uno.</p>
+            <p class="aside meta">Simulated in your browser. On the real Uno the cut-off measured 2002&nbsp;ms.</p>
+          </div>
+
+          <figure class="fig bench-fig">
+            <div class="bench-panel" data-bench hidden>
+              <div class="bench-top">
+                <svg class="bench-motor" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                  <circle class="m-case" cx="60" cy="60" r="54"/>
+                  <g class="m-rotor">
+                    <circle class="m-ring" cx="60" cy="60" r="38"/>
+                    <path class="m-spokes" d="M60 22V98M22 60H98"/>
+                  </g>
+                  <circle class="m-hub" cx="60" cy="60" r="7"/>
+                </svg>
+                <dl class="bench-read mono">
+                  <div><dt>State</dt><dd><span class="bench-state" data-out="state">WEB</span></dd></div>
+                  <div><dt>PWM on D9</dt><dd data-out="pwm">150</dd></div>
+                  <div><dt>Since last packet</dt><dd data-out="since">0000 ms</dd></div>
+                  <div><dt>Heartbeat</dt><dd><span class="led" data-out="led"></span><span data-out="hb">every 200 ms</span></dd></div>
+                  <div><dt>Watchdog</dt><dd data-out="dog">armed</dd></div>
+                </dl>
+              </div>
+              <div class="bench-controls">
+                <div class="bench-field">
+                  <label for="bench-web">Web speed slider</label>
+                  <input id="bench-web" type="range" min="0" max="255" value="150" data-in="web">
+                </div>
+                <div class="bench-field">
+                  <label for="bench-knob">Knob on A0</label>
+                  <input id="bench-knob" type="range" min="0" max="1023" value="512" data-in="knob">
+                </div>
+                <div class="bench-buttons">
+                  <button class="bench-btn bench-cut" type="button" aria-pressed="false" data-in="cut">Cut Wi-Fi link</button>
+                  <button class="bench-btn" type="button" data-in="d2">Press the D2 button</button>
+                </div>
+              </div>
+              <p class="bench-log meta" role="status" data-out="log">Web override. Heartbeat every 200 ms.</p>
+            </div>
+            <noscript><p class="bench-nojs">The bench needs JavaScript. The demo video above shows the same lockout on the real hardware.</p></noscript>
+            <figcaption class="fig-label mono">FIG. 04 Watchdog bench, simulated</figcaption>
+          </figure>
+        </article>
       </div>
     </section>
 
@@ -167,15 +217,18 @@
                 <tr><th scope="col">Current state</th><th scope="col">Event or guard</th><th scope="col">Action</th><th scope="col">Next state</th></tr>
               </thead>
               <tbody>
-                <tr><td class="mono">OFF</td><td>Button on D2 pressed</td><td>PWM 0</td><td class="mono">KNOB</td></tr>
-                <tr><td class="mono">OFF, KNOB, WEB</td><td>Packet <code>&lt;1,speed&gt;</code> or <code>&lt;1&gt;</code></td><td>Speed clamped to 0–255, knob baseline saved</td><td class="mono">WEB</td></tr>
-                <tr><td class="mono">KNOB, WEB</td><td>Packet <code>&lt;0&gt;</code></td><td>PWM 0</td><td class="mono">OFF</td></tr>
+                <tr><td>Power-on or reset</td><td>None</td><td>Knob read, stored speed set from it, PWM 0</td><td class="mono">OFF</td></tr>
+                <tr><td class="mono">OFF</td><td>Button on D2 pressed (30 ms debounce)</td><td>Motor runs at the stored speed until the knob moves more than 12 counts</td><td class="mono">KNOB</td></tr>
+                <tr><td class="mono">OFF, KNOB, WEB</td><td>Packet <code>&lt;1,speed&gt;</code></td><td>Speed clamped to 0–255, knob baseline saved</td><td class="mono">WEB</td></tr>
+                <tr><td class="mono">OFF, KNOB, WEB</td><td>Packet <code>&lt;1&gt;</code></td><td>Stored speed kept, knob baseline saved</td><td class="mono">WEB</td></tr>
+                <tr><td class="mono">OFF, KNOB, WEB</td><td>Packet <code>&lt;0&gt;</code></td><td>PWM 0</td><td class="mono">OFF</td></tr>
+                <tr><td>Any state</td><td>Packet <code>&lt;H&gt;</code>, or any other complete <code>&lt;…&gt;</code> packet</td><td>Watchdog timer reset, nothing else</td><td>No change</td></tr>
                 <tr><td class="mono">KNOB</td><td>Knob moved more than 12 counts</td><td>Speed follows the knob</td><td class="mono">KNOB</td></tr>
                 <tr><td class="mono">KNOB</td><td>Button pressed</td><td>PWM 0</td><td class="mono">OFF</td></tr>
-                <tr><td class="mono">WEB</td><td>Knob moved more than 75 counts</td><td>Knob takes control back</td><td class="mono">KNOB</td></tr>
+                <tr class="is-fault"><td class="mono">WEB</td><td>No complete packet for more than 2000 ms (checked first)</td><td>PWM 0 on the next loop pass, <code>#STOP,&lt;ms&gt;</code> sent once</td><td class="mono">LOCKOUT</td></tr>
                 <tr><td class="mono">WEB</td><td>Button pressed</td><td>PWM 0</td><td class="mono">OFF</td></tr>
-                <tr class="is-fault"><td class="mono">WEB</td><td>No packet for more than 2000 ms</td><td>PWM 0, report <code>#STOP,&lt;ms&gt;</code></td><td class="mono">LOCKOUT</td></tr>
-                <tr><td class="mono">LOCKOUT</td><td>Any web packet</td><td>Ignored</td><td class="mono">LOCKOUT</td></tr>
+                <tr><td class="mono">WEB</td><td>Knob moved more than 75 counts</td><td>Knob baseline moved; the web speed stays until the knob moves 12 more counts</td><td class="mono">KNOB</td></tr>
+                <tr><td class="mono">LOCKOUT</td><td>Any packet</td><td>Command ignored</td><td class="mono">LOCKOUT</td></tr>
                 <tr><td class="mono">LOCKOUT</td><td>Button pressed</td><td>PWM stays 0</td><td class="mono">OFF</td></tr>
               </tbody>
             </table>
@@ -192,6 +245,52 @@
       </div>
     </section>
 
+    <!-- ============ FAILURE MODES ============ -->
+    <section class="section" id="failures" aria-labelledby="failures-title">
+      <div class="frame">
+        <div class="span-wide">
+          <header class="section-head">
+            <h2 class="section-title section-title-sm" id="failures-title">What happens when something fails</h2>
+          </header>
+          <!-- DRAFT: every "To verify" below must be bench-tested or cut before this ships -->
+          <div class="table-wrap">
+            <table class="table table-failures">
+              <thead>
+                <tr><th scope="col">Failure</th><th scope="col">What happens</th><th scope="col">Caught by</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>USB cable unplugged</td>
+                  <td>The Uno loses power, and so does the motor, which runs from the Uno's 5&nbsp;V pin. Plugged back in, the Uno starts in OFF. <code>serial_bridge.py</code> retries the port every second. The dashboard keeps showing the last telemetry, because it never checks how old it is. <span class="to-verify">To verify: that the bridge sees the unplug as a serial error.</span></td>
+                  <td>Hardware: no power, no motor. The bridge reconnects.</td>
+                </tr>
+                <tr>
+                  <td>Pi crashes</td>
+                  <td>In WEB, packets stop and the Uno locks out after 2000&nbsp;ms. In OFF or KNOB nothing changes: the watchdog is only armed in WEB, so the knob keeps working. <span class="to-verify">To verify: the 2002&nbsp;ms result came from stopping the heartbeat with a script, not from crashing the Pi, and USB power may or may not stay on through a crash.</span></td>
+                  <td>Uno firmware, the watchdog</td>
+                </tr>
+                <tr>
+                  <td>Pot wiper disconnected</td>
+                  <td>A0 floats. In KNOB the speed follows the drift once it passes 12 counts; in WEB a drift of more than 75 counts hands control to the knob. <span class="to-verify">To verify: how far a floating A0 drifts on this board.</span></td>
+                  <td>Nothing. The 8-reading average and the 12 and 75 count guards filter noise but can't tell a broken wire from a turn.</td>
+                </tr>
+                <tr>
+                  <td>Motor stalls</td>
+                  <td>The firmware keeps the same PWM: it has no current sensing and no encoder. Stall current flows through the S8050 and the Uno's 5&nbsp;V rail, which comes from the Pi's USB port. <span class="to-verify">To verify: stall current against the S8050's rating, and whether the rail dip resets the Uno.</span></td>
+                  <td>Nothing in firmware</td>
+                </tr>
+                <tr>
+                  <td>Malformed packet</td>
+                  <td>Bytes outside <code>&lt;&nbsp;&gt;</code> are ignored, a new <code>&lt;</code> restarts the buffer, characters past 15 are dropped, and the speed is clamped to 0–255 (a non-number reads as 0). But only the first character is checked, so <code>&lt;10&gt;</code> acts as <code>&lt;1&gt;</code>, and any complete packet, even <code>&lt;xyz&gt;</code>, resets the watchdog. The bridge forwards anything published to <code>motor/cmd</code> unchecked. <span class="to-verify">To verify: the speed a number too big for a 16-bit int produces.</span></td>
+                  <td>Uno firmware framing, partly</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ HARDWARE ============ -->
     <section class="section" id="hardware" aria-labelledby="hardware-title">
       <div class="frame">
@@ -202,7 +301,7 @@
           <div class="fig-frame fig-frame-diagram">
             <img src="../assets/diagrams/schematic.svg" alt="Wiring schematic. Arduino Uno R3: D9 PWM through R1 330 ohm to the base of Q1 S8050 NPN; the DC motor M1 sits between +5 V and the collector with a 1N4007 flyback diode across it; emitter to ground. A 10k potentiometer R2 feeds A0. Push button SW1 on D2 to ground, using INPUT_PULLUP. C1 10 µF across +5 V. USB J1 to the Pi 5." width="877" height="710" loading="lazy">
           </div>
-          <figcaption class="fig-label mono">FIG. 04 Wiring schematic, Rev A</figcaption>
+          <figcaption class="fig-label mono">FIG. 05 Wiring schematic, Rev A</figcaption>
         </figure>
         <div class="span-wide fig-gap">
           <ul class="spec mono">
@@ -258,5 +357,7 @@
     <span>© 2026 Tenzin Norbu Gurung</span>
     <a href="#top">Back to top ↑</a>
   </footer>
+
+  <script src="../js/bench.js" defer></script>
 </body>
 </html>
