@@ -255,23 +255,35 @@
 
         <figure class="fig split-aside research-fig">
           <figcaption class="fig-bar"><span><b>FIG. 06</b><span aria-hidden="true"> // </span>Adaptive deadband model</span><span class="fig-tag">CONCEPT</span></figcaption>
-          <div class="fig-frame fig-frame-plot">
-            <svg class="plot" viewBox="0 0 400 300" role="img" aria-labelledby="research-fig-title">
-              <title id="research-fig-title">Concept, not measured data. Top: packet jitter over time, flat with one spike. Bottom: the deadband threshold, drawn as a band around the signal, widens during the spike and narrows again as the link steadies.</title>
-              <!-- top panel: jitter -->
-              <text class="plot-label" x="20" y="40">Packet jitter</text>
-              <path class="plot-axis" d="M20 120H380"/>
-              <path class="plot-line" d="M20 112 L60 110 L90 113 L120 109 L150 111 L170 104 L185 70 L200 58 L215 76 L230 98 L250 108 L280 110 L320 112 L380 111"/>
-              <!-- bottom panel: deadband, a band that widens with the jitter -->
-              <text class="plot-label" x="20" y="166">Deadband threshold</text>
-              <path class="plot-base" d="M20 222H380"/>
-              <path class="plot-line plot-line-strong" d="M20 210 L172 210 C188 210 192 186 208 186 L236 186 C266 186 296 210 336 210 L380 210"/>
-              <path class="plot-line plot-line-strong" d="M20 234 L172 234 C188 234 192 258 208 258 L236 258 C266 258 296 234 336 234 L380 234"/>
-              <path class="plot-axis" d="M20 270H380"/>
-              <path class="plot-guide" d="M200 58V270"/>
-              <text class="plot-tick" x="206" y="290">jitter spike</text>
-              <text class="plot-tick" x="20" y="290">time</text>
-            </svg>
+          <div class="fig-frame">
+            <!-- js/jitter-scope.js runs the adaptive rule live; without it the
+                 static concept drawing below stays. The box is sized by CSS
+                 alone, so nothing moves when the script takes over -->
+            <div class="jit" data-jitter>
+              <div class="jit-top mono" data-jitter-ui>
+                <button class="bench-btn jit-btn" type="button" data-jitter-button>INJECT JITTER SPIKE</button>
+                <p class="scope-readout jit-hud" aria-hidden="true"><span>JITTER &sigma;: <b data-out="sigma">1.0&times;</b></span><span>DEADBAND: <b data-out="band">1.0&times;</b></span><span>TX RATE: <b class="jit-tx-state" data-out="tx">NORMAL</b></span><span hidden>STATIC FRAME: <b class="jit-frame-state" data-out="frame">JITTER SPIKE</b></span></p>
+              </div>
+              <svg class="jit-svg" role="img" aria-labelledby="jit-title" focusable="false"><title id="jit-title">Concept model, not measured data. Channel 1: packet jitter, as a running standard deviation from Welford's algorithm, sits at the steady-link level until a spike. Channel 2: a force signal inside the deadband envelope, which widens while jitter is high, so fewer samples are transmitted, then narrows as the link steadies.</title></svg>
+              <svg class="plot jit-fallback" viewBox="0 0 400 300" role="img" aria-labelledby="research-fig-title">
+                <title id="research-fig-title">Concept, not measured data. Top: packet jitter over time, flat with one spike. Bottom: the deadband threshold, drawn as a band around the signal, widens during the spike and narrows again as the link steadies.</title>
+                <!-- top panel: jitter -->
+                <text class="plot-label" x="20" y="40">Packet jitter</text>
+                <path class="plot-axis" d="M20 120H380"/>
+                <path class="plot-line" d="M20 112 L60 110 L90 113 L120 109 L150 111 L170 104 L185 70 L200 58 L215 76 L230 98 L250 108 L280 110 L320 112 L380 111"/>
+                <!-- bottom panel: deadband, a band that widens with the jitter -->
+                <text class="plot-label" x="20" y="166">Deadband threshold</text>
+                <path class="plot-base" d="M20 222H380"/>
+                <path class="plot-line plot-line-strong" d="M20 210 L172 210 C188 210 192 186 208 186 L236 186 C266 186 296 210 336 210 L380 210"/>
+                <path class="plot-line plot-line-strong" d="M20 234 L172 234 C188 234 192 258 208 258 L236 258 C266 258 296 234 336 234 L380 234"/>
+                <path class="plot-axis" d="M20 270H380"/>
+                <path class="plot-guide" d="M200 58V270"/>
+                <text class="plot-tick" x="206" y="290">jitter spike</text>
+                <text class="plot-tick" x="20" y="290">time</text>
+              </svg>
+              <p class="jit-note mono">Model, not measured. &times; = relative to the steady link.</p>
+              <p class="sr-only" role="status" data-out="announce"></p>
+            </div>
           </div>
         </figure>
       </div>
@@ -386,5 +398,6 @@
   <script src="js/sentinel.js" defer></script>
   <script src="js/pid-data.js" defer></script>
   <script src="js/pid-scope.js" defer></script>
+  <script src="js/jitter-scope.js" defer></script>
 </body>
 </html>
