@@ -623,6 +623,71 @@ code {
 .card-fig { margin-bottom: 1.4rem; }
 .card .actions { margin-top: auto; padding-top: 1.4rem; }   /* pinned to the card bottom, so action bars in a row line up */
 
+/* ---------- Tracking controller (js/sentinel.js) ----------
+   A 640 px camera frame drawn 1:1 in the SVG's units. Text is HTML laid over
+   the drawing, so it stays 11px or more however small the card gets. */
+.track {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  touch-action: pan-y;   /* vertical swipes still scroll the page; sideways drags move the target */
+  cursor: crosshair;
+}
+.track-svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.trk-grid { stroke: var(--line); stroke-width: 1; }
+.trk-tick { stroke: var(--fg-2); stroke-width: 1.5; }
+.trk-db { stroke: var(--fg-2); stroke-width: 1.5; stroke-dasharray: 6 6; }
+.trk-err { stroke: var(--fg-2); stroke-width: 1.5; }
+.trk-target { fill: var(--signal); }
+.trk-servo { fill: var(--bg); stroke: var(--fg-2); stroke-width: 1.5; }
+.trk-horn { fill: var(--fg); }
+.trk-pivot { fill: var(--bg); }
+
+/* The readout band covers the top of the drawing, so no line runs through the text */
+.track-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 0.6rem 0.75rem 0.5rem;
+  background: var(--bg);
+  font-size: var(--text-data);
+  line-height: 1.5;
+  pointer-events: none;
+}
+.track-hud { display: flex; flex-wrap: wrap; gap: 0 0.6rem; margin: 0; color: var(--fg-2); }
+.track-hud b { font-weight: 500; color: var(--fg); }
+.track-hud span + span::before { content: "|"; margin-right: 0.6rem; color: var(--fg-2); }
+.track-status { margin: 0.2rem 0 0; color: var(--signal); }
+.track-status.is-locked { color: var(--telemetry); }
+/* The deadband label sits on the zone, knocked out of the dashed lines */
+.track-db {
+  position: absolute;
+  left: 50%;
+  top: 68%;
+  margin: 0;
+  padding: 0 0.35rem;
+  transform: translateX(-50%);
+  font-size: var(--text-data);
+  color: var(--fg-2);
+  background: var(--bg);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.track-steps {
+  position: absolute;
+  right: calc(var(--bezel) + 0.5rem);
+  bottom: calc(var(--bezel) + 0.5rem);
+  display: flex;
+  gap: 0.4rem;
+}
+.track-steps[hidden] { display: none; }
+.track-steps .bench-btn { justify-content: center; min-width: 2.75rem; padding: 0 0.6rem; }
+/* Narrow cards: the readouts wrap, so the separators would start lines */
+@container (max-width: 440px) {
+  .track-hud { gap: 0 0.9rem; }
+  .track-hud span + span::before { content: none; }
+}
+
 /* ---------- Watchdog bench (js/bench.js) ---------- */
 .bench {
   grid-column: 1 / -1;
