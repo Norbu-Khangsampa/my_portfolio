@@ -1,7 +1,7 @@
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }   /* 1rem = 16px */
+html { -webkit-text-size-adjust: 100%; }   /* 1rem = 16px; scrolling is instant, including keyboard focus */
 
 body {
   margin: 0;
@@ -141,7 +141,10 @@ code {
   border-bottom: 1px solid transparent;
   transition: border-color 150ms ease;
 }
-.site-nav a:hover { border-bottom-color: var(--ink); }
+/* Hover styles apply only to pointers that can hover, so a tap never leaves one stuck on */
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover { border-bottom-color: var(--ink); }
+}
 .site-nav a[aria-current="true"] { border-bottom-color: var(--signal); }
 
 /* ---------- Hero ----------
@@ -202,11 +205,15 @@ code {
 }
 .btn:active,
 .bench-btn:active { transform: scale(0.98); }
-a.btn:hover,
-.bench-btn:hover { background: var(--ink); color: var(--canvas); }
+@media (hover: hover) and (pointer: fine) {
+  a.btn:hover,
+  .bench-btn:hover { background: var(--ink); color: var(--canvas); }
+}
 /* Primary control: signal fill with ink text (ink on signal passes AA) */
 .btn-primary { background: var(--signal); border-color: var(--signal); color: var(--ink); }
-a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+@media (hover: hover) and (pointer: fine) {
+  a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+}
 
 /* "Featured build" strip */
 .now {
@@ -221,7 +228,9 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
 .now-label { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--ink-2); }
 .now-dot { width: 0.5rem; height: 0.5rem; background: var(--ink); }
 .now a { text-decoration: none; border-bottom: 1px solid var(--hairline); padding: 0.3rem 0; transition: border-color 150ms ease; }
-.now a:hover { border-bottom-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .now a:hover { border-bottom-color: var(--ink); }
+}
 
 /* ---------- Figures ----------
    A frame on --panel with a FIG. label set into its top-left corner. */
@@ -233,6 +242,8 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
   border: 1px solid var(--hairline);
   border-radius: var(--radius);
 }
+/* The frame clips its overflow, so draw focus rings inside it */
+.fig-frame :focus-visible { outline-offset: -2px; }
 .fig-frame > img,
 .fig-frame > video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fig-frame-3x2 { aspect-ratio: 3 / 2; }
@@ -317,7 +328,9 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
   cursor: pointer;
   transition: border-color 150ms ease, transform 120ms var(--ease-out);
 }
-.fig-toggle:hover { border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .fig-toggle:hover { border-color: var(--ink); }
+}
 .fig-toggle:active { transform: scale(0.98); }
 .fig-toggle[hidden] { display: none; }
 
@@ -351,12 +364,18 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
 .sch-small { font-size: 11px; fill: var(--ink-2); }
 
 /* ---------- Motion ---------- */
+/* Reduced motion drops movement (press scale, the switch thumb slide) and
+   keeps colour fades */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation: none !important;
-    transition: none !important;
+    transition-property: background-color, border-color, color, stroke !important;
   }
+  .btn:active,
+  .bench-btn:active,
+  .fig-toggle:active,
+  .bench-switch:active,
+  .copy-btn:active { transform: none; }
 }
 
 /* ---------- Sections ---------- */
@@ -665,7 +684,10 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
 .fsm-node.is-active text { fill: var(--canvas); }
 .fsm-node.is-fault-node.is-active rect { fill: var(--signal); stroke: var(--signal); }
 .fsm-node.is-fault-node.is-active text { fill: var(--ink); }
-.bench-log { margin: 0; min-height: 1.6em; color: var(--ink-2); }
+/* Room for the longest message (two lines, three below 360px), so the
+   page below does not jump as the messages change length */
+.bench-log { margin: 0; min-height: calc(2 * 1.6em); color: var(--ink-2); }
+@media (max-width: 359px) { .bench-log { min-height: calc(3 * 1.6em); } }
 
 /* ---------- Research, capabilities ---------- */
 .research-fig { margin-top: 0.4rem; }
@@ -705,7 +727,6 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
 }
 .table th { font-weight: 600; border-bottom-color: var(--ink); }
 /* The one fault transition: its next state carries the signal colour */
-.to-verify { color: var(--ink-2); }
 .table .is-fault td:last-child { background: var(--signal); padding-left: 0.6rem; }
 
 .problems {
@@ -748,7 +769,9 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
   overflow-wrap: anywhere;
   transition: color 150ms ease, text-decoration-color 150ms ease;
 }
-.email-addr:hover { color: var(--ink-2); }
+@media (hover: hover) and (pointer: fine) {
+  .email-addr:hover { color: var(--ink-2); }
+}
 .copy-btn {
   font: inherit;
   font-size: var(--step--1);
@@ -761,10 +784,14 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
   cursor: pointer;
   transition: border-color 150ms ease, transform 120ms var(--ease-out);
 }
-.copy-btn:hover { border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .copy-btn:hover { border-color: var(--ink); }
+}
 .copy-btn:active { transform: scale(0.98); }
 .copy-btn[hidden] { display: none; }
-.copy-status { color: var(--ink-2); }
+.copy-btn { display: inline-grid; }
+.copy-label { grid-area: 1 / 1; }
+.copy-label:not(.is-on) { visibility: hidden; }
 
 /* ---------- Footer ---------- */
 .site-footer {
@@ -778,7 +805,9 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
   color: var(--ink-2);
 }
 .site-footer a { text-decoration: none; padding: 0.3rem 0; transition: color 150ms ease; }
-.site-footer a:hover { color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .site-footer a:hover { color: var(--ink); }
+}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {

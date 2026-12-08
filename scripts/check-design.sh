@@ -48,5 +48,22 @@ check "font-family not from a --font token (DESIGN.md > Typography)" \
 check "decimal or Project 01 numbering instead of FIG. labels (DESIGN.md > Typography)" \
   '>[[:space:]]*(0[0-9]\.[0-9]+[[:space:]]*<|Project 0[0-9])' index.html projects/*.html
 
+check "smooth scrolling (DESIGN.md > Motion)" \
+  'scroll-behavior:[[:space:]]*smooth' css/*.css
+# Hover rules sit inside @media (hover: hover) and (pointer: fine), where this
+# stylesheet indents them; an unindented :hover is ungated
+check "hover not gated to hover-capable pointers (DESIGN.md > Interaction)" \
+  '^[^[:space:]/*].*:hover' css/*.css
+
+# Media size limits: loops 1.5 MB each, the short demo 4 MB
+for f in assets/*-loop.mp4 assets/*-loop.webm; do
+  if [ -f "$f" ] && [ "$(wc -c < "$f")" -gt 1572864 ]; then
+    echo "$f"; echo "FAIL: loop over 1.5 MB (DESIGN.md > Media)"; fail=1
+  fi
+done
+if [ -f assets/demo-30s.mp4 ] && [ "$(wc -c < assets/demo-30s.mp4)" -gt 4194304 ]; then
+  echo "FAIL: assets/demo-30s.mp4 over 4 MB (DESIGN.md > Media)"; fail=1
+fi
+
 [ $fail -eq 0 ] && echo "design checks passed"
 exit $fail
