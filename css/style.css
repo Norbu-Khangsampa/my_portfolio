@@ -668,13 +668,14 @@ code {
 .scope-curve.is-retuned .scope-guide { stroke: var(--signal); }
 .scope-curve.is-retuned .scope-dot { fill: var(--signal); }
 .scope-curve.is-retuned text { fill: var(--signal); }
-/* One curve picked: it comes forward, the other stays as a faint reference */
+/* One curve picked: it comes forward, the other stays as a thin dotted
+   reference in the muted ink (a palette colour, not a faded one) */
 .scope[data-mode="baseline"] .is-baseline .scope-line { stroke: var(--fg); stroke-width: 2; }
 .scope[data-mode="baseline"] .is-baseline .scope-dot { fill: var(--fg); }
 .scope[data-mode="baseline"] .is-baseline .scope-guide { stroke: var(--fg); }
 .scope[data-mode="baseline"] .is-baseline text { fill: var(--fg); }
-.scope[data-mode="baseline"] .scope-curve.is-retuned,
-.scope[data-mode="retuned"] .scope-curve.is-baseline { opacity: 0.25; }
+.scope[data-mode="baseline"] .scope-curve.is-retuned .scope-line,
+.scope[data-mode="retuned"] .scope-curve.is-baseline .scope-line { stroke: var(--fg-2); stroke-width: 1; stroke-dasharray: 2 4; }
 .scope[data-mode="baseline"] .scope-curve.is-retuned :is(.scope-dot, .scope-guide, text),
 .scope[data-mode="retuned"] .scope-curve.is-baseline :is(.scope-dot, .scope-guide, text) { display: none; }
 .scope-eq { margin: 0.35rem 0 0; font-size: var(--text-data); color: var(--fg-2); }
