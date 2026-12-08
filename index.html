@@ -4,34 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tenzin Norbu Gurung — Mechatronics Engineering</title>
-  <meta name="description" content="Portfolio of Tenzin Norbu Gurung, Mechatronics Engineering undergraduate at Kent State University: embedded motion control, controls and IoT.">
-  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Tenzin Norbu Gurung, Mechatronics Engineering at Kent State. Embedded motion control: firmware at the motor, a gateway above it, and a watchdog that stops the motor when the link drops.">
+  <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-  <!-- Apply a saved theme before first paint; mark that JS is available -->
-  <script>
-    (function () {
-      var root = document.documentElement;
-      root.classList.add('js');
-      try {
-        var saved = localStorage.getItem('theme');
-        if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
-      } catch (e) {}
-    })();
-  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tenzin Norbu Gurung, Embedded Motion Control">
+  <meta property="og:description" content="Firmware at the motor, a gateway above it, and a watchdog that stops the motor when the link drops. 2002 ms cut-off in 19 of 20 trials.">
+  <meta property="og:url" content="https://norbu-khangsampa.github.io/my_portfolio/">
+  <meta property="og:image" content="https://norbu-khangsampa.github.io/my_portfolio/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Syne (latin, all weights in one variable file) sets the hero copy and buttons:
-       fetch it alongside the stylesheet so it is ready by first paint and the hero
-       doesn't rewrap when it swaps in. The URL comes from the stylesheet below;
-       update it if Google bumps the font version (v24).
-       Syne uses display=optional: if it misses first paint on a slow connection,
-       the page keeps the metric-matched fallback for that visit instead of
-       swapping late and pushing the hero down a line. -->
-  <link rel="preload" href="https://fonts.gstatic.com/s/syne/v24/8vIH7w4qzmVxm2BL9A.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600&display=optional" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Shippori+Mincho+B1:wght@500;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/style.css">
@@ -39,38 +27,20 @@
 <body>
   <a class="skip meta" href="#main">Skip to content</a>
 
-  <!-- Shared SVG filter: gives the seal and brush strokes a rough, inked edge -->
-  <svg class="svg-defs" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="rough" x="-5%" y="-20%" width="110%" height="140%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.045 0.09" numOctaves="3" seed="7" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9"/>
-      </filter>
-      <filter id="rough-sm">
-        <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="3" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6"/>
-      </filter>
-    </defs>
-  </svg>
+  <!-- The 12-column grid, drawn as hairlines behind the page -->
+  <div class="frame grid-lines" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
 
   <header class="site-header">
-    <a class="hanko" href="#top" aria-label="Tenzin Norbu Gurung — back to top">
-      <!-- Hand-drawn seal: initials T and G cut out of a vermilion square -->
-      <svg viewBox="0 0 44 44" aria-hidden="true" focusable="false">
-        <g filter="url(#rough-sm)">
-          <rect x="2" y="2" width="40" height="40" rx="2" class="fill-accent"/>
-          <rect x="5.5" y="5.5" width="33" height="33" fill="none" class="stroke-on-accent" stroke-width="1.2"/>
-          <path class="seal-mark" d="M9 12.5h11.5M14.75 12.5V32M34.5 15.6C33.2 13.3 31 12.2 28.7 12.2c-4 0-6.2 4.4-6.2 9.8s2.2 9.8 6.2 9.8c3 0 5.6-2 5.6-5.2v-3.5h-5"/>
-        </g>
-      </svg>
-    </a>
     <nav class="site-nav meta" aria-label="Sections">
       <a href="#projects">Projects</a>
       <a href="#research">Research</a>
       <a class="nav-extra" href="#skills">Skills</a>
       <a class="nav-extra" href="#about">About</a>
       <a href="#contact">Contact</a>
-      <button class="theme-toggle" type="button" id="theme-toggle" data-next="light" aria-label="Switch to light theme"><span data-label="light">Light</span><span data-label="dark">Dark</span></button>
+      <a href="assets/resume.pdf">Resume</a>
     </nav>
   </header>
 
@@ -81,12 +51,9 @@
       <div class="frame hero-frame">
 
         <div class="hero-body">
-          <p class="hero-kicker meta">Mechatronics Engineering · Kent State · Class of 2028</p>
+          <p class="eyebrow meta">Mechatronics, Kent State, class of 2028</p>
 
           <h1 class="hero-name" id="hero-name">
-            <svg class="slash" viewBox="0 0 600 120" aria-hidden="true" focusable="false">
-              <path filter="url(#rough)" d="M10 66 C 70 38, 160 30, 262 36 S 468 24, 590 40 L 596 60 C 528 62, 478 70, 420 78 S 204 98, 122 100 C 82 101, 34 106, 6 98 Z"/>
-            </svg>
             <span class="line">Tenzin Norbu</span>
             <span class="line">Gurung</span>
           </h1>
@@ -94,309 +61,285 @@
           <p class="hero-pitch">
             I build embedded motion-control systems: firmware at the motor, a gateway above it, and a watchdog that stops the motor when the link drops.
           </p>
-          <p class="hero-seeking">
-            Seeking <strong>summer 2027 internships and <span class="nowrap">co-ops</span></strong> in automation, embedded systems and controls.
-          </p>
+          <p class="hero-status meta"><span class="status-led" aria-hidden="true"></span>Available for summer 2027 co-ops</p>
 
           <ul class="actions meta">
             <li><a class="btn btn-primary" href="mailto:norbukhangsampa11@gmail.com">Email</a></li>
-            <li><a class="btn" href="https://www.linkedin.com/in/tenzin-gurung-b2abba362/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="btn" href="assets/resume.pdf">Resume (PDF)</a></li>
             <li><a class="btn" href="https://github.com/Norbu-Khangsampa" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
         </div>
 
-        <div class="vinyl" aria-hidden="true">
-          <svg viewBox="0 0 400 400">
-            <g class="grooves" fill="none" stroke="currentColor">
-              <circle cx="200" cy="200" r="198" stroke-width="1.5"/>
-              <circle cx="200" cy="200" r="190" stroke-width="0.6"/>
-              <circle cx="200" cy="200" r="182" stroke-width="0.6"/>
-              <circle cx="200" cy="200" r="175" stroke-width="0.6"/>
-              <circle cx="200" cy="200" r="167" stroke-width="0.6"/>
-              <circle cx="200" cy="200" r="158" stroke-width="1.1"/>
-              <circle cx="200" cy="200" r="150" stroke-width="0.6"/>
-              <circle cx="200" cy="200" r="142" stroke-width="0.6"/>
-              <circle cx="200" cy="200" r="133" stroke-width="0.6"/>
-              <circle cx="200" cy="200" r="125" stroke-width="0.6"/>
-              <circle cx="200" cy="200" r="116" stroke-width="1.1"/>
-              <circle cx="200" cy="200" r="108" stroke-width="0.6"/>
-              <circle cx="200" cy="200" r="100" stroke-width="0.6"/>
-              <circle cx="200" cy="200" r="92" stroke-width="0.6"/>
-              <circle cx="200" cy="200" r="84" stroke-width="0.6"/>
-              <!-- light catching the grooves: makes the rotation visible -->
-              <circle cx="200" cy="200" r="171" stroke-width="3" stroke-dasharray="60 1014" stroke-linecap="round"/>
-              <circle cx="200" cy="200" r="129" stroke-width="3" stroke-dasharray="44 766" stroke-dashoffset="-380" stroke-linecap="round"/>
-            </g>
-            <circle cx="200" cy="200" r="68" fill="none" class="stroke-gold" stroke-width="1.5"/>
-            <circle cx="200" cy="200" r="62" class="fill-accent"/>
-            <circle cx="200" cy="200" r="56" fill="none" class="stroke-on-accent" stroke-width="0.5" opacity="0.6"/>
-            <text class="label-name" x="200" y="186" text-anchor="middle" font-size="17">TG</text>
-            <text class="label-text" x="200" y="226" text-anchor="middle" font-size="6.5">SIDE A · 2026</text>
-            <circle cx="200" cy="200" r="4.5" fill="var(--bg)"/>
-          </svg>
-        </div>
+        <figure class="fig hero-fig">
+          <div class="fig-frame">
+            <!-- Silent 8-second loop from the demo: Wi-Fi drop, 2-second timer, lockout.
+                 main.js starts it unless reduced motion is on; the button pauses it. -->
+            <video class="hero-video" muted loop playsinline preload="metadata" poster="assets/motor-setup.jpg" width="960" height="540" aria-describedby="hero-fig-caption">
+              <source src="assets/hero-loop.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="fig-label mono" id="hero-fig-caption">FIG. 01 Motor testbed, 2002 ms cut-off</figcaption>
+          <button class="fig-toggle meta" type="button" hidden>Pause</button>
+        </figure>
       </div>
 
       <p class="now meta">
         <span class="now-label"><span class="now-dot" aria-hidden="true"></span>Featured build</span>
-        <a href="#motor-testbed">Project 01 — Motor Testbed · 2026</a>
+        <a href="projects/motor-testbed.html">Motor control testbed: read the build</a>
       </p>
     </section>
 
     <!-- ============ PROJECTS ============ -->
-    <div class="side" id="projects">
-
-      <!-- Project 01 — Motor testbed -->
-      <section class="section" id="motor-testbed" aria-labelledby="motor-title">
-        <div class="frame">
-          <div class="body body-wide">
-            <header class="section-head">
-              <p class="track meta"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Project 01 — Motor Testbed · 2026</p>
-              <h2 class="section-title" id="motor-title">Edge-to-gateway motor control &amp; telemetry testbed
-              </h2>
-              <p class="status meta"><span class="status-dot status-ok" aria-hidden="true"></span>Working · personal project · built solo · fall 2026</p>
-            </header>
-
-            <p class="lede">
-              A DC motor I can start, stop and speed-control from a physical button and knob, or from my phone or laptop. An Arduino runs the motor, a Raspberry Pi 5 is the gateway, and a watchdog on the Arduino shuts the motor off if the link to the Pi is lost.
-            </p>
-
-            <figure class="demo">
-              <video controls preload="none" playsinline poster="assets/motor-setup.jpg" width="1280" height="720">
-                <source src="assets/motor-demo.mp4" type="video/mp4">
-                <a href="assets/motor-demo.mp4">Download the demo video (MP4)</a>
-              </video>
-              <figcaption>Demo, 1:34, sound on. Button and knob control, web control over MQTT, then a simulated Wi-Fi drop: the Uno stops the motor after 2 seconds and stays locked out until the breadboard button is pressed.</figcaption>
-            </figure>
-
-            <figure class="diagram">
-              <div class="diagram-row">
-                <div class="node">
-                  <p class="node-layer meta">Interface</p>
-                  <h3>Browser dashboard</h3>
-                  <p>On/off, a speed slider and a button that fakes a Wi-Fi drop to test the watchdog, from a phone or laptop on the same network.</p>
-                </div>
-                <div class="link mono">
-                  <span>HTTP</span>
-                  <svg viewBox="0 0 80 12" aria-hidden="true"><path d="M2 6h76M8 1 2 6l6 5M72 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-                </div>
-                <div class="node">
-                  <p class="node-layer meta">Gateway</p>
-                  <h3>Raspberry Pi 5</h3>
-                  <p>Python. Flask server, Mosquitto MQTT broker for commands and telemetry, and a serial bridge to the Arduino that reconnects by itself if the USB link drops.</p>
-                </div>
-                <div class="link mono">
-                  <span>USB serial · 9600 baud</span>
-                  <svg viewBox="0 0 80 12" aria-hidden="true"><path d="M2 6h76M8 1 2 6l6 5M72 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-                  <span><code>&lt;1,speed&gt;</code> <code>&lt;0&gt;</code> <code>&lt;H&gt;</code> down<br><code>&lt;state,speed,pot&gt;</code> up, every 200&nbsp;ms</span>
-                </div>
-                <div class="node node-edge">
-                  <p class="node-layer meta">Edge</p>
-                  <h3>Arduino Uno R3</h3>
-                  <p>Firmware in C: a 4-state machine. Button on D2, knob on A0, motor PWM on D9. Stops the motor by itself if the heartbeat stops while the web is in control.</p>
-                </div>
-              </div>
-              <figcaption>Three layers. The Arduino does the timeout check itself, so it still stops the motor if everything above it crashes.</figcaption>
-            </figure>
-
-            <div class="failsafe">
-              <p class="failsafe-num mono" aria-hidden="true">2000<span> ms</span></p>
-              <div>
-                <h3>The comm-loss watchdog</h3>
-                <p>The dashboard page sends a heartbeat through the Pi to the Arduino every 200&nbsp;ms. While the web slider is in control, if no heartbeat arrives for more than 2000&nbsp;ms (the tab is closed, or the dashboard or bridge stops), the firmware stops the motor and locks into a fault state that only the physical button clears. An earlier direct-serial version stops the motor on the same timeout without the lockout.</p>
-                <p class="measured"><strong>Measured:</strong> the Arduino cut the motor 2002&nbsp;ms after the last heartbeat in 19 of 20 trials (2003&nbsp;ms once), timed on the Uno itself. The lockout held in 20 of 20 trials. It is a timeout for a lost connection, not a safety system.</p>
-              </div>
-            </div>
-
-            <details class="detail">
-              <summary class="detail-summary meta">Engineering detail: problems solved, hardware, skills</summary>
-
-            <h3 class="sub meta">Problems I solved</h3>
-            <ol class="problems">
-              <li>
-                <p class="problem-n meta">01.1</p>
-                <h4>The knob and the web slider fought each other</h4>
-                <p>Two inputs wanted to set one speed, and electrical noise on the knob reading could look like a turn. The firmware averages eight knob readings, and the knob only takes back control from the web slider after a turn of more than 75 counts (out of 1023), so noise leaves the web setting alone.</p>
-              </li>
-              <li>
-                <p class="problem-n meta">01.2</p>
-                <h4>The motor had to stop if the computer side died</h4>
-                <p>I put the heartbeat timeout and fault lockout in the firmware instead of trusting the PC. The part that can fail is not the part responsible for stopping.</p>
-              </li>
-              <li>
-                <p class="problem-n meta">01.3</p>
-                <h4>A background tab tripped the watchdog</h4>
-                <p>Browsers slow down timers in tabs you aren't looking at, so the heartbeat went quiet and the motor stopped. In the direct-serial version I moved the heartbeat tick into a Web Worker, which keeps its timing. The MQTT dashboard doesn't have this fix yet.</p>
-              </li>
-              <li>
-                <p class="problem-n meta">01.4</p>
-                <h4>The if/else chain kept growing</h4>
-                <p>I rewrote the firmware as an explicit state machine with switch/case. The behaviour became predictable and much easier to debug.</p>
-              </li>
-            </ol>
-
-            <div class="two-col">
-              <div>
-                <h3 class="sub meta">Hardware</h3>
-                <ul class="spec mono">
-                  <li><span>Controller</span><span>Elegoo Uno R3</span></li>
-                  <li><span>Gateway</span><span>Raspberry Pi 5</span></li>
-                  <li><span>Drive</span><span>S8050 NPN transistor · 330 Ω base resistor</span></li>
-                  <li><span>Protection</span><span>1N4007 flyback diode · 10 µF decoupling</span></li>
-                  <li><span>Inputs</span><span>Push button · 10 kΩ potentiometer</span></li>
-                  <li><span>Load</span><span>Small DC motor on the Uno 5&nbsp;V pin · flyback diode across it</span></li>
-                </ul>
-              </div>
-              <div>
-                <h3 class="sub meta">Skills shown</h3>
-                <ul class="tags meta">
-                  <li>Embedded C · AVR</li><li>State machines</li><li>PWM motor drive</li><li>Transistor switching</li><li>Serial protocols</li><li>Python</li><li>MQTT · Mosquitto</li><li>Flask</li><li>Raspberry Pi · Linux</li><li>Watchdog timers</li>
-                </ul>
-              </div>
-            </div>
-
-            </details>
-
-            <h3 class="sub meta">Code, data and media</h3>
-            <ul class="slots meta">
-              <li><a href="https://github.com/Norbu-Khangsampa/arduno_project1" target="_blank" rel="noopener">GitHub repo<span>Firmware, gateway, docs</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-              <li><a href="https://github.com/Norbu-Khangsampa/arduno_project1/blob/main/docs/stop_time_test.md" target="_blank" rel="noopener">Stop-time test<span>20 trials · CSV + script</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-              <li><a href="https://github.com/Norbu-Khangsampa/arduno_project1/blob/main/docs/wiring.md" target="_blank" rel="noopener">Wiring schematic<span>Driver, inputs, notes</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-              <li><a href="assets/motor-setup.jpg" target="_blank" rel="noopener">Bench photo<span>Uno, breadboard, Pi 5</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-            </ul>
-
-            <p class="next"><span class="meta">Next</span> Closed-loop speed control with an encoder motor and a PI loop. Not built yet.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Project 02 — Pi Sentinel -->
-      <section class="section section-joined" id="sentinel" aria-labelledby="sentinel-title">
-        <div class="frame">
-          <div class="body">
-            <header class="section-head">
-              <p class="track meta"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Project 02 — Pi Sentinel · 2026</p>
-              <h2 class="section-title section-title-sm" id="sentinel-title">Computer-vision tracking prototype
-              </h2>
-              <p class="status meta"><span class="status-dot" aria-hidden="true"></span>Early learning build · built solo · tracking clip and results in progress</p>
-            </header>
-            <p class="lede">
-              A Raspberry Pi 5 with a camera finds a colored object in the image and turns a servo so the camera follows it along one axis. I built it before I had touched Arduino, to learn the Pi, Linux and computer vision. The loop is a simple proportional controller: the servo turns 0.05° for every pixel the target sits off center, and holds still within 20 pixels.
-            </p>
-            <div class="two-col">
-              <div>
-                <h3 class="sub meta">How it works</h3>
-                <ul class="plain">
-                  <li>Raspberry Pi 5 running headless over SSH, or started at boot as a systemd service.</li>
-                  <li>Picamera2 captures Arducam frames on a background thread, with a USB-camera fallback, so the loop always works on the newest frame.</li>
-                  <li>OpenCV thresholds the image by color, picks the largest contour and computes its center point.</li>
-                  <li>The horizontal distance from the image center drives an SG90 servo toward the target, using the Pi 5's hardware PWM on GPIO 18 with a software-PWM fallback.</li>
-                </ul>
-              </div>
-              <div>
-                <h3 class="sub meta">What I learned</h3>
-                <ul class="plain">
-                  <li>Working on a headless Linux machine over SSH.</li>
-                  <li>Basic image processing: thresholding, detection, centroids.</li>
-                  <li>Lighting changes made the detected center jump; a tighter color range, set with an HSV tuning tool, plus mask clean-up and a minimum blob size steadied it.</li>
-                  <li>My first feedback loop: measure the error, move to reduce it.</li>
-                </ul>
-              </div>
-            </div>
-            <ul class="tags tags-gap meta">
-              <li>Raspberry Pi 5</li><li>Python</li><li>OpenCV</li><li>Picamera2</li><li>GPIO · PWM</li><li>SG90 servo</li><li>Linux · SSH</li><li>systemd</li>
-            </ul>
-            <ul class="slots slots-gap meta">
-              <li><a href="https://github.com/Norbu-Khangsampa/pi_sentinel" target="_blank" rel="noopener">Code<span>Pi Sentinel</span><span class="sr-only"> (opens in a new tab)</span></a></li>
-            </ul>
-            <!-- TODO: add the clip and results when they are public -->
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- ============ RESEARCH ============ -->
-    <section class="section section-alt" id="research" aria-labelledby="research-title">
+    <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="frame">
-        <div class="body body-narrow">
-          <header class="section-head">
-            <p class="track meta"><svg class="disc" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="5.8" fill="none" stroke="currentColor" stroke-width="0.6"/><circle cx="10" cy="10" r="3" class="fill-accent"/></svg>Research — Kent State SURE · Summer 2026</p>
-            <h2 class="section-title section-title-sm" id="research-title">Jitter-aware perceptual deadband adaptation for haptic teleoperation over wireless networks
-            </h2>
-            <p class="status meta"><span class="status-dot" aria-hidden="true"></span>Proposal stage · no experimental results</p>
-          </header>
-          <p class="lede">
-            In haptic teleoperation an operator feels forces from a remote robot, and that force data is streamed over a network. Perceptual deadband coding cuts the traffic by sending a new sample only when the change is big enough for a person to notice.
-          </p>
-          <p>
-            Over wireless links, jitter (uneven packet timing) is a separate problem from delay, and it is rarely treated as a design target in the encoder. I proposed making the deadband threshold adapt to jitter measured in real time, so the sender backs off when the network gets unsteady. The summer's outcome was a formal research proposal, a background and methodology write-up, and an 8-week implementation roadmap that identifies this gap as a topic worth exploring.
-          </p>
-          <p>Eight weeks, full-time, with a faculty advisor.</p>
+        <header class="section-head span-all">
+          <h2 class="section-title" id="projects-title">Projects</h2>
+        </header>
+
+        <!-- Motor control testbed -->
+        <article class="feature" aria-labelledby="motor-title">
+          <figure class="fig feature-fig">
+            <div class="fig-frame">
+              <img src="assets/motor-setup.jpg" alt="The testbed on the bench: Arduino Uno, breadboard with the transistor stage, DC motor and Raspberry Pi 5" width="1600" height="900" loading="lazy">
+            </div>
+            <figcaption class="fig-label mono">FIG. 02 Uno, breadboard and Pi 5</figcaption>
+          </figure>
+          <div class="feature-body">
+            <p class="eyebrow meta">Personal project, fall 2026, built solo</p>
+            <h3 class="card-title" id="motor-title">Motor control testbed</h3>
+            <p>A DC motor I can run from a button and knob, or from a browser on my phone. An Arduino runs the motor, a Raspberry Pi 5 is the gateway, and a watchdog on the Arduino stops the motor if the link to the Pi is lost.</p>
+            <p class="badge mono">2002 ms cut-off in 19 of 20 trials. Lockout held 20 of 20.</p>
+            <ul class="spec mono">
+              <li><span>Edge</span><span>Arduino Uno R3, C, 4-state machine</span></li>
+              <li><span>Gateway</span><span>Raspberry Pi 5, Flask, Mosquitto MQTT</span></li>
+              <li><span>Link</span><span>USB serial, 9600 baud</span></li>
+              <li><span>Watchdog</span><span>200 ms heartbeat, 2000 ms timeout</span></li>
+            </ul>
+            <ul class="actions meta">
+              <li><a class="btn btn-primary" href="projects/motor-testbed.html">Inspect the build and schematic</a></li>
+              <li><a class="btn" href="https://github.com/Norbu-Khangsampa/arduno_project1" target="_blank" rel="noopener">Code<span class="sr-only"> (opens in a new tab)</span></a></li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Watchdog bench: the firmware's state machine, run in the browser (js/bench.js) -->
+        <article class="bench" id="bench" aria-labelledby="bench-title">
+          <div class="bench-intro">
+            <p class="eyebrow meta">Try it</p>
+            <h3 class="card-title" id="bench-title">Watchdog bench</h3>
+            <p>This panel runs the testbed's state machine with the same rules as the firmware. The web slider sends a command and the page sends a heartbeat every 200&nbsp;ms. Cut the link, and after 2000&nbsp;ms with no packet the motor stops and the bench locks out. Web commands are ignored until you press the D2 button.</p>
+            <p>Turn the knob more than 75 counts and it takes control back from the web, the same noise guard as on the Uno.</p>
+            <p class="aside meta">Simulated in your browser. On the real Uno the cut-off measured 2002&nbsp;ms.</p>
+          </div>
+
+          <figure class="fig bench-fig">
+            <div class="bench-panel" data-bench hidden>
+              <div class="bench-top">
+                <svg class="bench-motor" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                  <circle class="m-case" cx="60" cy="60" r="54"/>
+                  <g class="m-rotor">
+                    <circle class="m-ring" cx="60" cy="60" r="38"/>
+                    <path class="m-spokes" d="M60 22V98M22 60H98"/>
+                  </g>
+                  <circle class="m-hub" cx="60" cy="60" r="7"/>
+                </svg>
+                <dl class="bench-read mono">
+                  <div><dt>State</dt><dd><span class="bench-state" data-out="state">WEB</span></dd></div>
+                  <div><dt>PWM on D9</dt><dd data-out="pwm">150</dd></div>
+                  <div><dt>Since last packet</dt><dd data-out="since">0000 ms</dd></div>
+                  <div><dt>Heartbeat</dt><dd><span class="led" data-out="led"></span><span data-out="hb">every 200 ms</span></dd></div>
+                  <div><dt>Watchdog</dt><dd data-out="dog">armed</dd></div>
+                </dl>
+              </div>
+              <div class="bench-controls">
+                <div class="bench-field">
+                  <label for="bench-web">Web speed slider</label>
+                  <input id="bench-web" type="range" min="0" max="255" value="150" data-in="web">
+                </div>
+                <div class="bench-field">
+                  <label for="bench-knob">Knob on A0</label>
+                  <input id="bench-knob" type="range" min="0" max="1023" value="512" data-in="knob">
+                </div>
+                <div class="bench-buttons">
+                  <button class="bench-btn bench-cut" type="button" aria-pressed="false" data-in="cut">Cut Wi-Fi link</button>
+                  <button class="bench-btn" type="button" data-in="d2">Press the D2 button</button>
+                </div>
+              </div>
+              <p class="bench-log meta" role="status" data-out="log">Web override. Heartbeat every 200 ms.</p>
+            </div>
+            <noscript><p class="bench-nojs">The bench needs JavaScript. The demo video on the build page shows the same lockout on the real hardware.</p></noscript>
+            <figcaption class="fig-label mono">FIG. 03 Watchdog bench, simulated</figcaption>
+          </figure>
+        </article>
+
+        <div class="cards">
+          <!-- Pi Sentinel -->
+          <article class="card" aria-labelledby="sentinel-title">
+            <p class="eyebrow meta">Personal project, spring 2026</p>
+            <h3 class="card-title" id="sentinel-title">Pi Sentinel: single-axis vision tracker</h3>
+            <p>A Raspberry Pi 5 camera finds a colored object and turns an SG90 servo so the camera follows it. A proportional loop moves the servo 0.05° for every pixel the target sits off center, and holds still inside 20 pixels so it stops hunting.</p>
+            <p class="badge mono">0.05° per pixel, 20 px deadband</p>
+            <ul class="spec mono">
+              <li><span>Vision</span><span>OpenCV, HSV threshold, largest contour</span></li>
+              <li><span>Drive</span><span>Hardware PWM on GPIO 18</span></li>
+              <li><span>Capture</span><span>Picamera2 on its own thread</span></li>
+              <li><span>Runs</span><span>Headless, systemd service at boot</span></li>
+            </ul>
+            <p class="card-note">Changing light made the center jump. An HSV tuning tool, erode and dilate, and a minimum blob size steadied it.</p>
+            <ul class="actions meta">
+              <li><a class="btn" href="https://github.com/Norbu-Khangsampa/pi_sentinel" target="_blank" rel="noopener">Code<span class="sr-only"> (opens in a new tab)</span></a></li>
+            </ul>
+            <!-- TODO: add an 8-second tracking clip when it is filmed -->
+          </article>
+
+          <!-- PID speed control -->
+          <article class="card" aria-labelledby="pid-title">
+            <p class="eyebrow meta">MATLAB, fall 2025</p>
+            <h3 class="card-title" id="pid-title">PID speed control of a DC motor</h3>
+            <p>I modeled a DC motor's transfer function in MATLAB and retuned its PID speed loop to settle faster with less overshoot.</p>
+            <p class="badge mono">2% settling time 1.75 s to 0.95 s, 46% faster</p>
+            <ul class="spec mono">
+              <li><span>Kp</span><span>10 to 30</span></li>
+              <li><span>Ki</span><span>20 to 50</span></li>
+              <li><span>Kd</span><span>0.5 to 1.2</span></li>
+              <li><span>Overshoot</span><span>44.2% to 38.2%</span></li>
+              <li><span>Tools</span><span>MATLAB, Control System Toolbox</span></li>
+            </ul>
+            <!-- TODO: add the step-response plot (setpoint vs. speed) when it is exported -->
+          </article>
+
+          <!-- Hovercraft -->
+          <article class="card" aria-labelledby="hover-title">
+            <figure class="fig card-fig">
+              <div class="fig-frame fig-frame-3x2">
+                <img src="assets/hovercraft.jpg" alt="The finished hovercraft: balsa lift shroud and deck, a tall thrust shroud with propeller, servo, ESC and rudder mounts" width="1200" height="800" loading="lazy">
+              </div>
+              <figcaption class="fig-label mono">FIG. 04 Final craft, 605 g</figcaption>
+            </figure>
+            <p class="eyebrow meta">Team of six, Kent State, spring 2025</p>
+            <h3 class="card-title" id="hover-title">Hovercraft competition: propulsion lead</h3>
+            <p>A five-week team build of a remote-controlled hovercraft under an 800&nbsp;g limit and a parts budget. I led propulsion and chose a dual-fan layout, a shrouded lift fan and a thrust fan with servo rudders, over three other layouts.</p>
+            <p class="badge mono">2nd of 18 teams</p>
+            <ul class="spec mono">
+              <li><span>Weight</span><span>467 g planned, 605 g built, under 800 g</span></li>
+              <li><span>Why +138 g</span><span>Larger shrouds, mount blocks, more glue than planned</span></li>
+              <li><span>Budget</span><span>511.77 planned, 515.54 spent (one extra balsa sheet)</span></li>
+            </ul>
+            <p class="card-note">Next time: a stiffer rudder for turning, balanced forces so the craft doesn't spin, and a settled design before cutting material.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ============ SKILLS & COURSEWORK ============ -->
+    <!-- ============ RESEARCH ============ -->
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="frame">
+        <div class="split-main">
+          <header class="section-head">
+            <p class="eyebrow meta">Research, Kent State SURE fellowship, summer 2026</p>
+            <h2 class="section-title section-title-sm" id="research-title">Jitter-aware perceptual deadband adaptation for haptic teleoperation over wireless networks</h2>
+          </header>
+          <ul class="kv">
+            <li><span>Role</span><span>Undergraduate researcher, 8 weeks full-time, with a faculty advisor</span></li>
+            <li><span>Delivered</span><span>Research proposal, literature review, and an 8-week implementation roadmap with a two-laptop Linux NetEm test plan</span></li>
+          </ul>
+          <p class="lede">
+            In haptic teleoperation an operator feels forces from a remote robot, and that force data is streamed over a network. Perceptual deadband coding cuts the traffic by sending a new sample only when the change is big enough for a person to notice.
+          </p>
+          <p>
+            Over wireless links, jitter (uneven packet timing) is a separate problem from delay, and it is rarely treated as a design target in the encoder. I proposed a deadband threshold that adapts to jitter variance measured live with Welford's algorithm, so the sender backs off when the network gets unsteady.
+          </p>
+        </div>
+
+        <figure class="fig split-aside research-fig">
+          <div class="fig-frame fig-frame-plot">
+            <svg class="plot" viewBox="0 0 400 300" role="img" aria-labelledby="research-fig-title">
+              <title id="research-fig-title">Concept: when packet jitter spikes, the deadband threshold widens, then relaxes as the link steadies.</title>
+              <!-- top panel: jitter -->
+              <text class="plot-label" x="20" y="40">Packet jitter</text>
+              <path class="plot-axis" d="M20 120H380"/>
+              <path class="plot-line" d="M20 112 L60 110 L90 113 L120 109 L150 111 L170 104 L185 70 L200 58 L215 76 L230 98 L250 108 L280 110 L320 112 L380 111"/>
+              <!-- bottom panel: threshold -->
+              <text class="plot-label" x="20" y="170">Deadband threshold</text>
+              <path class="plot-axis" d="M20 260H380"/>
+              <path class="plot-base" d="M20 236H380"/>
+              <path class="plot-line plot-line-strong" d="M20 236 L175 236 C190 236 195 196 210 196 L240 196 C270 196 300 236 340 236 L380 236"/>
+              <path class="plot-guide" d="M200 58V260"/>
+              <text class="plot-tick" x="206" y="286">jitter spike</text>
+              <text class="plot-tick" x="20" y="286">time</text>
+            </svg>
+          </div>
+          <figcaption class="fig-label mono">FIG. 05 Concept sketch, not measured data</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ CAPABILITIES ============ -->
     <section class="section" id="skills" aria-labelledby="skills-title">
       <div class="frame">
-        <div class="body body-wide">
-          <header class="section-head">
-            <h2 class="section-title" id="skills-title">Skills &amp; coursework
-            </h2>
-          </header>
-          <div class="credits">
-            <div>
-              <h3 class="sub meta">Embedded</h3>
-              <ul class="plain">
-                <li>C on Arduino / AVR</li>
-                <li>Finite state machines</li>
-                <li>PWM motor drive</li>
-                <li>Serial protocols</li>
-              </ul>
-            </div>
-            <div>
-              <h3 class="sub meta">Software</h3>
-              <ul class="plain">
-                <li>Python</li>
-                <li>OpenCV</li>
-                <li>Flask</li>
-                <li>MQTT (Mosquitto)</li>
-                <li>Raspberry Pi / Linux</li>
-                <li>Git / GitHub <span class="note">(in progress)</span></li>
-              </ul>
-            </div>
-            <div>
-              <h3 class="sub meta">Hardware &amp; CAD</h3>
-              <ul class="plain">
-                <li>Autodesk Inventor 2025</li>
-                <li>Transistor switching, flyback protection</li>
-                <li>Breadboard prototyping</li>
-              </ul>
-            </div>
-            <div class="credits-courses">
-              <h3 class="sub meta">Coursework · through fall 2026</h3>
-              <p class="course">Calculus I–III · Differential Equations · Linear Algebra · Physics I–II · Statics · Dynamics · Strength of Materials · Signals &amp; Circuits · CAD</p>
-              <h3 class="sub meta">Coursework · spring 2027</h3>
-              <p class="course">PLCs · Control Systems · Electronic Devices</p>
-            </div>
+        <header class="section-head span-all">
+          <h2 class="section-title" id="skills-title">Capabilities</h2>
+        </header>
+        <div class="matrix">
+          <div>
+            <h3 class="sub meta">Firmware and controls</h3>
+            <ul class="plain">
+              <li>Embedded C on AVR and Arduino</li>
+              <li>Finite state machines</li>
+              <li>PID and proportional control</li>
+              <li>PWM motor drive</li>
+              <li>Watchdog timers, ADC, GPIO</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub meta">Hardware and circuits</h3>
+            <ul class="plain">
+              <li>Transistor drive stages</li>
+              <li>Flyback protection</li>
+              <li>Reading and drawing schematics</li>
+              <li>Multimeter debugging</li>
+              <li>Breadboard prototyping</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub meta">Linux and protocols</h3>
+            <ul class="plain">
+              <li>Python, Flask, OpenCV</li>
+              <li>Raspberry Pi, Linux, systemd, SSH</li>
+              <li>UART serial protocols</li>
+              <li>MQTT with Mosquitto</li>
+              <li>Git and GitHub</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="sub meta">CAD, math and fabrication</h3>
+            <ul class="plain">
+              <li>Autodesk Inventor 2025</li>
+              <li>MATLAB, Control System Toolbox</li>
+              <li>Lathe and mill to print tolerances</li>
+              <li>Stick, MIG and oxyacetylene welding</li>
+            </ul>
           </div>
         </div>
+        <ul class="kv coursework">
+          <li><span>Coursework</span><span>Calculus I–III, Differential Equations, Linear Algebra, Physics I–II, Statics, Dynamics, Strength of Materials, Signals and Circuits, Materials and Processes, CAD</span></li>
+          <li><span>Upcoming, spring 2027</span><span>PLCs, Control Systems, Electronic Devices</span></li>
+        </ul>
       </div>
     </section>
 
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about" aria-labelledby="about-title">
       <div class="frame">
-        <div class="body body-offset">
+        <div class="body">
           <header class="section-head">
-            <h2 class="section-title" id="about-title">About me
-            </h2>
+            <h2 class="section-title" id="about-title">About me</h2>
           </header>
           <p class="lede">
-            I'm a Mechatronics Engineering undergraduate at Kent State University, graduating in spring 2028. What I like most is controls and embedded motion control: making a motor do exactly what it was told, and making sure it stops when something goes wrong. I use IoT as the supervision layer on top, not the main event.
+            A camera that turns a servo to follow a target, a motor that stops itself when Wi-Fi drops, a research proposal about sending touch over shaky wireless links. They all come back to one question: what should a machine do when the signal arrives late, or not at all?
           </p>
           <p>
-            In summer 2026 I worked full-time in Kent State's Summer Undergraduate Research Experience on haptic teleoperation over wireless networks. I'm looking for internships and <span class="nowrap">co-ops</span> in commercial automation, embedded systems and controls.
+            I'm a Mechatronics Engineering undergraduate at Kent State University, graduating in May 2028. What I like most is controls and embedded motion control: making a motor do exactly what it was told, and making sure it stops when something goes wrong. I use IoT as the supervision layer on top, not the main event.
           </p>
         </div>
       </div>
@@ -405,21 +348,24 @@
     <!-- ============ CONTACT ============ -->
     <section class="section section-alt contact" id="contact" aria-labelledby="contact-title">
       <div class="frame">
-        <div class="body body-narrow">
+        <div class="body-narrow">
           <header class="section-head">
-            <h2 class="section-title" id="contact-title">Get in touch
-            </h2>
+            <h2 class="section-title" id="contact-title">Get in touch</h2>
           </header>
-          <p class="lede">Email is the fastest way to reach me. I'm looking for summer 2027 internships and <span class="nowrap">co-ops</span> in automation, embedded systems and controls, and I'm glad to talk about any of the projects above.</p>
+          <p class="lede">Email is the fastest way to reach me. I'm glad to talk about any of the projects above.</p>
+          <ul class="kv">
+            <li><span>Looking for</span><span>2027 internships and co-ops in automation, embedded systems and controls</span></li>
+            <li><span>Location</span><span>Kent, OH. Open to relocation, available year-round</span></li>
+          </ul>
           <p class="email-line">
             <a class="email-addr" href="mailto:norbukhangsampa11@gmail.com">norbukhangsampa11@gmail.com</a>
             <button class="copy-btn meta" type="button" data-copy="norbukhangsampa11@gmail.com" hidden>Copy</button>
             <span class="copy-status meta" role="status" aria-live="polite"></span>
           </p>
-          <!-- TODO: when assets/resume.pdf exists, make this a link: <a href="assets/resume.pdf">Résumé (PDF)</a> -->
           <ul class="actions meta">
             <li><a class="btn btn-primary" href="mailto:norbukhangsampa11@gmail.com">Email</a></li>
-            <li><a class="btn" href="https://www.linkedin.com/in/tenzin-gurung-b2abba362/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="btn" href="assets/resume.pdf">Resume (PDF)</a></li>
+            <li><a class="btn" href="https://www.linkedin.com/in/tenzin-norbu-gurung/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
             <li><a class="btn" href="https://github.com/Norbu-Khangsampa" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
         </div>
@@ -428,27 +374,12 @@
 
   </main>
 
-  <!-- Seigaiha wave band: one tile of overlapping scales, repeated by an SVG pattern -->
-  <svg class="wave-band" aria-hidden="true" focusable="false">
-    <defs>
-      <g id="scale">
-        <circle r="16" class="scale-line scale-fill"/>
-        <circle r="12" class="scale-line"/><circle r="8" class="scale-line"/><circle r="4" class="scale-line"/>
-      </g>
-      <pattern id="seigaiha" width="32" height="16" patternUnits="userSpaceOnUse" patternTransform="scale(1.4)">
-        <use href="#scale" x="0" y="-16"/><use href="#scale" x="32" y="-16"/><use href="#scale" x="-16" y="-8"/><use href="#scale" x="16" y="-8"/><use href="#scale" x="48" y="-8"/><use href="#scale" x="0" y="0"/><use href="#scale" x="32" y="0"/><use href="#scale" x="-16" y="8"/><use href="#scale" x="16" y="8"/><use href="#scale" x="48" y="8"/><use href="#scale" x="0" y="16"/><use href="#scale" x="32" y="16"/><use href="#scale" x="-16" y="24"/><use href="#scale" x="16" y="24"/><use href="#scale" x="48" y="24"/><use href="#scale" x="0" y="32"/><use href="#scale" x="32" y="32"/>
-      </pattern>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#seigaiha)"/>
-  </svg>
-
   <footer class="site-footer meta">
     <span>© 2026 Tenzin Norbu Gurung</span>
-    <span>Last pressed · November 2026</span>
     <a href="#top">Back to top ↑</a>
   </footer>
 
   <script src="js/main.js" defer></script>
-  <script type="module" src="js/motor.js"></script>
+  <script src="js/bench.js" defer></script>
 </body>
 </html>
