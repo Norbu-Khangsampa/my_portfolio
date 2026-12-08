@@ -18,28 +18,45 @@ check "CDN import not pinned to an exact version (DESIGN.md > Motion)" \
   '(jsdelivr\.net/npm|unpkg\.com|esm\.sh)/[^"'"'"']+@[0-9]+(/|"|'"'"')' index.html projects/*.html js/*.js
 check "press scale deeper than 0.98 (DESIGN.md > Motion)" \
   ':active.*scale[(:][[:space:]]*0\.(9[0-7]|[0-8])' css/*.css
-check "uppercase labels (DESIGN.md > Typography)" \
-  'text-transform:[[:space:]]*uppercase' css/*.css
-check "shadow (DESIGN.md > Surfaces & shape)" \
-  '(box-shadow|text-shadow):[[:space:]]*[^n[:space:]]|drop-shadow\(' css/*.css
+# Uppercase comes from text-transform only on .eyebrow; everything else is typed
+if awk '/^[^[:space:]].*\{/ { sel = $0 } /text-transform:[[:space:]]*uppercase/ && sel != ".eyebrow {" { print FILENAME ":" FNR ": " $0; bad = 1 } END { exit !bad }' css/style.css; then
+  echo "FAIL: uppercase transform outside .eyebrow (DESIGN.md > Typography)"; fail=1
+fi
+# Shadows only through a token (the availability dot's halo); never text or drop shadows
+if grep -nE 'box-shadow:' css/style.css | grep -v 'var(--'; then
+  echo "FAIL: shadow not drawn from a token (DESIGN.md > Surfaces & shape)"; fail=1
+fi
+check "text or drop shadow (DESIGN.md > Surfaces & shape)" \
+  'text-shadow:[[:space:]]*[^n[:space:]]|drop-shadow\(' css/style.css
 # Corners are 2px to 4px. Radii are written in px; 50% is allowed for
-# literally round things (an LED, a knob).
-check "corner radius above 4px, or not in px (DESIGN.md > Surfaces & shape)" \
-  '(border-radius|--radius[a-z-]*):([^;]*[^0-9.])?(([5-9]|[1-9][0-9]+)(\.[0-9]+)?px|[0-9.]+r?em|([1-46-9][0-9]*|5[1-9]?|[1-9][0-9]{2,})(\.[0-9]+)?%)' css/*.css
+# literally round things (an LED, a knob); the one pill radius is a token.
+if grep -nE '(border-radius|--radius[a-z-]*):([^;]*[^0-9.])?(([5-9]|[1-9][0-9]+)(\.[0-9]+)?px|[0-9.]+r?em|([1-46-9][0-9]*|5[1-9]?|[1-9][0-9]{2,})(\.[0-9]+)?%)' css/*.css \
+    | grep -v -- '--radius-pill: 999px;'; then
+  echo "FAIL: corner radius above 4px, or not in px (DESIGN.md > Surfaces & shape)"; fail=1
+fi
 check "middle dot separator (DESIGN.md > Typography)" \
   '·|&middot;|&#183;|&#[xX][bB]7;|\\0*[bB]7' index.html projects/*.html css/*.css js/*.js
-check "theme toggle or dark mode (DESIGN.md > Decisions)" \
+check "theme toggle or a second theme (DESIGN.md > Decisions)" \
   'data-theme|prefers-color-scheme|theme-toggle|light dark' index.html projects/*.html css/*.css js/*.js
 
-# Colour: only the eleven palette hexes, written once in css/tokens.css
-palette='f3f5f8|e7ecf1|cfd7e0|0e1116|4e5866|0a0d10|1c232b|e6edf3|8b98a8|ff4d1c|10d68e'
-if grep -noE '#[0-9a-fA-F]{3}([0-9a-fA-F]{3}([0-9a-fA-F]{2})?)?\b' index.html projects/*.html css/*.css assets/*.svg \
-    | grep -viE ":#($palette)\$"; then
+# Colour: only the fourteen palette hexes, written once in css/tokens.css
+# (the favicon, a standalone file, repeats three of them). Comment lines in
+# tokens.css may name a hex they discuss.
+palette='111110|151412|1a1917|201e1b|23211e|161513|0b0b0a|efece6|a6a095|8f897f|d47a4a|e59265|7fa68a|c9b38c'
+if { grep -nE '^[[:space:]]*--' css/tokens.css; cat assets/*.svg | grep -n 'fill\|stroke'; } \
+    | grep -oE '#[0-9a-fA-F]{3}([0-9a-fA-F]{3}([0-9a-fA-F]{2})?)?\b' | grep -viE "^#($palette)\$"; then
   echo "FAIL: colour outside the palette (DESIGN.md > Colour)"
   fail=1
 fi
-check "rgb, hsl, color-mix or gradient (DESIGN.md > Colour)" \
-  '(rgba?|hsla?|color-mix|(linear|radial|conic)-gradient)\(' index.html projects/*.html css/*.css js/*.js
+check "hex colour outside css/tokens.css (DESIGN.md > Colour)" \
+  '#[0-9a-fA-F]{6}\b' index.html projects/*.html css/style.css js/*.js
+# Translucent light, tints, washes and grain are tokens in css/tokens.css,
+# built only from palette colours; nothing else mixes or fades a colour
+check "rgb, hsl, color-mix or gradient outside css/tokens.css (DESIGN.md > Colour)" \
+  '(rgba?|hsla?|color-mix|(linear|radial|conic)-gradient)\(' index.html projects/*.html css/style.css js/*.js
+if grep -oE 'rgba\([^)]*\)' css/tokens.css | grep -vE '^rgba\((239, 236, 230|17, 17, 16|212, 122, 74|127, 166, 138), (0|0\.[0-9]+)\)$'; then
+  echo "FAIL: rgba in css/tokens.css not built from a palette colour (DESIGN.md > Colour)"; fail=1
+fi
 check "border not 1px solid (DESIGN.md > Colour, --hairline)" \
   'border(-(top|right|bottom|left))?(-style)?:[^;]*(dashed|dotted|double|groove|ridge|inset|outset)|border(-(top|right|bottom|left))?(-width)?:[[:space:]]*([0-9]*\.[0-9]+|[02-9][0-9]*|1[0-9]+)(px|rem|em)' css/*.css
 

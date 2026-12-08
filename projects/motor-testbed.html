@@ -23,18 +23,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600;700&family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
   <a class="skip meta" href="#main">Skip to content</a>
-
-  <div class="frame grid-lines" aria-hidden="true">
-    <span></span><span></span><span></span><span></span><span></span><span></span>
-    <span></span><span></span><span></span><span></span><span></span><span></span>
-  </div>
 
   <header class="site-header">
     <nav class="site-nav meta" aria-label="Sections">
@@ -53,7 +48,7 @@
       <div class="frame hero-frame">
         <div class="hero-body">
           <p class="eyebrow meta">Personal project, fall 2026, built solo</p>
-          <h1 class="page-title" id="page-title">Motor control testbed</h1>
+          <h1 class="page-title" id="page-title">Motor control <em>testbed</em></h1>
           <p class="hero-pitch">A DC motor I can start, stop and speed-control from a physical button and knob, or from my phone or laptop. An Arduino runs the motor, a Raspberry Pi 5 is the gateway, and a watchdog on the Arduino shuts the motor off if the link to the Pi is lost.</p>
           <ul class="actions meta">
             <li><a class="btn btn-primary" href="https://github.com/Norbu-Khangsampa/arduno_project1" target="_blank" rel="noopener">Code on GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
@@ -76,6 +71,7 @@
     <section class="section" id="demo" aria-labelledby="demo-title">
       <div class="frame">
         <header class="section-head span-all">
+          <p class="section-index" aria-hidden="true">01 // OVERVIEW</p>
           <h2 class="section-title section-title-sm" id="demo-title">What it does</h2>
         </header>
         <figure class="fig span-wide">
@@ -92,7 +88,7 @@
           <figcaption class="fig-bar"><span><b>FIG. 02</b><span aria-hidden="true"> // </span>Three layers, 200 ms heartbeat</span><span class="fig-tag">DIAGRAM</span></figcaption>
           <div class="fig-frame fig-frame-plot">
             <div class="plot-scroll">
-              <svg class="plot plot-wide" viewBox="0 52 960 360" role="img" aria-labelledby="arch-title">
+              <svg class="plot plot-wide plot-flow" viewBox="0 52 960 360" role="img" aria-labelledby="arch-title">
               <title id="arch-title">Three layers. The dashboard page in the browser polls the Flask app on the Raspberry Pi 5 every 200 ms; each poll publishes a heartbeat packet on motor/cmd through Mosquitto to the serial bridge, which writes it to the Arduino Uno over USB serial at 9600 baud. The Uno firmware runs the MANUAL_OFF, MANUAL_ON, WEB_OVERRIDE and FAULT_LOCKOUT state machine, reads the button on D2 and the knob on A0, and drives the motor through D9 and the S8050. Its watchdog, armed in WEB_OVERRIDE only, sets PWM to 0 and locks out if no packet arrives for more than 2000 ms.</title>
               <defs><marker id="arrow-a" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="plot-arrowhead" d="M0 0L8 4L0 8z"/></marker></defs>
               <rect class="plot-layer" x="16" y="60" width="164" height="352" rx="2"/>
@@ -133,6 +129,7 @@
       <div class="frame">
         <div class="split-main">
           <header class="section-head">
+            <p class="section-index" aria-hidden="true">02 // SAFETY</p>
             <h2 class="section-title section-title-sm" id="watchdog-title">The comm-loss watchdog</h2>
           </header>
           <p>The dashboard page sends a heartbeat through the Pi to the Arduino every 200&nbsp;ms. While the web slider is in control, if no packet arrives for more than 2000&nbsp;ms (the tab is closed, or the dashboard or bridge stops), the firmware stops the motor and locks into a fault state that only the physical button clears. An earlier direct-serial version stops the motor on the same timeout without the lockout.</p>
@@ -306,6 +303,7 @@
       <div class="frame">
         <div class="span-wide">
           <header class="section-head">
+            <p class="section-index" aria-hidden="true">03 // FIRMWARE</p>
             <h2 class="section-title section-title-sm" id="fsm-section-title">State machine</h2>
           </header>
           <p>Firmware in C with switch/case over four states. Any complete packet from the Pi counts as a heartbeat; the timeout is only checked in <code>WEB_OVERRIDE</code>.</p>
@@ -348,6 +346,7 @@
       <div class="frame">
         <div class="span-wide">
           <header class="section-head">
+            <p class="section-index" aria-hidden="true">04 // FAILURE MODES</p>
             <h2 class="section-title section-title-sm" id="failures-title">What happens when something fails</h2>
           </header>
           <div class="table-wrap">
@@ -387,6 +386,7 @@
     <section class="section" id="hardware" aria-labelledby="hardware-title">
       <div class="frame">
         <header class="section-head span-all">
+          <p class="section-index" aria-hidden="true">05 // HARDWARE</p>
           <h2 class="section-title section-title-sm" id="hardware-title">Hardware</h2>
         </header>
         <figure class="fig span-wide">
@@ -515,6 +515,7 @@
       <div class="frame">
         <div class="span-wide">
           <header class="section-head">
+            <p class="section-index" aria-hidden="true">06 // DEBUGGING</p>
             <h2 class="section-title section-title-sm" id="problems-title">Problems I solved</h2>
           </header>
           <div class="problems">
