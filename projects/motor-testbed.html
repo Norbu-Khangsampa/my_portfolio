@@ -76,12 +76,12 @@
         </header>
         <figure class="fig span-wide">
           <div class="fig-frame">
-            <video controls preload="none" playsinline poster="../assets/motor-setup.jpg" width="1280" height="720">
-              <source src="../assets/motor-demo.mp4" type="video/mp4">
+            <video controls preload="none" playsinline muted poster="../assets/demo-30s-poster.jpg" width="1280" height="720">
+              <source src="../assets/demo-30s.mp4" type="video/mp4">
             </video>
           </div>
-          <figcaption class="fig-label mono">FIG. 01 Demo, 1:34, sound on</figcaption>
-          <p class="fig-caption">Button and knob control, web control over MQTT, then a simulated Wi-Fi drop: the Uno stops the motor after 2 seconds and stays locked out until the breadboard button is pressed.</p>
+          <figcaption class="fig-label mono">FIG. 01 Demo, 30 s, captioned</figcaption>
+          <p class="fig-caption">Button and knob control, web control over MQTT, then a simulated Wi-Fi drop: the Uno stops the motor after 2 seconds and stays locked out until the breadboard button is pressed. <a href="../assets/motor-demo.mp4">Full 1:34 demo with narration (MP4)</a></p>
         </figure>
 
         <figure class="fig span-all fig-gap">
@@ -389,6 +389,24 @@
           <h2 class="section-title section-title-sm" id="hardware-title">Hardware</h2>
         </header>
         <figure class="fig span-wide">
+          <div class="fig-frame callout-frame">
+            <img src="../assets/motor-setup.jpg" alt="The testbed from above: Arduino Uno at the top, breadboard below it with the potentiometer and the S8050 drive stage, the DC motor on the left, and the Raspberry Pi 5 on the right, joined to the Uno by a USB cable." width="1600" height="900" loading="lazy">
+            <!-- Marker positions are percentages of the 1600 x 900 photo -->
+            <ol class="callouts" aria-hidden="true">
+              <li style="--x: 37.4%; --y: 65.8%"><span>01</span></li>
+              <li class="is-below" style="--x: 32.1%; --y: 69.2%"><span>02</span></li>
+              <!-- TODO: add the 1N4007 flyback diode as 03 (and renumber the Pi to 04) once its spot on the board is confirmed; it is hidden under the wires in this photo -->
+              <li style="--x: 90%; --y: 36.7%"><span>03</span></li>
+            </ol>
+          </div>
+          <figcaption class="fig-label mono">FIG. 05 Bench, top down</figcaption>
+          <ul class="spec mono callout-key">
+            <li><span>01</span><span>Potentiometer R2, 10k, wiper on A0</span></li>
+            <li><span>02</span><span>S8050 stage: R1 330 Ω from D9 into the base of Q1</span></li>
+            <li><span>03</span><span>Raspberry Pi 5 gateway, USB serial to the Uno</span></li>
+          </ul>
+        </figure>
+        <figure class="fig span-wide fig-gap">
           <div class="fig-frame fig-frame-plot">
             <div class="plot-scroll">
               <svg class="plot plot-wide" viewBox="0 0 750 455" role="img" aria-labelledby="sch-title">
@@ -475,7 +493,7 @@
               </svg>
             </div>
           </div>
-          <figcaption class="fig-label mono">FIG. 05 Wiring schematic, Rev A</figcaption>
+          <figcaption class="fig-label mono">FIG. 06 Wiring schematic, Rev A</figcaption>
         </figure>
         <div class="span-wide fig-gap">
           <ul class="spec mono">

@@ -241,6 +241,48 @@ a.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: v
 .fig-frame-plot { aspect-ratio: auto; padding: 3rem 1.25rem 1.25rem; }
 .fig-gap { margin-top: 3.5rem; }
 
+/* Numbered callouts on a photo: a dot on the part, a 1px leader, a label */
+.callout-frame { position: relative; }
+.callouts { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.callouts li { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+.callouts li::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;   /* a round marker on a round point */
+  background: var(--canvas);
+  border: 1px solid var(--ink);
+}
+.callouts li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -30px;
+  width: 1px;
+  height: 24px;
+  background: var(--canvas);
+}
+.callouts span {
+  position: absolute;
+  left: 0;
+  top: -30px;
+  transform: translate(-50%, -100%);
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-data);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--canvas);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+}
+.callouts .is-below::after { top: 6px; }
+.callouts .is-below span { top: 30px; transform: translate(-50%, 0); }
+.callout-key { margin-top: 1rem; }
+
 .fig-label {
   position: absolute;
   top: 0;

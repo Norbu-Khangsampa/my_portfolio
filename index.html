@@ -72,13 +72,14 @@
 
         <figure class="fig hero-fig">
           <div class="fig-frame">
-            <!-- Silent 8-second loop from the demo: Wi-Fi drop, 2-second timer, lockout.
+            <!-- Silent 7-second loop from the demo: the D2 button and the knob on the bench.
                  main.js starts it unless reduced motion is on; the button pauses it. -->
-            <video class="hero-video" muted loop playsinline preload="metadata" poster="assets/motor-setup.jpg" width="960" height="540" aria-describedby="hero-fig-caption">
+            <video class="hero-video" muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" width="960" height="540" aria-describedby="hero-fig-caption">
+              <source src="assets/hero-loop.webm" type="video/webm">
               <source src="assets/hero-loop.mp4" type="video/mp4">
             </video>
           </div>
-          <figcaption class="fig-label mono" id="hero-fig-caption">FIG. 01 Motor testbed, 2002 ms cut-off</figcaption>
+          <figcaption class="fig-label mono" id="hero-fig-caption">FIG. 01 Motor testbed, button and knob control</figcaption>
           <button class="fig-toggle meta" type="button" hidden>Pause</button>
         </figure>
       </div>
