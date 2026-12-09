@@ -30,9 +30,9 @@
 
 <section class="hero" id="top">
  <h1 class="wide name">Tenzin Norbu<br>Gurung</h1>
- <svg class="rig" id="rig" viewBox="0 0 900 640" role="img" aria-label="Motor testbed: Arduino Uno, breadboard, Raspberry Pi 5 and DC motor"></svg>
- <div class="callout"><p class="small">The reset button: once the watchdog trips, the motor stays off until someone presses it.</p>
-  <svg width="340" height="64" viewBox="0 0 340 64" aria-hidden="true" focusable="false"><path d="M204 30 L346 30" stroke="var(--orange)" stroke-width="2" fill="none"/></svg></div>
+ <div class="rig"><picture><source srcset="assets/photos/testbed-hero.webp" type="image/webp"><img class="rig-img" src="assets/photos/testbed-hero.png" width="1142" height="847" alt="The motor testbed from above: Arduino Uno, breadboard with the knob and the reset button, and a small DC motor, with the blue USB cable running off toward the Raspberry Pi." fetchpriority="high"></picture>
+  <div class="callout" style="--bx:57.1%;--by:66.8%"><p class="small">The reset button: once the watchdog trips, the motor stays off until someone presses it.</p></div>
+ </div>
  <div class="lede">
   <h2>I build motor-control systems that stop safely when the network fails.</h2>
   <p class="b">Firmware runs the motor, a Raspberry Pi supervises it, and a watchdog cuts power if the link goes silent for two seconds.</p>
@@ -44,8 +44,8 @@
 <div class="sechead" id="projects"><h2 class="wide">Projects</h2></div>
 
 <!-- 01 MOTOR WATCHDOG -->
-<section class="spread" id="watchdog" aria-labelledby="watchdog-title">
- <a class="obj" href="projects/motor-testbed.html" aria-label="Read the motor watchdog build log"><svg class="cut" id="rig2" viewBox="0 0 900 640" aria-hidden="true" focusable="false"></svg></a>
+<section class="spread r" id="watchdog" aria-labelledby="watchdog-title">
+ <a class="obj" href="projects/motor-testbed.html" aria-label="Read the motor watchdog build log"><picture><source srcset="assets/photos/testbed-close.webp" type="image/webp"><img class="cut" src="assets/photos/testbed-close.png" width="845" height="593" alt="" loading="lazy" decoding="async"></picture></a>
  <div class="info">
   <span class="tape">Personal build, fall 2026</span>
   <h3 class="wide" id="watchdog-title">Motor control watchdog</h3>
@@ -66,8 +66,8 @@
 </section>
 
 <!-- 02 HOVERCRAFT -->
-<section class="spread r" id="hovercraft" aria-labelledby="hovercraft-title">
- <div class="obj"><svg class="cut" id="hc" viewBox="0 0 900 640" role="img" aria-label="Competition hovercraft with ducted propeller"></svg></div>
+<section class="spread" id="hovercraft" aria-labelledby="hovercraft-title">
+ <div class="obj"><picture><source srcset="assets/photos/hovercraft.webp" type="image/webp"><img class="cut" src="assets/photos/hovercraft.png" width="1073" height="735" alt="The team's hovercraft: a balsa hull painted with red spots, the ESC and servo on a deck plank, and the propeller inside a round duct at the back." loading="lazy" decoding="async"></picture></div>
  <div class="info">
   <span class="tape">Team of six, spring 2025</span>
   <h3 class="wide" id="hovercraft-title">Hovercraft competition</h3>
@@ -84,7 +84,7 @@
 </section>
 
 <!-- 03 PI SENTINEL -->
-<section class="spread" id="sentinel-project" aria-labelledby="sentinel-title">
+<section class="spread r" id="sentinel-project" aria-labelledby="sentinel-title">
  <a class="obj" href="https://github.com/Norbu-Khangsampa/pi_sentinel" aria-label="Pi Sentinel source on GitHub"><svg class="cut" id="sentinel" viewBox="0 0 900 640" aria-hidden="true" focusable="false"></svg></a>
  <div class="info">
   <span class="tape">Personal build, spring 2026</span>
@@ -103,7 +103,7 @@
 </section>
 
 <!-- 04 PID -->
-<section class="spread r" id="pid-project" aria-labelledby="pid-title">
+<section class="spread" id="pid-project" aria-labelledby="pid-title">
  <div class="obj"><figure class="plotfig"><svg class="plot" id="pid" viewBox="0 0 760 520" role="img" aria-label="Simulated step response to a 1 rad/s setpoint. Baseline gains peak at 44.2% overshoot and settle within 2% at 1.72 s; retuned gains peak at 38.2% and settle at 0.93 s."></svg><figcaption class="small soft">Simulated step response. Solid: retuned gains. Dashed: baseline gains.</figcaption></figure></div>
  <div class="info">
   <span class="tape">MATLAB, fall 2025</span>

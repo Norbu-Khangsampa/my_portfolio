@@ -27,12 +27,14 @@ a{color:inherit;text-decoration:none}
 .menu{display:none;font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:var(--s2) 0}
 
 /* HERO */
-.hero{position:relative;min-height:880px;overflow:hidden}
+.hero{position:relative;min-height:clamp(880px,61vw,1000px);overflow:hidden}
 .name{font-size:var(--t-name);padding:var(--s6) var(--s7) 0;position:relative;z-index:1}
-.rig{position:absolute;right:-120px;top:208px;width:900px;z-index:2;filter:drop-shadow(0 24px 20px rgba(20,30,25,.28))}
-.callout{position:absolute;z-index:3;left:548px;top:604px;width:340px;height:64px}
-.callout p{position:absolute;left:0;top:0;width:196px;text-align:right}
-.callout svg{position:absolute;left:0;top:0}
+.rig{position:absolute;right:max(-17vw,-240px);top:min(12.8vw,184px);width:min(52.8vw,800px);z-index:2}
+.rig-img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 20px rgba(20,30,25,.28))}
+/* callout: a marker on the photo's reset button and a leader down to the note; --bx and --by are the button's position in the photo */
+.callout{position:absolute;z-index:3;left:var(--bx);top:calc(var(--by) + 12px);bottom:-72px;width:2px;background:var(--orange)}
+.callout::before{content:"";position:absolute;left:-11px;top:-36px;width:24px;height:24px;border:2px solid var(--orange);border-radius:var(--radius)}
+.callout p{position:absolute;right:var(--s4);bottom:-4px;width:256px;text-align:right}
 .lede{position:absolute;left:var(--s7);bottom:var(--s8);width:480px;z-index:3}
 .lede h2{font-size:var(--t-lede);line-height:var(--lh-lede);font-weight:600}
 .lede p.b{margin-top:var(--s3)}
@@ -51,9 +53,12 @@ a{color:inherit;text-decoration:none}
 .spread{overflow:hidden;position:relative;display:grid;grid-template-columns:1.25fr 1fr;padding:var(--s7) 0 var(--s9);border-bottom:1px solid var(--rule)}
 .spread.r{grid-template-columns:1fr 1.25fr}
 .obj{position:relative;min-height:608px;display:block}
-.obj svg.cut{position:absolute;width:118%;left:-14%;top:var(--s2);filter:drop-shadow(0 24px 20px rgba(20,30,25,.25));transition:filter .12s}
-a.obj:hover svg.cut{filter:drop-shadow(0 28px 24px rgba(20,30,25,.34))}
-.spread.r .obj{order:2}.spread.r .obj svg.cut{left:auto;right:-4%;width:108%}
+.obj .cut{position:absolute;width:118%;height:auto;left:-14%;top:var(--s2);filter:drop-shadow(0 24px 20px rgba(20,30,25,.25));transition:filter .12s}
+a.obj:hover .cut{filter:drop-shadow(0 28px 24px rgba(20,30,25,.34))}
+.spread.r .obj{order:2}.spread.r .obj .cut{left:auto;right:-4%;width:108%}
+/* photo cutouts are cropped tight, so they take the column width and lean toward the page edge */
+.obj img.cut{width:100%;left:-8%;top:var(--s5)}
+.spread.r .obj img.cut{left:auto;right:-8%;width:100%}
 .obj .plotfig{position:absolute;left:var(--s7);right:var(--s7);top:var(--s6)}
 .spread.r .obj .plotfig{left:0;right:var(--s7)}
 .obj svg.plot{display:block;width:100%;height:auto}
@@ -126,7 +131,7 @@ a.obj:hover svg.cut{filter:drop-shadow(0 28px 24px rgba(20,30,25,.34))}
 @media(max-width:1000px){
  .spread,.spread.r{grid-template-columns:minmax(0,1fr);padding:var(--s4) 0 var(--s8)}
  .obj{min-height:0;overflow:hidden}
- .spread .obj svg.cut,.spread.r .obj svg.cut{position:relative;display:block;width:100%;max-width:760px;left:0;right:auto;top:0;margin:var(--s4) auto}
+ .spread .obj .cut,.spread.r .obj .cut{position:relative;display:block;width:100%;max-width:760px;left:0;right:auto;top:0;margin:var(--s4) auto}
  .obj .plotfig,.spread.r .obj .plotfig{position:relative;left:auto;right:auto;top:0;margin:var(--s4) var(--s7)}
  .spread.r .obj{order:0}
  .info,.spread.r .info{padding:var(--s4) var(--s7) 0}
@@ -145,7 +150,7 @@ a.obj:hover svg.cut{filter:drop-shadow(0 28px 24px rgba(20,30,25,.34))}
  .callout{display:none}
  .sechead{padding:var(--s9) var(--s5) var(--s4)}
  .spread,.spread.r{grid-template-columns:minmax(0,1fr);padding:var(--s2) 0 var(--s8)}
- .obj{min-height:0;overflow:hidden}.spread .obj svg.cut,.spread.r .obj svg.cut{position:relative;display:block;width:130%;left:-12%;right:auto;top:0;margin:var(--s4) 0}
+ .obj{min-height:0;overflow:hidden}.spread .obj .cut,.spread.r .obj .cut{position:relative;display:block;width:120%;left:-10%;right:auto;top:0;margin:var(--s4) 0}
  .obj .plotfig,.spread.r .obj .plotfig{position:relative;left:auto;right:auto;top:0;margin:var(--s4) var(--s5)}
  .led{grid-template-columns:1fr}.led .row{grid-column:1;flex-wrap:wrap}.led .note{margin-left:0}
  .spread.r .obj{order:0}
