@@ -1,403 +1,169 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tenzin Norbu Gurung — Mechatronics Engineering</title>
-  <meta name="description" content="Tenzin Norbu Gurung, Mechatronics Engineering at Kent State. Embedded motion control: firmware at the motor, a gateway above it, and a watchdog that stops the motor when the link drops.">
-  <meta name="color-scheme" content="light">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Tenzin Norbu Gurung // Embedded Motion Control">
-  <meta property="og:description" content="Firmware at the motor, a gateway above it, and a watchdog that stops the motor when the link drops. 2002 ms cut-off in 19 of 20 trials.">
-  <meta property="og:url" content="https://norbu-khangsampa.github.io/">
-  <meta property="og:image" content="https://norbu-khangsampa.github.io/assets/og.png?v=3">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Tenzin Norbu Gurung, embedded motion control, on a warm obsidian card with a burnished-copper rail. Beside it, a top-down photo of the motor testbed: Arduino Uno, breadboard, DC motor and Raspberry Pi 5. 2002 ms cut-off in 19 of 20 trials.">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Tenzin Norbu Gurung // Embedded Motion Control">
-  <meta name="twitter:description" content="Firmware at the motor, a gateway above it, and a watchdog that stops the motor when the link drops. 2002 ms cut-off in 19 of 20 trials.">
-  <meta name="twitter:image:alt" content="Tenzin Norbu Gurung, embedded motion control, on a warm obsidian card with a burnished-copper rail. Beside it, a top-down photo of the motor testbed: Arduino Uno, breadboard, DC motor and Raspberry Pi 5. 2002 ms cut-off in 19 of 20 trials.">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tenzin Norbu Gurung, Mechatronics Engineering</title>
+<meta name="description" content="I build motor-control systems that stop safely when the network fails. Mechatronics Engineering at Kent State, class of 2028, looking for summer and fall 2027 internships and co-ops.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tenzin Norbu Gurung, Mechatronics Engineering">
+<meta property="og:description" content="I build motor-control systems that stop safely when the network fails.">
+<meta property="og:url" content="https://norbu-khangsampa.github.io/">
+<meta property="og:image" content="https://norbu-khangsampa.github.io/assets/og.png?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tenzin Norbu Gurung in large green capitals on light concrete, beside a drawing of the motor testbed.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/archivo-wdth-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip meta" href="#main">Skip to content</a>
 
+<a class="skip small" href="#main">Skip to content</a>
+<header class="top"><a class="small" href="#top">Tenzin Norbu Gurung</a>
+<nav class="small" id="site-nav" aria-label="Sections"><a class="link" href="#projects">Projects</a><a class="link" href="#research">Research</a><a class="link" href="#about">About</a><a class="link" href="#contact">Contact</a><a class="link" href="assets/resume.pdf">Resume (PDF)</a></nav><button class="menu small" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button></header>
 
-  <header class="site-header">
-    <nav class="site-nav meta" aria-label="Sections">
-      <a href="#projects">Projects</a>
-      <a href="#research">Research</a>
-      <a class="nav-extra" href="#skills">Skills</a>
-      <a class="nav-extra" href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a href="assets/resume.pdf">Resume</a>
-    </nav>
-  </header>
+<main id="main">
 
-  <main id="main">
+<section class="hero" id="top">
+ <h1 class="wide name">Tenzin Norbu<br>Gurung</h1>
+ <svg class="rig" id="rig" viewBox="0 0 900 640" role="img" aria-label="Motor testbed: Arduino Uno, breadboard, Raspberry Pi 5 and DC motor"></svg>
+ <div class="callout"><p class="small">The reset button: once the watchdog trips, the motor stays off until someone presses it.</p>
+  <svg width="340" height="64" viewBox="0 0 340 64" aria-hidden="true" focusable="false"><path d="M204 30 L346 30" stroke="var(--orange)" stroke-width="2" fill="none"/></svg></div>
+ <div class="lede">
+  <h2>I build motor-control systems that stop safely when the network fails.</h2>
+  <p class="b">Firmware runs the motor, a Raspberry Pi supervises it, and a watchdog cuts power if the link goes silent for two seconds.</p>
+  <p class="m small soft">Mechatronics Engineering at Kent State, class of 2028. Looking for summer and fall 2027 internships and co-ops. Based in Kent, OH, and open to relocation.</p>
+  <div class="acts"><a class="btn" href="assets/resume.pdf">Download resume</a><a class="link" href="mailto:norbukhangsampa11@gmail.com">Email me</a></div>
+ </div>
+</section>
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="top" aria-labelledby="hero-name">
-      <div class="frame hero-frame">
+<div class="sechead" id="projects"><h2 class="wide">Projects</h2></div>
 
-        <div class="hero-body">
-          <p class="eyebrow meta">Mechatronics, Kent State, class of 2028</p>
+<!-- 01 MOTOR WATCHDOG -->
+<section class="spread" id="watchdog" aria-labelledby="watchdog-title">
+ <a class="obj" href="projects/motor-testbed.html" aria-label="Read the motor watchdog build log"><svg class="cut" id="rig2" viewBox="0 0 900 640" aria-hidden="true" focusable="false"></svg></a>
+ <div class="info">
+  <span class="tape">Personal build, fall 2026</span>
+  <h3 class="wide" id="watchdog-title">Motor control watchdog</h3>
+  <div class="metric"><span class="hl">2002 ms</span></div>
+  <p class="cap soft">From link loss to motor stop in 19 of 20 trials; the other stopped at 2003 ms. All 20 stayed locked until reset.</p>
+  <p class="d">If the network drops, the motor stops by itself and stays stopped until a person resets it. The safety decision lives on the Arduino, so a crashed Pi or a closed browser tab can't leave the motor running.</p>
+  <div class="plate"><i></i><div class="ph">Watchdog unit</div>
+   <dl><div><dt>Controller</dt><dd>Arduino Uno, written in C</dd></div>
+   <div><dt>Supervisor</dt><dd>Raspberry Pi 5 web dashboard</dd></div>
+   <div><dt>Safety rule</dt><dd>Stop after 2 s with no heartbeat</dd></div>
+   <div><dt>Reset</dt><dd>Physical button only</dd></div>
+   <div><dt>Tested</dt><dd>20 link-cut trials, logged to CSV</dd></div></dl></div>
+  <div class="led" id="ledbox"><canvas id="led" width="232" height="48" aria-hidden="true"></canvas>
+   <p class="st" id="ledst" aria-live="polite">Link OK, heartbeat every 200 ms.</p>
+   <div class="row"><button type="button" id="cut">Cut the link</button><button type="button" id="rst">Press reset</button><span class="small note">Simulated with the firmware's timing rule</span></div></div>
+  <div class="plinks"><a class="link" href="projects/motor-testbed.html">Read the build log</a><a class="link" href="https://github.com/Norbu-Khangsampa/arduno_project1">Source on GitHub</a></div>
+ </div>
+</section>
 
-          <h1 class="hero-name" id="hero-name">
-            <span class="line">Tenzin Norbu</span>
-            <span class="line"><em>Gurung</em></span>
-          </h1>
+<!-- 02 HOVERCRAFT -->
+<section class="spread r" id="hovercraft" aria-labelledby="hovercraft-title">
+ <div class="obj"><svg class="cut" id="hc" viewBox="0 0 900 640" role="img" aria-label="Competition hovercraft with ducted propeller"></svg></div>
+ <div class="info">
+  <span class="tape">Team of six, spring 2025</span>
+  <h3 class="wide" id="hovercraft-title">Hovercraft competition</h3>
+  <div class="metric"><span class="hl">2nd of 18</span></div>
+  <p class="cap soft">I led propulsion. The finished craft weighed 605 g against an 800 g limit.</p>
+  <p class="d">A light, steerable craft that placed second of eighteen teams while staying under its weight limit and its budget.</p>
+  <div class="plate"><i></i><div class="ph">Hovercraft</div>
+   <dl><div><dt>My role</dt><dd>Propulsion lead</dd></div>
+   <div><dt>Weight</dt><dd>605 g, limit 800 g</dd></div>
+   <div><dt>Thrust</dt><dd>Ducted propeller with an ESC</dd></div>
+   <div><dt>Steering</dt><dd>Servo-driven rudder</dd></div>
+   <div><dt>Budget</dt><dd>515.54 of 600 units spent</dd></div></dl></div>
+ </div>
+</section>
 
-          <p class="hero-pitch">
-            I build embedded motion-control systems: firmware at the motor, a gateway above it, and a watchdog that stops the motor when the link drops.
-          </p>
-          <p class="hero-status meta"><span class="status-led" aria-hidden="true"></span><span><span class="status-key">AVAILABLE</span><span aria-hidden="true"> // </span>SUMMER AND FALL 2027 INTERNSHIPS &amp; CO-OPS</span></p>
+<!-- 03 PI SENTINEL -->
+<section class="spread" id="sentinel-project" aria-labelledby="sentinel-title">
+ <a class="obj" href="https://github.com/Norbu-Khangsampa/pi_sentinel" aria-label="Pi Sentinel source on GitHub"><svg class="cut" id="sentinel" viewBox="0 0 900 640" aria-hidden="true" focusable="false"></svg></a>
+ <div class="info">
+  <span class="tape">Personal build, spring 2026</span>
+  <h3 class="wide" id="sentinel-title">Pi Sentinel</h3>
+  <div class="metric"><span class="hl">±20 px</span></div>
+  <p class="cap soft">The servo holds still while the target stays within 20 px of center, so the camera doesn't jitter.</p>
+  <p class="d">A Raspberry Pi camera that finds a colored target and turns a servo to keep it centered. It starts on its own at boot, with no screen attached.</p>
+  <div class="plate"><i></i><div class="ph">Vision tracker</div>
+   <dl><div><dt>Vision</dt><dd>Raspberry Pi camera, OpenCV</dd></div>
+   <div><dt>Finds the target by</dt><dd>Color threshold, largest shape</dd></div>
+   <div><dt>Steering</dt><dd>Proportional, 0.05° per px</dd></div>
+   <div><dt>Hold zone</dt><dd>±20 px around center</dd></div>
+   <div><dt>Runs</dt><dd>At boot, as a systemd service</dd></div></dl></div>
+  <div class="plinks"><a class="link" href="https://github.com/Norbu-Khangsampa/pi_sentinel">Source on GitHub</a></div>
+ </div>
+</section>
 
-          <ul class="actions meta">
-            <li><a class="btn btn-primary" href="mailto:norbukhangsampa11@gmail.com">Email</a></li>
-            <li><a class="btn" href="assets/resume.pdf">Resume (PDF)</a></li>
-            <li><a class="btn" href="https://github.com/Norbu-Khangsampa" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
-          </ul>
-        </div>
+<!-- 04 PID -->
+<section class="spread r" id="pid-project" aria-labelledby="pid-title">
+ <div class="obj"><figure class="plotfig"><svg class="plot" id="pid" viewBox="0 0 760 520" role="img" aria-label="Simulated step response to a 1 rad/s setpoint. Baseline gains peak at 44.2% overshoot and settle within 2% at 1.72 s; retuned gains peak at 38.2% and settle at 0.93 s."></svg><figcaption class="small soft">Simulated step response. Solid: retuned gains. Dashed: baseline gains.</figcaption></figure></div>
+ <div class="info">
+  <span class="tape">MATLAB, fall 2025</span>
+  <h3 class="wide" id="pid-title">PID speed control</h3>
+  <div class="metric"><span class="hl">0.93 s</span></div>
+  <p class="cap soft">Time to settle within 2% of target speed, down from 1.72 s. Overshoot fell from 44.2% to 38.2%. These are simulation results, not hardware tests.</p>
+  <p class="d">I modeled a DC motor in MATLAB and retuned its PID gains so it reaches and holds its target speed in about half the time.</p>
+  <div class="plate"><i></i><div class="ph">Speed controller</div>
+   <dl><div><dt>Model</dt><dd>DC motor transfer function</dd></div>
+   <div><dt>Baseline gains</dt><dd>Kp 10, Ki 20, Kd 0.5</dd></div>
+   <div><dt>Retuned gains</dt><dd>Kp 30, Ki 50, Kd 1.2</dd></div>
+   <div><dt>Settling (2%)</dt><dd>1.72 s to 0.93 s</dd></div>
+   <div><dt>Overshoot</dt><dd>44.2% to 38.2%</dd></div></dl></div>
+  <div class="plinks"><a class="link" href="https://github.com/Norbu-Khangsampa/MATLAB_PROJECTS/blob/main/PID_Control_of_DC_Motor_Speed.m">MATLAB code on GitHub</a></div>
+ </div>
+</section>
 
-        <figure class="fig hero-fig">
-          <figcaption class="fig-bar" id="hero-fig-caption"><span><b>FIG. 01</b><span aria-hidden="true"> // </span>Motor testbed, button and knob control</span><span class="fig-tag">LOOP</span></figcaption>
-          <div class="fig-frame">
-            <!-- Silent 7-second loop from the demo: the D2 button and the knob on the bench.
-                 main.js starts it unless reduced motion is on; the button pauses it. -->
-            <video class="hero-video" muted loop playsinline preload="metadata" poster="assets/hero-poster.jpg" width="960" height="540" aria-describedby="hero-fig-caption">
-              <source src="assets/hero-loop.webm" type="video/webm">
-              <source src="assets/hero-loop.mp4" type="video/mp4">
-            </video>
-            <button class="fig-toggle" type="button" hidden>Pause</button>
-          </div>
-          <p class="fig-foot"><a class="btn" href="projects/motor-testbed.html#bench">Try the watchdog simulator<span aria-hidden="true"> →</span></a></p>
-        </figure>
-      </div>
+<div class="sechead" id="research"><h2 class="wide">Research</h2></div>
+<section class="research">
+ <div>
+  <h3 class="wide">Sending touch over unsteady wireless links</h3>
+  <p class="small soft">Kent State SURE, summer 2026. Eight weeks full-time with a faculty advisor.</p>
+  <p>When a wireless link starts to stutter, my proposed method sends fewer, more meaningful touch updates instead of flooding the network. It tracks how unsteady the link is from moment to moment and widens the perceptual deadband to match.</p>
+  <p>I wrote the literature review, formal proposal, methodology, draft test plan and an eight-week implementation roadmap.</p>
+  <p class="small soft">Formal title: Jitter-aware perceptual deadband adaptation for haptic teleoperation over wireless networks.</p>
+ </div>
+ <figure><canvas id="dither" width="300" height="180" role="img" aria-label="Concept drawing: packet jitter with one spike, and the deadband band widening during the spike"></canvas>
+  <figcaption class="small soft">Concept model of the proposed method. This is a proposal; no experimental data yet.</figcaption></figure>
+</section>
 
-    </section>
+<div class="sechead" id="capabilities"><h2 class="wide">Capabilities</h2></div>
+<div class="bom">
+ <div><b>Firmware and controls</b><span>Embedded C on AVR, state machines, PID and proportional control, PWM, watchdog timers, ADC</span><span class="ev small"><a class="link" href="#watchdog">Motor watchdog</a></span></div>
+ <div><b>Control modeling</b><span>MATLAB transfer functions, step response, PID tuning</span><span class="ev small"><a class="link" href="#pid-project">PID speed control</a></span></div>
+ <div><b>Vision and Linux</b><span>Python, OpenCV, Raspberry Pi, systemd, MQTT, Flask, Git</span><span class="ev small"><a class="link" href="#sentinel-project">Pi Sentinel</a></span></div>
+ <div><b>Hardware</b><span>Transistor drive stages, flyback protection, schematics, multimeter debugging</span><span class="ev small"><a class="link" href="#watchdog">Motor watchdog</a></span></div>
+ <div><b>CAD and fabrication</b><span>Autodesk Inventor 2025, lathe and mill, stick, MIG and oxyacetylene welding</span><span class="ev small"><a class="link" href="#hovercraft">Hovercraft</a></span></div>
+</div>
 
-    <!-- ============ PROJECTS ============ -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="frame">
-        <header class="section-head span-all">
-          <p class="section-index" aria-hidden="true">01 // SELECTED WORK</p>
-          <h2 class="section-title" id="projects-title">Projects</h2>
-        </header>
+<div class="sechead" id="about"><h2 class="wide">About</h2></div>
+<section class="about">
+ <p class="big">A camera that turns a servo to follow a target, a motor that stops itself when Wi-Fi drops, a research proposal about sending touch over shaky wireless links. They all come back to one question: what should a machine do when the signal arrives late, or not at all?</p>
+ <div><p>I study Mechatronics Engineering at Kent State and graduate in May 2028. I focus on controls and embedded motion control, and I treat networked dashboards as a supervision layer rather than the main job.</p>
+ <p class="small soft next">Next semester: PLCs, control systems and electronic devices.</p></div>
+</section>
+</main>
 
-        <div class="cards">
-          <!-- Motor control testbed -->
-          <article class="card" aria-labelledby="motor-title">
-            <figure class="fig card-fig">
-              <figcaption class="fig-bar"><span><b>FIG. 02</b><span aria-hidden="true"> // </span>Uno, breadboard and Pi 5</span><span class="fig-tag">PHOTO</span></figcaption>
-              <div class="fig-frame fig-frame-3x2">
-                <img src="assets/motor-setup.jpg" alt="The testbed on the bench: Arduino Uno, breadboard with the transistor stage, DC motor and Raspberry Pi 5" width="1600" height="900" loading="lazy">
-              </div>
-            </figure>
-            <p class="eyebrow meta">Personal project, fall 2026, built solo</p>
-            <h3 class="card-title" id="motor-title">Motor control testbed</h3>
-            <p>If the Wi-Fi drops while the web slider is driving the motor, the motor has to stop on its own.</p>
-            <p class="badge mono">2002 ms cut-off, 19 of 20 trials</p>
-            <ul class="spec mono">
-              <li><span>Edge</span><span>Arduino Uno R3, C, 4-state machine</span></li>
-              <li><span>Gateway</span><span>Raspberry Pi 5, Flask, Mosquitto MQTT</span></li>
-              <li><span>Link</span><span>USB serial, 9600 baud</span></li>
-              <li><span>Watchdog</span><span>200 ms heartbeat, 2000 ms timeout</span></li>
-            </ul>
-            <ul class="actions meta">
-              <li><a class="btn btn-primary" href="projects/motor-testbed.html">Inspect build and schematic</a></li>
-            </ul>
-          </article>
+<footer class="foot" id="contact">
+ <p class="small">Contact</p>
+ <a class="mail" href="mailto:norbukhangsampa11@gmail.com">norbukhangsampa11<wbr>@gmail.com</a>
+ <div class="row small"><button class="btn2" type="button" data-copy="norbukhangsampa11@gmail.com" aria-live="polite">Copy email</button><a class="link" href="assets/resume.pdf">Resume (PDF)</a><a class="link" href="https://www.linkedin.com/in/tenzin-norbu-gurung/">LinkedIn</a><a class="link" href="https://github.com/Norbu-Khangsampa">GitHub</a><span>Kent, OH, open to relocation</span></div>
+ <div class="mfd small"><span>Tenzin Norbu Gurung</span><span>Made in Kent, Ohio, 2026</span></div>
+</footer>
 
-          <!-- Pi Sentinel -->
-          <article class="card" aria-labelledby="sentinel-title">
-            <figure class="fig card-fig">
-              <figcaption class="fig-bar"><span><b>FIG. 03</b><span aria-hidden="true"> // </span>Tracking controller, 640 px frame</span><span class="fig-tag">SIMULATED</span></figcaption>
-              <div class="fig-frame fig-frame-3x2">
-                <!-- The controller in pi_sentinel/src/sentinel.py, run in the browser (js/sentinel.js).
-                     Without JavaScript this is a static snapshot at +48 px. -->
-                <div class="track" data-track role="slider" tabindex="0" aria-label="Target position in the camera frame" aria-valuemin="-320" aria-valuemax="319" aria-valuenow="48" aria-valuetext="+048 px from center, tracking, servo command minus 2.40 degrees this frame" aria-describedby="track-help">
-                  <svg class="track-svg" viewBox="0 0 640 427" aria-hidden="true" focusable="false">
-                    <path class="trk-grid" d="M0 220H640M320 0V427"/>
-                    <path class="trk-tick" d="M80 213V227M160 213V227M240 213V227M400 213V227M480 213V227M560 213V227"/>
-                    <path class="trk-db" d="M300 0V427M340 0V427"/>
-                    <path class="trk-err" data-out="errline" d="M320 220H368"/>
-                    <circle class="trk-target" data-out="target" cx="368" cy="220" r="14"/>
-                    <path class="trk-tick" d="M320 338V330M329.2 338.6L330.3 330.7M310.8 338.6L309.7 330.7M338.2 340.6L340.4 332.9M301.8 340.6L299.6 332.9"/>
-                    <rect class="trk-servo" x="292" y="392" width="56" height="44" rx="2"/>
-                    <g data-out="horn" transform="rotate(2.40 320 404)">
-                      <rect class="trk-horn" x="314" y="344" width="12" height="66" rx="6"/>
-                    </g>
-                    <circle class="trk-pivot" cx="320" cy="404" r="3"/>
-                  </svg>
-                  <div class="track-top mono" aria-hidden="true">
-                    <p class="track-hud"><span>ERR: <b data-out="err">+048</b> px</span><span>DB: &plusmn;20 px</span><span>GAIN: 0.05&deg;/px</span><span>CMD: <b data-out="cmd">&minus;2.40&deg;</b></span></p>
-                    <p class="track-status" data-out="status">TRACKING // PROPORTIONAL</p>
-                  </div>
-                  <p class="track-db mono" aria-hidden="true">&plusmn;20px DEADBAND</p>
-                </div>
-                <div class="track-steps" data-steps hidden>
-                  <button class="bench-btn" type="button" data-step="-10" aria-label="Move the target 10 px left">&larr;</button>
-                  <button class="bench-btn" type="button" data-step="10" aria-label="Move the target 10 px right">&rarr;</button>
-                </div>
-                <p class="sr-only" id="track-help">Simulated. Move the target with the pointer, by dragging, or with the arrow keys. In a 640 px frame the error is the target's distance from center. Within 20 px the servo holds still; beyond that the firmware changes the servo angle by 0.05 degrees per pixel of error each frame, with the sign flipped so the camera turns toward the target.</p>
-                <p class="sr-only" role="status" data-out="announce"></p>
-              </div>
-            </figure>
-            <p class="eyebrow meta">OpenCV and proportional control</p>
-            <h3 class="card-title" id="sentinel-title">Pi Sentinel: single-axis vision tracker</h3>
-            <p>Keep a colored object centered in the camera's view without the servo hunting back and forth.</p>
-            <p class="badge mono">0.05° per pixel, 20 px deadband</p>
-            <ul class="spec mono">
-              <li><span>Vision</span><span>OpenCV, HSV threshold, largest contour</span></li>
-              <li><span>Drive</span><span>Hardware PWM on GPIO 18</span></li>
-              <li><span>Runs</span><span>Headless, systemd service at boot</span></li>
-              <li><span>When</span><span>Spring 2026</span></li>
-            </ul>
-            <ul class="actions meta">
-              <li><a class="btn" href="https://github.com/Norbu-Khangsampa/pi_sentinel" target="_blank" rel="noopener">Code<span class="sr-only"> (opens in a new tab)</span></a></li>
-            </ul>
-            <!-- TODO: add an 8-second clip of the real tracker beside the simulator when it is filmed -->
-          </article>
-
-          <!-- PID speed control -->
-          <article class="card" aria-labelledby="pid-title">
-            <figure class="fig card-fig">
-              <figcaption class="fig-bar"><span><b>FIG. 04</b><span aria-hidden="true"> // </span>Step response, MATLAB model</span><span class="fig-tag">SIMULATED</span></figcaption>
-              <div class="fig-frame fig-frame-3x2">
-                <!-- Curves come from js/pid-data.js, generated by scripts/pid_step.py from the MATLAB model;
-                     js/pid-scope.js draws them at the plot's pixel size -->
-                <div class="scope" data-scope data-mode="compare">
-                  <div class="scope-top mono">
-                    <div class="scope-modes" role="group" aria-label="Which response to show" data-scope-controls hidden>
-                      <button class="bench-btn" type="button" data-mode="compare" aria-pressed="true">COMPARE</button>
-                      <button class="bench-btn scope-key is-baseline" type="button" data-mode="baseline" aria-pressed="false"><svg class="scope-swatch" viewBox="0 0 16 2" aria-hidden="true" focusable="false"><path d="M0 1H16" stroke-dasharray="4 3"/></svg>BASELINE</button>
-                      <button class="bench-btn scope-key is-retuned" type="button" data-mode="retuned" aria-pressed="false"><svg class="scope-swatch" viewBox="0 0 16 2" aria-hidden="true" focusable="false"><path d="M0 1H16"/></svg>RETUNED</button>
-                    </div>
-                    <p class="scope-readout" data-out="readout" aria-hidden="true"><span>SETTLING (2%): 1.72 &rarr; 0.93 s (&minus;46%)</span><span>OVERSHOOT: 44.2% &rarr; 38.2%</span></p>
-                  </div>
-                  <svg class="scope-svg" role="img" aria-labelledby="scope-title" focusable="false"><title id="scope-title">Step response to a 1 rad/s setpoint, from 0 to 2.5 seconds, simulated from the MATLAB model. Baseline gains Kp 10, Ki 20, Kd 0.5 peak at 1.44 rad/s (44.2% overshoot) and settle within 2% at 1.72 s. Retuned gains Kp 30, Ki 50, Kd 1.2 peak at 1.38 rad/s (38.2% overshoot) and settle at 0.93 s, 46% faster.</title></svg>
-                  <p class="scope-eq mono">T = CG / (1 + CG), C(s) = Kp + Ki/s + Kd s</p>
-                  <p class="sr-only" role="status" data-out="announce"></p>
-                </div>
-              </div>
-            </figure>
-            <p class="eyebrow meta">MATLAB, fall 2025</p>
-            <h3 class="card-title" id="pid-title">PID speed control of a DC motor</h3>
-            <p>The PID speed loop on a modeled DC motor overshot and settled slowly, so I retuned it in MATLAB.</p>
-            <p class="badge mono">2% settling time 1.72 s to 0.93 s, 46% faster</p>
-            <ul class="spec mono">
-              <li><span>Gains</span><span>Kp 10 to 30, Ki 20 to 50, Kd 0.5 to 1.2</span></li>
-              <li><span>Overshoot</span><span>44.2% to 38.2%</span></li>
-              <li><span>Tools</span><span>MATLAB, Control System Toolbox</span></li>
-              <li><span>Plant</span><span>DC motor model, G(s)</span></li>
-            </ul>
-            <ul class="actions meta">
-              <li><a class="btn" href="https://github.com/Norbu-Khangsampa/MATLAB_PROJECTS/blob/main/PID_Control_of_DC_Motor_Speed.m" target="_blank" rel="noopener">Code<span class="sr-only"> (opens in a new tab)</span></a></li>
-            </ul>
-          </article>
-
-          <!-- Hovercraft -->
-          <article class="card" aria-labelledby="hover-title">
-            <figure class="fig card-fig">
-              <figcaption class="fig-bar"><span><b>FIG. 05</b><span aria-hidden="true"> // </span>Final craft, 605 g</span><span class="fig-tag">PHOTO</span></figcaption>
-              <div class="fig-frame fig-frame-3x2">
-                <img src="assets/hovercraft.jpg" alt="The finished hovercraft: balsa lift shroud and deck, a tall thrust shroud with propeller, servo, ESC and rudder mounts" width="1200" height="800" loading="lazy">
-              </div>
-            </figure>
-            <p class="eyebrow meta">Team of six, Kent State, spring 2025</p>
-            <h3 class="card-title" id="hover-title">Hovercraft competition: propulsion lead</h3>
-            <p>Build a remote-controlled hovercraft in five weeks, under 800&nbsp;g and a parts budget. I led propulsion.</p>
-            <p class="badge mono">2nd of 18 teams</p>
-            <ul class="spec mono">
-              <li><span>Mass</span><span>605 g built against a 467 g plan, under the 800 g limit</span></li>
-              <li><span>Mass growth</span><span>+138 g from bigger shrouds, rudder and servo mounts, an extra thrust-fan support and glue</span></li>
-              <li><span>Budget</span><span>515.54 of 600 Gils (class currency)</span></li>
-              <li><span>Propulsion</span><span>Propeller in a thrust shroud, ESC, servo-driven rudder</span></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ RESEARCH ============ -->
-    <section class="section" id="research" aria-labelledby="research-title">
-      <div class="frame">
-        <div class="split-main">
-          <header class="section-head">
-            <p class="section-index" aria-hidden="true">02 // RESEARCH</p>
-            <p class="eyebrow meta">Kent State SURE, summer 2026</p>
-            <h2 class="section-title section-title-sm" id="research-title">Jitter-aware perceptual deadband adaptation for haptic teleoperation over wireless networks</h2>
-          </header>
-          <ul class="kv">
-            <li><span>Role</span><span>Undergraduate researcher, 8 weeks full-time, with a faculty advisor</span></li>
-            <li><span>Deliverables</span><span>Literature review, formal proposal, methodology, draft test plan, 8-week implementation roadmap</span></li>
-          </ul>
-          <p class="lede">
-            In haptic teleoperation an operator feels forces from a remote robot, and that force data is streamed over a network. Perceptual deadband coding cuts the traffic by sending a new sample only when the change is big enough for a person to notice.
-          </p>
-          <p>
-            Over wireless links, jitter (uneven packet timing) is a separate problem from delay, and it is rarely treated as a design target in the encoder. I proposed a deadband threshold that adapts to jitter variance measured live with Welford's algorithm, so the sender backs off when the network gets unsteady.
-          </p>
-        </div>
-
-        <figure class="fig split-aside research-fig">
-          <figcaption class="fig-bar"><span><b>FIG. 06</b><span aria-hidden="true"> // </span>Adaptive deadband model</span><span class="fig-tag">CONCEPT</span></figcaption>
-          <div class="fig-frame">
-            <!-- js/jitter-scope.js runs the adaptive rule live; without it the
-                 static concept drawing below stays. The box is sized by CSS
-                 alone, so nothing moves when the script takes over -->
-            <div class="jit" data-jitter>
-              <div class="jit-top mono" data-jitter-ui>
-                <button class="bench-btn jit-btn" type="button" data-jitter-button>INJECT JITTER SPIKE</button>
-                <p class="scope-readout jit-hud" aria-hidden="true"><span>JITTER &sigma;: <b data-out="sigma">1.0&times;</b></span><span>DEADBAND: <b data-out="band">1.0&times;</b></span><span>TX RATE: <b class="jit-tx-state" data-out="tx">NORMAL</b></span><span hidden>STATIC FRAME: <b class="jit-frame-state" data-out="frame">JITTER SPIKE</b></span></p>
-              </div>
-              <svg class="jit-svg" role="img" aria-labelledby="jit-title" focusable="false"><title id="jit-title">Concept model, not measured data. Channel 1: packet jitter, as a running standard deviation from Welford's algorithm, sits at the steady-link level until a spike. Channel 2: a force signal inside the deadband envelope, which widens while jitter is high, so fewer samples are transmitted, then narrows as the link steadies.</title></svg>
-              <svg class="plot jit-fallback" viewBox="0 0 400 300" role="img" aria-labelledby="research-fig-title">
-                <title id="research-fig-title">Concept, not measured data. Top: packet jitter over time, flat with one spike. Bottom: the deadband threshold, drawn as a band around the signal, widens during the spike and narrows again as the link steadies.</title>
-                <!-- top panel: jitter -->
-                <text class="plot-label" x="20" y="40">Packet jitter</text>
-                <path class="plot-axis" d="M20 120H380"/>
-                <path class="plot-line" d="M20 112 L60 110 L90 113 L120 109 L150 111 L170 104 L185 70 L200 58 L215 76 L230 98 L250 108 L280 110 L320 112 L380 111"/>
-                <!-- bottom panel: deadband, a band that widens with the jitter -->
-                <text class="plot-label" x="20" y="166">Deadband threshold</text>
-                <path class="plot-base" d="M20 222H380"/>
-                <path class="plot-line plot-line-strong" d="M20 210 L172 210 C188 210 192 186 208 186 L236 186 C266 186 296 210 336 210 L380 210"/>
-                <path class="plot-line plot-line-strong" d="M20 234 L172 234 C188 234 192 258 208 258 L236 258 C266 258 296 234 336 234 L380 234"/>
-                <path class="plot-axis" d="M20 270H380"/>
-                <path class="plot-guide" d="M200 58V270"/>
-                <text class="plot-tick" x="206" y="290">jitter spike</text>
-                <text class="plot-tick" x="20" y="290">time</text>
-              </svg>
-              <p class="jit-note mono">Model, not measured. &times; = relative to the steady link.</p>
-              <p class="sr-only" role="status" data-out="announce"></p>
-            </div>
-          </div>
-        </figure>
-      </div>
-    </section>
-
-    <!-- ============ CAPABILITIES ============ -->
-    <section class="section" id="skills" aria-labelledby="skills-title">
-      <div class="frame">
-        <header class="section-head span-all">
-          <p class="section-index" aria-hidden="true">03 // CAPABILITIES</p>
-          <h2 class="section-title" id="skills-title">Capabilities</h2>
-        </header>
-        <div class="matrix">
-          <div>
-            <h3 class="sub meta">Firmware &amp; controls</h3>
-            <ul class="plain">
-              <li>Embedded C on AVR and Arduino</li>
-              <li>Finite state machines</li>
-              <li>PID and proportional control</li>
-              <li>MATLAB, Control System Toolbox</li>
-              <li>PWM motor drive</li>
-              <li>Watchdog timers, ADC, GPIO</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="sub meta">Hardware &amp; circuits</h3>
-            <ul class="plain">
-              <li>Transistor drive stages</li>
-              <li>Flyback protection</li>
-              <li>Reading and drawing schematics</li>
-              <li>Multimeter debugging</li>
-              <li>Breadboard prototyping</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="sub meta">Linux &amp; protocols</h3>
-            <ul class="plain">
-              <li>Python, Flask, OpenCV</li>
-              <li>Raspberry Pi, Linux, systemd, SSH</li>
-              <li>UART serial protocols</li>
-              <li>MQTT with Mosquitto</li>
-              <li>Git and GitHub</li>
-            </ul>
-          </div>
-          <div>
-            <h3 class="sub meta">CAD &amp; fabrication</h3>
-            <ul class="plain">
-              <li>Autodesk Inventor 2025</li>
-              <li>Lathe and mill to print tolerances</li>
-              <li>Stick, MIG and oxyacetylene welding</li>
-            </ul>
-          </div>
-        </div>
-        <ul class="kv coursework">
-          <li><span>Coursework</span><span>Calculus I–III, Differential Equations, Linear Algebra, Physics I–II, Statics, Dynamics, Strength of Materials, Signals and Circuits, Materials and Processes, CAD</span></li>
-          <li><span>Upcoming (spring 2027)</span><span>PLCs, control systems, electronic devices</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="frame">
-        <div class="body">
-          <header class="section-head">
-            <p class="section-index" aria-hidden="true">04 // ABOUT</p>
-            <h2 class="section-title" id="about-title">About me</h2>
-          </header>
-          <p class="lede">
-            A camera that turns a servo to follow a target, a motor that stops itself when Wi-Fi drops, a research proposal about sending touch over shaky wireless links. They all come back to one question: what should a machine do when the signal arrives late, or not at all?
-          </p>
-          <p>
-            I'm a Mechatronics Engineering undergraduate at Kent State University, graduating in May 2028. What I like most is controls and embedded motion control: making a motor do exactly what it was told, and making sure it stops when something goes wrong. I use IoT as the supervision layer on top, not the main event.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="frame">
-        <div class="body-narrow">
-          <header class="section-head">
-            <p class="section-index" aria-hidden="true">05 // CONTACT</p>
-            <h2 class="section-title" id="contact-title">Get in touch</h2>
-          </header>
-          <p class="lede">Email is the fastest way to reach me. I'm glad to talk about any of the projects above.</p>
-          <ul class="kv">
-            <li><span>Location</span><span>Kent, OH<span aria-hidden="true"> // </span>Open to relocation</span></li>
-            <li><span>Available</span><span>Summer and fall 2027</span></li>
-          </ul>
-          <p class="email-line">
-            <a class="email-addr" href="mailto:norbukhangsampa11@gmail.com">norbukhangsampa11@gmail.com</a>
-            <button class="copy-btn" type="button" data-copy="norbukhangsampa11@gmail.com" hidden><span class="copy-label">Copy</span></button>
-            <span class="copy-status sr-only" role="status" aria-live="polite"></span>
-          </p>
-          <ul class="actions meta">
-            <li><a class="btn btn-primary" href="mailto:norbukhangsampa11@gmail.com">Email</a></li>
-            <li><a class="btn" href="assets/resume.pdf">Resume (PDF)</a></li>
-            <li><a class="btn" href="https://www.linkedin.com/in/tenzin-norbu-gurung/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li><a class="btn" href="https://github.com/Norbu-Khangsampa" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer meta">
-    <span>© 2026 Tenzin Norbu Gurung</span>
-    <a href="#top">Back to top ↑</a>
-  </footer>
-
-  <script src="js/main.js" defer></script>
-  <script src="js/sentinel.js" defer></script>
-  <script src="js/pid-data.js" defer></script>
-  <script src="js/pid-scope.js" defer></script>
-  <script src="js/jitter-scope.js" defer></script>
+<script src="js/firmware.js"></script>
+<script src="js/drawings.js"></script>
+<script src="js/pid-data.js"></script>
+<script src="js/pid-plot.js"></script>
+<script src="js/dither.js"></script>
+<script src="js/led.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

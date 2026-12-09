@@ -1,171 +1,37 @@
-/* Design tokens: Outrenoir & Anodized Copper (see DESIGN.md).
-   A warm dark-neutral page built from stepped surfaces: obsidian canvas,
-   umber-slate bands, graphite cards, matte-black media wells.
+/* Machine Plate tokens. Copied from docs/reference/machine-plate-reference.html.
+   Three colours: concrete ground, machine green for all text, safety orange as the one accent. */
 
-   Contrast (WCAG 2.x), measured:
-   Text        on canvas  band   card   card-hover  surface-2  well   bar
-   --bone      16.0       15.6   14.9   14.1        13.6       16.7   15.5
-   --stone      7.3        7.1    6.8    6.4         6.2        7.6    7.0
-   --pewter     5.5        5.3    5.1    4.8         4.6        5.7    5.2
-   --copper     6.0        5.9    5.6    5.3         5.1        6.3    5.8
-   --copper-hi  7.8        7.6    7.2    6.8         6.6        8.1    7.5
-   --sage       7.0        6.8    6.5    6.1         5.9        7.2    6.7
-   --sand       9.3        9.0    8.6    8.2         7.9        9.7    9.0
-   Fills: --obsidian text on a --bone fill 16.0:1, on a --copper fill 6.0:1.
-   --bone on --copper is 2.8:1, so a copper fill always carries obsidian text.
-   Pewter is the brief's #736E65 lightened along its own hue to #8F897F:
-   the original measures 3.2-3.9:1, under AA for small text on every surface. */
+@font-face{font-family:'Archivo';font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(../assets/fonts/archivo-wdth-wght.woff2) format('woff2-variations')}
+@font-face{font-family:'JetBrains Mono';font-weight:400;font-display:swap;src:url(../assets/fonts/jetbrains-mono-400.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-display:swap;src:url(../assets/fonts/jetbrains-mono-500.woff2) format('woff2')}
 
-/* Metric-matched fallbacks: while a web font loads, text is set in a local
-   font resized to the web font's width and line metrics, so the swap changes
-   the letterforms but not the layout. Measured in the browser against Times
-   New Roman, Arial and Courier New (the Liberation fonts share their metrics).
-   One face per weight and style in use. */
-@font-face {
-  font-family: "JetBrains Mono Fallback";
-  src: local("Courier New"), local("CourierNewPSMT"), local("Liberation Mono");
-  font-weight: 400 500;
-  size-adjust: 99.98%;
-  ascent-override: 102.02%;
-  descent-override: 30%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Instrument Serif Fallback";
-  src: local("Times New Roman"), local("TimesNewRomanPSMT"), local("Liberation Serif");
-  font-weight: 400;
-  font-style: normal;
-  size-adjust: 81.86%;
-  ascent-override: 120.94%;
-  descent-override: 37.87%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Instrument Serif Fallback";
-  src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"), local("Liberation Serif Italic");
-  font-weight: 400;
-  font-style: italic;
-  size-adjust: 86.44%;
-  ascent-override: 114.53%;
-  descent-override: 35.86%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Plus Jakarta Sans Fallback";
-  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
-  font-weight: 400;
-  size-adjust: 104.33%;
-  ascent-override: 99.68%;
-  descent-override: 21.09%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Plus Jakarta Sans Fallback";
-  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
-  font-weight: 500;
-  size-adjust: 105.4%;
-  ascent-override: 98.67%;
-  descent-override: 20.87%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Plus Jakarta Sans Fallback";
-  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
-  font-weight: 600;
-  size-adjust: 99.97%;
-  ascent-override: 104.03%;
-  descent-override: 22.01%;
-  line-gap-override: 0%;
+:root{
+ /* colour: one light neutral, one dark colour, one accent */
+ --concrete:#D5D5D1;   /* page ground, light neutral */
+ --green:#1E3A2F;      /* all text, machine green */
+ --green-deep:#14281F; /* hover on primary button */
+ --green-soft:#4B5A53; /* secondary text, 4.9:1 on concrete */
+ --orange:#F25C19;     /* the one accent */
+ --rule:rgba(30,58,47,.24);
+ /* material colours (texture, not palette) */
+ --metal-hi:#C9CCCA; --metal-lo:#AEB2B0; --plate-ink:#1B2621; --led-bg:#0D1612; --led-off:#2A1A12;
+ --tape:#163126; --tape-ink:#EEF1EC;
+ --led-ink:#C7D2CC; --led-line:#5D6E66; --led-note:#8FA198;
+ --rivet-hi:#EEEEEE; --rivet-lo:#7D8380;
+ /* spacing: 4-point grid */
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
+ /* one radius */
+ --radius:4px;
+ /* type scale */
+ --t-name:clamp(56px,11.2vw,184px);
+ --t-section:clamp(36px,8.8vw,104px);
+ --t-title:clamp(36px,4.2vw,64px);
+ --t-metric:clamp(56px,6.4vw,96px);
+ --t-lede:24px; --lh-lede:32px;
+ --t-body:18px; --lh-body:28px;
+ --t-small:14px; --lh-small:20px;
 }
 
-:root {
-  color-scheme: dark;   /* native controls, scrollbars and video chrome render dark */
-
-  /* Palette: the only colours on the site */
-  --obsidian: #111110;        /* primary canvas */
-  --umber: #151412;           /* alternating section band */
-  --graphite: #1A1917;        /* cards, elevated surfaces */
-  --graphite-hi: #201E1B;     /* card hover */
-  --charcoal: #23211E;        /* secondary surfaces: table heads */
-  --mat: #161513;             /* figure bars and control footers */
-  --well: #0B0B0A;            /* recessed media, plots, schematics, the simulator */
-  --bone: #EFECE6;            /* primary text */
-  --stone: #A6A095;           /* body copy, secondary text */
-  --pewter: #8F897F;          /* muted labels, captions, spec keys */
-  --copper: #D47A4A;          /* primary accent: actions, signal paths, faults, focus */
-  --copper-hi: #E59265;       /* copper hover, pill text */
-  --sage: #7FA68A;            /* live status: availability, heartbeat, nominal lock */
-  --sand: #C9B38C;            /* editorial accent: italic display words, index labels, eyebrows */
-
-  /* Light and tint, all derived from the palette above */
-  --hairline: rgba(239, 236, 230, 0.09);     /* borders and in-well graticules */
-  --divider: rgba(239, 236, 230, 0.08);      /* section dividers */
-  --rule: rgba(239, 236, 230, 0.07);         /* spec and key-value rows */
-  --catchlight: rgba(239, 236, 230, 0.16);   /* top edges of cards, frames and buttons */
-  --veil: rgba(239, 236, 230, 0.04);         /* secondary button fill */
-  --header-glass: rgba(17, 17, 16, 0.82);    /* frosted sticky header */
-  --copper-tint: rgba(212, 122, 74, 0.12);   /* metric pill fill */
-  --copper-edge: rgba(212, 122, 74, 0.35);   /* metric pill border, card hover border */
-  --sage-glow: rgba(127, 166, 138, 0.45);    /* the availability dot's halo */
-  /* Ambient washes behind key sections: low-opacity light, never a glow */
-  --wash-copper: radial-gradient(ellipse 46% 62% at 78% 46%, rgba(212, 122, 74, 0.07), rgba(212, 122, 74, 0) 72%);
-  --wash-sage: radial-gradient(ellipse 58% 42% at 18% 0%, rgba(127, 166, 138, 0.05), rgba(127, 166, 138, 0) 74%);
-  /* Film grain: fractal noise, tiled across a fixed layer at 3% opacity */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-
-  /* Surface roles. Components colour themselves with these; each surface
-     (section band, card, well, bar) remaps them, so the same component reads
-     correctly wherever it sits. */
-  --bg: var(--obsidian);
-  --fg: var(--bone);        /* headings, values, controls */
-  --fg-2: var(--stone);     /* body copy, secondary text */
-  --fg-3: var(--pewter);    /* labels and captions */
-  --line: var(--hairline);
-  --signal: var(--copper);  /* the accent role: actions, signal paths, faults, focus */
-  --telemetry: var(--sage); /* the live-status role */
-  --on-signal: var(--obsidian);   /* text on a copper fill */
-
-  /* Type */
-  --font-display: "Instrument Serif", "Instrument Serif Fallback", Georgia, "Times New Roman", serif;
-  --font-body: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", "Segoe UI", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-
-  --text-display: clamp(3.4rem, 6.2vw, 5.4rem);               /* hero name */
-  --text-section: clamp(2.4rem, 4vw, 3.4rem);                  /* section headings */
-  --text-card: clamp(1.85rem, 1.6rem + 0.6vw, 2.1rem);         /* project card titles */
-  --text-body: clamp(0.96875rem, 0.93rem + 0.15vw, 1.03125rem); /* 15.5px to 16.5px */
-  --text-data: clamp(0.71875rem, 0.66rem + 0.2vw, 0.8125rem);  /* 11.5px to 13px */
-  --text-ui: 0.8125rem;                                        /* 13px mono: buttons, tables, metadata */
-  --tracking-display: -0.025em;
-  --tracking-eyebrow: 0.12em;
-  --leading-h1: 0.96;
-  --leading-h2: 1.05;
-  --leading-body: 1.65;
-  --measure: 62ch;
-
-  /* Steps for everything between data and display: ratio 1.25 on a 16px root */
-  --step--1: 0.875rem;
-  --step-0: 1rem;
-  --step-1: 1.25rem;
-  --step-2: 1.563rem;
-  --step-3: 1.953rem;
-  --step-4: 2.441rem;
-  --step-5: 3.052rem;
-
-  /* Shape */
-  --radius: 3px;         /* buttons, controls */
-  --radius-frame: 4px;   /* cards, figure frames */
-  --radius-pill: 999px;  /* metric pills only */
-  --bezel: 0.5rem;       /* the dark mat between a figure's frame and its media */
-
-  /* Motion */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);   /* strong ease-out for presses and the switch */
-
-  /* Layout */
-  --gutter: clamp(1rem, 4vw, 3rem);
-  --col-gap: clamp(1rem, 2.2vw, 2rem);
-  --max: 80rem;
-  /* Side padding for full-bleed bars (header, footer) so their contents line
-     up with the content column inside .frame */
-  --edge: max(var(--gutter), (100% - var(--max)) / 2 + var(--gutter));
+@media(max-width:700px){
+ :root{--t-lede:20px;--lh-lede:28px;--t-body:17px;--lh-body:28px}
 }
