@@ -198,6 +198,7 @@ a.obj:hover .cut{filter:drop-shadow(0 28px 24px rgba(20,30,25,.34))}
 .cs .metric{margin-top:var(--s5)}
 .cs-fig{margin-top:var(--s6);max-width:1040px}
 .cs-fig video{display:block;width:100%;height:auto;background:var(--led-bg);border-radius:var(--radius)}
+.cs-fig video:focus-visible,.cs-fig video:focus-within{outline:2px solid var(--green);outline-offset:4px}
 .cs-fig figcaption,.bench figcaption{margin-top:var(--s3);max-width:80ch}
 .cs-plate{margin:var(--s5) 0}
 .cs-key dl div{grid-template-columns:32px 1fr}
