@@ -182,8 +182,8 @@ a.obj:hover .cut{filter:drop-shadow(0 28px 24px rgba(20,30,25,.34))}
 .cs-lede{font-size:var(--t-lede);line-height:var(--lh-lede);font-weight:600;max-width:36ch}
 .cs-sub{margin:var(--s3) 0 var(--s6);max-width:60ch}
 .cs-photo{display:grid;grid-template-columns:2fr 1fr;gap:var(--s7);align-items:start;padding:0 var(--s7) var(--s9)}
-.photo-frame{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 24px 40px rgba(20,30,25,.25)}
-.photo-frame img{display:block;width:100%;height:auto}
+.photo-frame{position:relative}
+.photo-frame img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 20px rgba(20,30,25,.25))}
 .callouts{list-style:none}
 .callouts li{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-150%)}
 .callouts li.is-below{transform:translate(-50%,50%)}
