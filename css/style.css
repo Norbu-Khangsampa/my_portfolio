@@ -162,7 +162,7 @@ a.obj:hover .cut{filter:drop-shadow(0 28px 24px rgba(20,30,25,.34))}
  .plate{padding:var(--s5) var(--s4) var(--s4)}.plate dl div{grid-template-columns:1fr;gap:0}
  .research,.about{grid-template-columns:1fr;gap:var(--s6);padding:var(--s5) var(--s5) var(--s8)}
  .about .big{font-size:24px;line-height:32px}
- .bom{margin:0 var(--s5)}.bom div{grid-template-columns:1fr;gap:var(--s1)}.bom .ev{text-align:left}
+ .bom{margin:0 var(--s5)}.bom div{grid-template-columns:1fr;gap:var(--s1)}.bom .ev{grid-column:auto;text-align:left}
  .foot{padding:var(--s8) var(--s5) var(--s6)}
  .foot .mail{font-size:28px;line-height:32px}
 }
