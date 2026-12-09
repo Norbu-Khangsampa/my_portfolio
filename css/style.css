@@ -29,12 +29,8 @@ a{color:inherit;text-decoration:none}
 /* HERO */
 .hero{position:relative;min-height:clamp(880px,61vw,1000px);overflow:hidden}
 .name{font-size:var(--t-name);padding:var(--s6) var(--s7) 0;position:relative;z-index:1}
-.rig{position:absolute;right:max(-17vw,-240px);top:min(12.8vw,184px);width:min(52.8vw,800px);z-index:2}
-.rig-img{display:block;width:100%;height:auto;filter:drop-shadow(0 24px 20px rgba(20,30,25,.28))}
-/* callout: a marker on the photo's reset button and a leader down to the note; --bx and --by are the button's position in the photo */
-.callout{position:absolute;z-index:3;left:var(--bx);top:calc(var(--by) + 12px);bottom:-72px;width:2px;background:var(--orange)}
-.callout::before{content:"";position:absolute;left:-11px;top:-36px;width:24px;height:24px;border:2px solid var(--orange);border-radius:var(--radius)}
-.callout p{position:absolute;right:var(--s4);bottom:-4px;width:256px;text-align:right}
+.rig{position:absolute;right:max(-4vw,-72px);top:min(12.8vw,184px);width:min(58vw,900px);z-index:2}
+.rig-img{display:block;width:100%;height:auto}
 .lede{position:absolute;left:var(--s7);bottom:var(--s8);width:480px;z-index:3}
 .lede h2{font-size:var(--t-lede);line-height:var(--lh-lede);font-weight:600}
 .lede p.b{margin-top:var(--s3)}
@@ -62,6 +58,7 @@ a.obj:hover .cut{filter:drop-shadow(0 28px 24px rgba(20,30,25,.34))}
 /* project 01 shows the whole system, so the Pi at its right edge stays on the page */
 #watchdog .obj img.cut{right:var(--s5);top:var(--s9)}
 .obj .plotfig{position:absolute;left:var(--s7);right:var(--s7);top:var(--s6)}
+.obj .plotfig.trk{margin-top:0;max-width:none}
 .spread.r .obj .plotfig{left:0;right:var(--s7)}
 .obj svg.plot{display:block;width:100%;height:auto}
 .plotfig figcaption{margin-top:var(--s2)}
@@ -126,7 +123,6 @@ a.obj:hover .cut{filter:drop-shadow(0 28px 24px rgba(20,30,25,.34))}
  .hero{min-height:0;display:flex;flex-direction:column}
  .lede{position:static;width:auto;max-width:560px;padding:var(--s6) var(--s7) 0;order:1}
  .rig{position:relative;right:auto;top:auto;width:100%;max-width:900px;margin:var(--s5) 0 0 auto;order:2}
- .callout{display:none}
 }
 
 /* below 1000px the project spreads, research, capabilities and about stack */
@@ -149,8 +145,7 @@ a.obj:hover .cut{filter:drop-shadow(0 28px 24px rgba(20,30,25,.34))}
  .lede{position:static;width:auto;padding:var(--s5) var(--s5) 0;order:1}
  .acts{flex-direction:column;align-items:stretch;gap:var(--s4)}.btn{text-align:center}
  .acts .link{align-self:flex-start}
- .rig{position:relative;right:auto;top:auto;width:150%;margin:var(--s4) 0 0 -8%;order:2}
- .callout{display:none}
+ .rig{position:relative;right:auto;top:auto;width:112%;margin:var(--s4) 0 0 -6%;order:2}
  .sechead{padding:var(--s9) var(--s5) var(--s4)}
  .spread,.spread.r{grid-template-columns:minmax(0,1fr);padding:var(--s2) 0 var(--s8)}
  .obj{min-height:0;overflow:hidden}.spread .obj .cut,.spread.r .obj .cut{position:relative;display:block;width:120%;left:-10%;right:auto;top:0;margin:var(--s4) 0}
@@ -179,6 +174,7 @@ a.obj:hover .cut{filter:drop-shadow(0 28px 24px rgba(20,30,25,.34))}
 /* ===== build-log page (projects/motor-testbed.html) ===== */
 .cs-head{padding:var(--s8) var(--s7) var(--s7);max-width:1040px}
 .cs-title{font-size:var(--t-name);margin:var(--s4) 0 var(--s5)}
+.cs-title.cs-title-long{font-size:clamp(32px,8.8vw,136px)}
 .cs-lede{font-size:var(--t-lede);line-height:var(--lh-lede);font-weight:600;max-width:36ch}
 .cs-sub{margin:var(--s3) 0 var(--s6);max-width:60ch}
 .cs-photo{display:grid;grid-template-columns:2fr 1fr;gap:var(--s7);align-items:start;padding:0 var(--s7) var(--s9)}
@@ -313,6 +309,7 @@ a.obj:hover .cut{filter:drop-shadow(0 28px 24px rgba(20,30,25,.34))}
 @media(max-width:700px){
  .cs-head{padding:var(--s6) var(--s5) var(--s6)}
  .cs-title{font-size:clamp(32px,10.4vw,48px);line-height:.92}
+ .cs-title.cs-title-long{font-size:clamp(32px,8.8vw,48px)}
  .cs-photo{padding:0 var(--s5) var(--s8);gap:var(--s5)}
  .cs-sec{padding:var(--s8) var(--s5) var(--s7)}
  .bench-panel{padding:var(--s5) var(--s4)}
@@ -321,3 +318,62 @@ a.obj:hover .cut{filter:drop-shadow(0 28px 24px rgba(20,30,25,.34))}
  .plinks{flex-direction:column;gap:var(--s4)}
  .callouts span{min-width:24px;font-size:14px;line-height:16px;padding:var(--s1)}
 }
+
+/* build logs: photo pair, hairline lists */
+.cs-pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--s6);padding:0 var(--s7) var(--s9);max-width:1440px}
+.cs-pair img{display:block;width:100%;height:auto;border-radius:var(--radius)}
+.cs-pair figcaption{margin-top:var(--s3)}
+.cs-list{list-style:none;max-width:68ch;border-top:1px solid var(--rule)}
+.cs-list li{padding:var(--s3) 0;border-bottom:1px solid var(--rule)}
+.cs-list b{font-weight:700}
+.cs-split{display:grid;grid-template-columns:1fr 1fr;gap:var(--s8);align-items:start;max-width:1200px}
+.cs-status{max-width:68ch;margin-top:var(--s5);padding-top:var(--s4);border-top:2px solid var(--orange)}
+
+/* Pi Sentinel tracker, in the LED panel's material */
+.trk{margin-top:var(--s5);max-width:880px}
+.trk-panel{background:var(--led-bg);color:var(--led-ink);border-radius:var(--radius);padding:var(--s5) var(--s6);box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.trk-hud{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s6);font-size:var(--t-small);line-height:var(--lh-small);color:var(--led-note)}
+.trk-hud b{font-family:'JetBrains Mono';font-weight:500;color:var(--tape-ink)}
+.trk-state{margin-top:var(--s2);font-size:16px;line-height:24px;font-weight:600;color:var(--orange)}
+.trk-state.is-holding{color:var(--tape-ink)}
+.trk-view{display:block;margin-top:var(--s4);touch-action:none;cursor:crosshair;border-radius:var(--radius)}
+.trk-view:focus-visible{outline:2px solid var(--led-ink);outline-offset:4px}
+.trk-svg{display:block;width:100%;height:auto}
+.trk-frame{fill:none;stroke:var(--led-line);stroke-width:2}
+.trk-grid{stroke:var(--led-line);stroke-width:1}
+.trk-zone{fill:var(--led-ink);opacity:.08}
+.trk-zone-edge{stroke:var(--led-ink);stroke-width:1;stroke-dasharray:6 6}
+.trk-err{stroke:var(--orange);stroke-width:2}
+.trk-target{fill:var(--orange)}
+.trk-ring{fill:none;stroke:var(--orange);stroke-width:2;opacity:.45}
+.trk-servo{fill:none;stroke:var(--led-ink);stroke-width:2}
+.trk-horn{fill:var(--tape-ink)}
+.trk-pivot{fill:var(--led-bg)}
+.trk-row{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s4)}
+.trk-row .note{color:var(--led-note);margin-left:auto}
+
+/* hovercraft weight bars: 100% of the track is the 800 g limit */
+.wbars{display:grid;gap:var(--s4);max-width:1040px;margin-top:var(--s6)}
+.wbar-row{display:grid;grid-template-columns:160px 1fr;gap:var(--s4);align-items:center}
+.wbar-row b{font-weight:700}
+.wbar-track{position:relative;height:48px;border-right:2px dashed var(--green)}
+.wbar{display:flex;gap:var(--s1);height:100%}
+.wbar span{display:block;height:100%;background:var(--green)}
+.wbar span.is-soft{background:var(--green-soft)}
+.wbar span.is-added{background:var(--orange)}
+.wbar-limit{display:flex;justify-content:flex-end}
+.wkey{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5);margin-top:var(--s2)}
+.wkey i{display:inline-block;width:12px;height:12px;margin-right:var(--s2);background:var(--green);vertical-align:-1px}
+.wkey i.is-added{background:var(--orange)}
+
+@media(max-width:1000px){
+ .cs-split{grid-template-columns:1fr;gap:var(--s6)}
+}
+@media(max-width:700px){
+ .cs-pair{grid-template-columns:1fr;padding:0 var(--s5) var(--s8);gap:var(--s5)}
+ .trk-panel{padding:var(--s4)}
+ .trk-row .note{margin-left:0}
+ .wbar-row{grid-template-columns:1fr;gap:var(--s2)}
+ .wbar-track{height:32px}
+}
+.trk figcaption{margin-top:var(--s3)}
