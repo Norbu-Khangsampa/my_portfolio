@@ -15,7 +15,7 @@ check() {
 }
 
 # Colour: every colour lives in css/tokens.css (drawings in js/drawings.js are illustrations)
-check "hex colour outside css/tokens.css" '#[0-9A-Fa-f]{3,8}\b' $CSS $PAGES js/firmware.js js/led.js js/pid-plot.js js/dither.js js/site.js js/bench.js
+check "hex colour outside css/tokens.css" '#[0-9A-Fa-f]{3,8}\b' $CSS $PAGES js/firmware.js js/led.js js/pid-plot.js js/dither.js js/site.js js/bench.js js/sentinel-sim.js
 # Type: nothing under 14px
 check "font-size below 14px" 'font-size:[[:space:]]*(1[0-3]|[0-9])(\.[0-9]+)?px|font:[^;]*[[:space:]](1[0-3]|[0-9])px' $CSS
 # Spacing: margin, padding and gap px values are multiples of 4
