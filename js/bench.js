@@ -15,11 +15,10 @@
   var panel = document.querySelector('[data-bench]');
   if (!panel) return;
 
-  var HEARTBEAT_MS = 200;
-  var TIMEOUT_MS = 2000;
-  // The firmware checks millis() - last > 2000, so it trips at 2001 ms and sets
-  // PWM to 0 on the next loop() pass, about 1 ms later (docs/stop_time_test.md).
-  var CUTOFF_MS = TIMEOUT_MS + 1 + 1;
+  // Timing constants come from js/firmware.js, shared with the LED readout on index.html.
+  var HEARTBEAT_MS = window.FIRMWARE.HEARTBEAT_MS;
+  var TIMEOUT_MS = window.FIRMWARE.TIMEOUT_MS;
+  var CUTOFF_MS = window.FIRMWARE.CUTOFF_MS;
   var KNOB_FOLLOW = 12;      // counts, MANUAL_ON
   var KNOB_TAKEOVER = 75;    // counts, WEB_OVERRIDE -> MANUAL_ON
   var MAX_DEG_PER_MS = 0.36; // drawn rotor at PWM 255: one turn a second, 60 RPM
