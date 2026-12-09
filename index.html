@@ -45,7 +45,7 @@
 
 <!-- 01 MOTOR WATCHDOG -->
 <section class="spread r" id="watchdog" aria-labelledby="watchdog-title">
- <a class="obj" href="projects/motor-testbed.html" aria-label="Read the motor watchdog build log"><picture><source srcset="assets/photos/testbed-close.webp" type="image/webp"><img class="cut" src="assets/photos/testbed-close.png" width="845" height="593" alt="" loading="lazy" decoding="async"></picture></a>
+ <a class="obj" href="projects/motor-testbed.html" aria-label="Read the motor watchdog build log"><picture><source srcset="assets/photos/testbed-system.webp" type="image/webp"><img class="cut" src="assets/photos/testbed-system.png" width="1549" height="896" alt="" loading="lazy" decoding="async"></picture></a>
  <div class="info">
   <span class="tape">Personal build, fall 2026</span>
   <h3 class="wide" id="watchdog-title">Motor control watchdog</h3>
@@ -85,7 +85,7 @@
 
 <!-- 03 PI SENTINEL -->
 <section class="spread r" id="sentinel-project" aria-labelledby="sentinel-title">
- <a class="obj" href="https://github.com/Norbu-Khangsampa/pi_sentinel" aria-label="Pi Sentinel source on GitHub"><svg class="cut" id="sentinel" viewBox="0 0 900 640" aria-hidden="true" focusable="false"></svg></a>
+ <div class="obj"><figure class="plotfig"><svg class="plot" id="sentinel-rule" viewBox="0 0 760 520" role="img" aria-label="The tracking rule. Within 20 pixels of center the servo holds still. Beyond that, each frame the servo turns 0.05 degrees per pixel of error, toward the target: up to 16 degrees at the frame edge."></svg><figcaption class="small soft">The firmware's tracking rule, plotted from its constants: target offset from center, against the servo step it commands that frame. Not a measurement.</figcaption></figure></div>
  <div class="info">
   <span class="tape">Personal build, spring 2026</span>
   <h3 class="wide" id="sentinel-title">Pi Sentinel</h3>
@@ -159,9 +159,9 @@
 </footer>
 
 <script src="js/firmware.js"></script>
-<script src="js/drawings.js"></script>
 <script src="js/pid-data.js"></script>
 <script src="js/pid-plot.js"></script>
+<script src="js/sentinel-plot.js"></script>
 <script src="js/dither.js"></script>
 <script src="js/led.js"></script>
 <script src="js/site.js"></script>
